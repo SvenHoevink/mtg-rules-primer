@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTG Rules Primer</title>
+<meta name="claude:search" content="An illustrated study guide to the core rules of Magic: The Gathering, covering parts of a card, permanent and non-permanent types, zones and game concepts. Readers click through an interactive card anatomy, a mana value lab, a zone map, a mulligan calculator and step-by-step rules scenarios. Five chapters, each banded in one of the five mana colours, like a judge's study binder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a judge-candidate's study binder, clear and confident
+   IDEA a rules binder with five colour-tabbed chapters, one per mana colour, every concept drawn as a game object
+   PICTURE an interactive card anatomy up top; then mana-value lab, zone playmat, stack and step-through scenarios
+   COLOUR white ground, near-black ink, the five mana colours as full-bleed chapter bands
+   TYPE Cinzel display (card-title lettering) + Source Sans 3 text
+   LAYOUT title + chapter tabs across the top, card figure left with live explanation right; phone stacks title, card, panel */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121015);--ink:light-dark(#18151d,#eeeae4);--mute:light-dark(#5d5866,#aaa3b2);
+--panel:light-dark(#f5f3f0,#1c1922);--line:light-dark(#e2ded8,#2f2b36);
+--w:light-dark(#b58a12,#d9b443);--u:light-dark(#1d64a8,#5aa0e0);--b:light-dark(#4a3a57,#b49ac9);--r:light-dark(#c63b22,#ef7a5e);--g:light-dark(#22804a,#5cc28a);
+--wb:light-dark(#f3e6b8,#3a3115);--ub:light-dark(#d6e6f6,#132a40);--bb:light-dark(#ded5e6,#2a2033);--rb:light-dark(#f8d9cf,#3d1a12);--gb:light-dark(#d3ecd9,#12301f);
+--ok:light-dark(#1f7a44,#5cc28a);--no:light-dark(#b8321f,#ef7a5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:21px;margin-bottom:10px}
+p{margin:0 0 12px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.top{border-bottom:1px solid var(--line)}
+.top p.lede{max-width:62ch;color:var(--mute);margin-top:14px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav.tabs a{flex:none;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;min-height:44px}
+nav.tabs a:hover,nav.tabs a:focus-visible{background:var(--panel)}
+.pip{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font:700 12px/1 "Source Sans 3",sans-serif;flex:none}
+.k-w{background:var(--w)}.k-u{background:var(--u)}.k-b{background:var(--b)}.k-r{background:var(--r)}.k-g{background:var(--g)}
+.chap{padding-block:clamp(32px,5vw,60px);padding-inline:max(5vw,16px);color:#fff}
+.chap .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.chap .num{font:800 clamp(56px,9vw,104px)/1 Cinzel,serif;opacity:.9}
+.chap p{margin:8px 0 0;max-width:64ch;opacity:.92}
+.ch1{background:#9a7410}.ch2{background:#1d6b40}.ch3{background:#1b5694}.ch4{background:#3b2d47}.ch5{background:#a8331d}
+:root[data-theme=dark] .ch1{background:#5e470a}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start;padding-block:clamp(24px,3.4vw,44px);border-bottom:1px solid var(--line)}
+.sec.one{grid-template-columns:minmax(0,1fr)}
+.sec:last-child{border-bottom:0}
+.cr{font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--panel);border:1px solid var(--line);margin:0 4px 4px 0;white-space:nowrap}
+ul.tight{margin:0 0 12px;padding-left:20px}ul.tight li{margin-bottom:6px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.mana{display:inline-flex;gap:2px;vertical-align:-3px}
+.ms{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;border-radius:999px;font:700 12px/1 "Source Sans 3",sans-serif;color:#fff;background:#8c8796}
+.ms.W{background:var(--w)}.ms.U{background:var(--u)}.ms.B{background:var(--b)}.ms.R{background:var(--r)}.ms.G{background:var(--g)}
+.ms.H{background:linear-gradient(135deg,#8c8796 50%,var(--hc) 50%)}
+.oracle{font-size:15px;border-left:3px solid var(--line);padding:6px 12px;margin:8px 0;background:var(--panel);border-radius:0 8px 8px 0}
+.oracle b{font-weight:700}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--no);font-weight:700}
+button,.btn{font:600 15px/1.2 "Source Sans 3",sans-serif;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--mute)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--u);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+/* anatomy */
+.anat{display:grid;grid-template-columns:minmax(260px,400px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.cardsvg{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+.hot{fill:transparent;stroke:transparent;stroke-width:2.5;cursor:pointer}
+.hot:hover{fill:rgba(255,255,255,.12);stroke:#fff}
+.hot.on{stroke:#f2c200;fill:rgba(242,194,0,.16)}
+.badge circle{fill:#18151d;stroke:#fff;stroke-width:1.5}.badge text{fill:#fff;font:700 10px "Source Sans 3",sans-serif;text-anchor:middle}
+.badge.on circle{fill:#f2c200}.badge.on text{fill:#18151d}
+.partlist{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.partlist button{min-height:40px;padding:8px 12px;font-size:14px}
+#partBody h3{font-size:26px}
+.rv{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.rv.y{background:var(--gb);color:var(--g)}.rv.n{background:var(--rb);color:var(--r)}
+/* mv lab */
+.mvlab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.mvres{display:grid;align-content:center;justify-items:center;text-align:center;background:var(--wb);border-radius:14px;padding:20px}
+.mvres .big{font:800 clamp(72px,12vw,120px)/1 Cinzel,serif;color:var(--w)}
+.mvres small{font-size:15px;color:var(--ink);max-width:32ch}
+input[type=range]{width:100%;accent-color:var(--w);min-height:44px}
+/* compare grids */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px}
+.duo .box h3,.trio .box h3{font-size:19px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+td.c,th.c{text-align:center}
+.scroll{overflow-x:auto}
+/* type line */
+.tl{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;font:700 clamp(17px,2.4vw,24px)/1.2 Cinzel,serif}
+.tl span{padding:12px 14px;border-radius:10px}
+.tl .s1{background:var(--wb)}.tl .s2{background:var(--ub)}.tl .s3{background:var(--gb)}.tl .dash{background:none;padding-inline:2px}
+.tl small{display:block;font:600 13px "Source Sans 3",sans-serif;color:var(--mute);margin-top:4px}
+/* italic box */
+.tbox{background:#f6f1e3;color:#1c1a16;border-radius:10px;padding:16px 18px;border:2px solid #cfc7b0;font-size:16px}
+.tbox p{position:relative;padding-right:0}
+.tbox mark{background:none;border-bottom:3px solid var(--mk);padding-bottom:1px;color:inherit}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:8px;margin-top:12px;font-size:15px}
+.legend div{display:flex;gap:8px;align-items:baseline}
+.legend i{flex:none;width:14px;height:4px;background:var(--mk);display:inline-block;transform:translateY(-3px)}
+/* flows */
+.flow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0;align-items:stretch}
+.node{position:relative;padding:14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);margin-right:22px}
+.node:last-child{margin-right:0}
+.node:not(:last-child)::after{content:"";position:absolute;right:-18px;top:50%;border:8px solid transparent;border-left:12px solid var(--mute);transform:translateY(-50%)}
+.node b{display:block;font-family:Cinzel,serif;font-size:17px}
+.node span{font-size:14px;color:var(--mute)}
+.node.hl{background:var(--gb);border-color:var(--g)}
+.node.bad{background:var(--rb);border-color:var(--r)}
+.node.blu{background:var(--ub);border-color:var(--u)}
+/* stepper */
+.stepper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.stage{min-height:230px;border-radius:14px;display:grid;place-items:center;padding:16px;position:relative;overflow:hidden}
+.stage.r{background:var(--rb)}.stage.g{background:var(--gb)}.stage.b{background:var(--bb)}
+.mini{width:150px;border-radius:10px;padding:10px;background:var(--bg);border:2px solid var(--ink);box-shadow:0 6px 0 rgba(0,0,0,.12);text-align:center;transition:transform .35s}
+.mini b{font-family:Cinzel,serif;display:block;font-size:15px}
+.mini .stat{font:800 40px/1.1 Cinzel,serif}
+.mini.dead{opacity:.35;transform:rotate(-8deg) translateY(12px)}
+.steps{list-style:none;margin:0 0 12px;padding:0;counter-reset:s}
+.steps li{padding:8px 0 8px 40px;position:relative;color:var(--mute);border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--panel);font-weight:700;font-size:14px}
+.steps li.on{color:var(--ink);font-weight:600}
+.steps li.on::before{background:var(--ink);color:var(--bg)}
+/* stack */
+.stack3{display:grid;gap:8px;max-width:340px;margin-inline:auto;width:100%}
+.si{padding:12px 14px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);font-weight:600;display:flex;justify-content:space-between;gap:10px;transition:opacity .3s,transform .3s}
+.si.gone{opacity:.25;text-decoration:line-through}
+.si small{font-weight:400;color:var(--mute)}
+/* zones */
+.mat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"cmd bf bf stk" "exi bf bf stk" "lib hand hand gy";gap:10px;background:var(--bb);padding:12px;border-radius:18px}
+.zone{border-radius:12px;padding:12px;background:var(--bg);border:2px solid var(--line);cursor:pointer;text-align:left;min-height:92px;display:flex;flex-direction:column;gap:6px;transition:opacity .2s,border-color .2s}
+.zone b{font-family:Cinzel,serif;font-size:17px}
+.zone span{font-size:13px;color:var(--mute)}
+.zone.dim{opacity:.3}
+.zone.sel{border-color:var(--ink)}
+.zone.sel span{color:inherit;opacity:.85}
+.zone.lit{border-color:var(--b);box-shadow:inset 0 0 0 2px var(--b)}
+.z-bf{grid-area:bf;min-height:200px}.z-stk{grid-area:stk}.z-exi{grid-area:exi}.z-cmd{grid-area:cmd}.z-lib{grid-area:lib}.z-hand{grid-area:hand}.z-gy{grid-area:gy}
+.zonegrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+/* timing strip */
+.strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;font-size:13px;text-align:center}
+.strip div{padding:8px 4px;border-radius:6px;background:var(--panel)}
+.strip .hd{background:none;font-weight:700;color:var(--mute)}
+.strip .y{background:var(--u);color:#fff;font-weight:700}
+.strip .s{background:var(--r);color:#fff;font-weight:700}
+.strip .lbl{text-align:left;font-weight:700;background:none;grid-column:1/-1;padding:6px 0 0}
+/* traps */
+.traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(20em,1fr));gap:14px;align-items:start}
+.trapnote{color:var(--mute);margin:-4px 0 14px;max-width:70ch}
+details.trap{border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+details.trap summary{cursor:pointer;padding:16px 18px;list-style:none;display:grid;gap:12px;min-height:44px}
+details.trap summary::-webkit-details-marker{display:none}
+.tq{font-size:17px;font-weight:600;line-height:1.45}
+.tbtn{justify-self:start;font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--ink);color:var(--bg)}
+details.trap[open] .tbtn{background:none;color:var(--mute);padding:0}
+details.trap[open] .tbtn::after{content:" (hide)"}
+details.trap[open] .tbtn{font-size:0}
+details.trap[open] .tbtn::after{font-size:13px;content:"Hide answer"}
+.tans{padding:14px 18px 16px;border-top:1px solid var(--line);background:var(--bg);border-radius:0 0 14px 14px}
+.tans p{font-size:16px;margin:0 0 10px}
+.tans .tv{font:700 20px/1.3 "Source Sans 3",sans-serif;color:var(--ok)}
+.tans .tm{font-size:15px;color:var(--mute)}
+.sba{columns:2 18em;column-gap:28px;padding-left:22px;margin:0}
+.sba li{break-inside:avoid;margin-bottom:8px}
+.mull{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.hand{display:flex;flex-wrap:wrap;gap:6px}
+.hand i{width:38px;height:54px;border-radius:5px;background:var(--u);border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line);transition:background .25s,transform .25s}
+.hand i.bot{background:var(--line);transform:translateY(8px)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer p{max-width:80ch}
+@media(max-width:820px){.anat,.mvlab,.zonegrid,.stepper,.mull{grid-template-columns:minmax(0,1fr)}.anat .cardwrap{max-width:380px;margin-inline:auto;width:100%}}
+@media(max-width:700px){.sec,.duo{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.node{margin-right:0;margin-bottom:22px}.node:last-child{margin-bottom:0}.node:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-20px;border:8px solid transparent;border-top:12px solid var(--mute);transform:translateX(-50%)}}
+@media(max-width:600px){.mat{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"bf bf" "stk exi" "cmd gy" "lib hand"}.z-bf{min-height:120px}.strip{grid-template-columns:repeat(4,minmax(0,1fr))}.chap .wrap{grid-template-columns:minmax(0,1fr);gap:4px}table{font-size:14px}th,td{padding:7px 5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap">
+    <h1>Magic Rules Primer</h1>
+    <p class="lede">The foundations of the Comprehensive Rules, drawn out: what every part of a card means, what each card type does, where objects live, and the game concepts that hold it all together. Built from the first five L1 Essentials study guides, with card text checked on Scryfall and rules checked against the Comprehensive Rules.</p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Chapters">
+  <div class="wrap">
+    <a href="#ep1"><span class="pip k-w">1</span>Parts of a card</a>
+    <a href="#ep2"><span class="pip k-g">2</span>Permanents</a>
+    <a href="#ep3"><span class="pip k-u">3</span>All the rest</a>
+    <a href="#ep4"><span class="pip k-b">4</span>Zones</a>
+    <a href="#ep5"><span class="pip k-r">5</span>Game concepts</a>
+  </div>
+</nav>
+
+<!-- ================= EP 1 ================= -->
+<section id="ep1">
+  <div class="chap ch1"><div class="wrap"><div class="num">I</div><div><h2>Parts of a card</h2><p>Every printed element, and the surprising number of them that have no rules meaning at all. Comprehensive Rules section 200.</p></div></div></div>
+  <div class="band"><div class="wrap">
+
+    <div class="sec one">
+      <div class="anat">
+        <div class="cardwrap">
+          <svg class="cardsvg" id="card" viewBox="0 0 300 420" role="img" aria-label="Diagram of a Magic card with clickable parts">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#20354a"/><stop offset="1" stop-color="#6d8a7a"/></linearGradient>
+              <linearGradient id="frm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bcd3b0"/><stop offset="1" stop-color="#8fb08a"/></linearGradient>
+              <path id="pine" d="M0 0 L9 22 L4 22 L12 40 L-12 40 L-4 22 L-9 22 Z"/>
+            </defs>
+            <rect x="0" y="0" width="300" height="420" rx="16" fill="#111"/>
+            <rect x="12" y="12" width="276" height="384" rx="8" fill="url(#frm)"/>
+            <rect x="20" y="20" width="260" height="28" rx="6" fill="#e9eedf" stroke="#6c8a66"/>
+            <text x="30" y="39" font-family="Cinzel,serif" font-weight="700" font-size="14" fill="#151515">Ambush Wolf</text>
+            <g font-family="Source Sans 3,sans-serif" font-weight="700" font-size="10" text-anchor="middle">
+              <circle cx="246" cy="34" r="8" fill="#cdc6bd" stroke="#555" stroke-width=".6"/><text x="246" y="37.5" fill="#222">2</text>
+              <circle cx="265" cy="34" r="8" fill="#3d9a5a" stroke="#555" stroke-width=".6"/><text x="265" y="37.5" fill="#fff">G</text>
+            </g>
+            <rect x="24" y="54" width="252" height="176" fill="url(#sky)"/>
+            <circle cx="214" cy="92" r="20" fill="#f1ecd6" opacity=".9"/>
+            <path d="M24 186 Q90 150 160 178 T276 168 V230 H24Z" fill="#3e5a4a"/>
+            <path d="M24 206 Q110 186 190 204 T276 200 V230 H24Z" fill="#2b4235"/>
+            <g fill="#1d2e25"><use href="#pine" x="52" y="160"/><use href="#pine" x="74" y="170" transform="scale(1)"/><use href="#pine" x="246" y="158"/><use href="#pine" x="226" y="172"/></g>
+            <path d="M120 214 l10 -24 l6 8 l18 -2 l12 -10 l4 6 l-6 10 l4 22 h-6 l-4 -14 l-18 2 l-8 12 h-6 l4 -12 z" fill="#101a15"/>
+            <circle cx="30" cy="248" r="5" fill="none" stroke="#2a3a2a" stroke-dasharray="2 2"/>
+            <rect x="20" y="236" width="260" height="24" rx="6" fill="#e9eedf" stroke="#6c8a66"/>
+            <text x="40" y="252.5" font-family="Cinzel,serif" font-weight="700" font-size="11.5" fill="#151515">Creature — Wolf</text>
+            <path d="M262 241 l7 7 l-7 7 l-7 -7 z" fill="#1b1b1b"/>
+            <rect x="24" y="266" width="252" height="108" fill="#f3f0e6"/>
+            <g font-family="Source Sans 3,sans-serif" font-size="10" fill="#151515">
+              <text x="32" y="282"><tspan font-weight="700">Flash</tspan><tspan font-style="italic"> (You may cast this spell any time</tspan></text>
+              <text x="32" y="294" font-style="italic">you could cast an instant.)</text>
+              <text x="32" y="310">When this creature enters, exile up to one</text>
+              <text x="32" y="322">target card from a graveyard.</text>
+              <line x1="70" y1="334" x2="230" y2="334" stroke="#b8b09a" stroke-width=".6"/>
+              <text x="32" y="350" font-style="italic" fill="#4b463b">Flavor text sits here: story, not rules.</text>
+            </g>
+            <rect x="222" y="364" width="56" height="26" rx="7" fill="#e9eedf" stroke="#6c8a66"/>
+            <text x="250" y="382" text-anchor="middle" font-family="Cinzel,serif" font-weight="800" font-size="15" fill="#151515">4/2</text>
+            <text x="22" y="408" font-family="Source Sans 3,sans-serif" font-size="8" fill="#ccc">098/280 · C · SET · EN · Illus. Artist Name</text>
+            <g id="hots">
+              <rect class="hot" data-k="name" x="20" y="20" width="210" height="28" rx="6"/>
+              <rect class="hot" data-k="cost" x="234" y="22" width="44" height="24" rx="6"/>
+              <rect class="hot" data-k="art" x="24" y="54" width="252" height="176"/>
+              <rect class="hot" data-k="ind" x="21" y="239" width="18" height="18" rx="9"/>
+              <rect class="hot" data-k="type" x="40" y="236" width="210" height="24" rx="6"/>
+              <rect class="hot" data-k="set" x="252" y="238" width="26" height="20" rx="5"/>
+              <rect class="hot" data-k="text" x="24" y="266" width="196" height="108"/>
+              <rect class="hot" data-k="pt" x="222" y="364" width="56" height="26" rx="7"/>
+              <rect class="hot" data-k="foot" x="16" y="398" width="268" height="16" rx="4"/>
+            </g>
+            <g id="badges"></g>
+          </svg>
+        </div>
+        <div>
+          <div class="partlist" id="partBtns" role="group" aria-label="Card parts"></div>
+          <div id="partBody" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Mana value lab</h3>
+        <p>Mana value is the total amount of mana in a mana cost, ignoring colour <span class="cr">CR 202.3</span>. The edge cases are where exam questions live. Pick a card and move it on and off the stack.</p>
+        <div class="row" id="mvCards" role="group" aria-label="Example cards" style="margin-bottom:12px"></div>
+        <div class="row" role="group" aria-label="Zone">
+          <button id="zOff" aria-pressed="true">Anywhere but the stack</button>
+          <button id="zOn" aria-pressed="false">On the stack</button>
+        </div>
+        <div id="xWrap" style="margin-top:12px" hidden><label for="xr">Value chosen for X: <b id="xv">1</b></label><input id="xr" type="range" min="0" max="6" value="1"></div>
+        <p style="margin-top:14px;font-size:15px;color:var(--mute)">Additional and alternative costs (kicker, commander tax, flashback, overload) and cost reductions (affinity, delve, convoke) change what you pay, never the mana value.</p>
+      </div>
+      <div class="mvres" aria-live="polite">
+        <div id="mvName" style="font:700 20px Cinzel,serif"></div>
+        <div id="mvCost" style="margin:8px 0"></div>
+        <div class="big" id="mvBig">0</div>
+        <small id="mvWhy"></small>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Colour comes from three places only</h3>
+        <div class="duo">
+          <div class="box"><p class="ok">Sets colour</p><ul class="tight"><li>Coloured symbols in the mana cost, including hybrid and Phyrexian <span class="cr">CR 202.2</span></li><li>A colour indicator <span class="cr">CR 204.1</span></li><li>A characteristic-defining ability or an effect, like a token described as “red”</li></ul></div>
+          <div class="box"><p class="no">Does not</p><ul class="tight"><li>Frame or border colour: a Forest is colourless</li><li>The artwork</li><li>Symbols in the text box: <i>Gilded Lotus</i> (<span class="mana" data-m="{5}"></span>) taps for coloured mana yet is colourless</li></ul></div>
+        </div>
+        <p style="margin-top:12px;font-size:15px;color:var(--mute)">Colour is not the same as Commander's colour identity.</p>
+      </div>
+      <div>
+        <h3>Same name, different names, or neither</h3>
+        <p>Names are always the English Oracle name, whatever language is printed <span class="cr">CR 201.2</span>. A Spanish <i>Bear Cub</i> is still <i>Bear Cub</i>, and alternate “Godzilla-style” titles have no rules meaning.</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Objects compared</th><th class="c">Same name?</th><th class="c">Different names?</th></tr></thead>
+          <tbody>
+            <tr><td><i>Fire // Ice</i> in a graveyard and a card named <i>Fire</i></td><td class="c ok">Yes</td><td class="c no">No</td></tr>
+            <tr><td><i>Bear Cub</i> and <i>Ambush Wolf</i></td><td class="c no">No</td><td class="c ok">Yes</td></tr>
+            <tr><td>Two face-down creatures (no name at all)</td><td class="c no">No</td><td class="c no">No</td></tr>
+          </tbody>
+        </table></div>
+        <p style="margin-top:10px;font-size:15px">Same name needs at least one name in common. Different names needs every object to have a name and none shared <span class="cr">CR 201.2a–b</span>.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Choosing a card name</h3>
+        <p>When told to “choose a card name” (as <i>Pithing Needle</i> does), you must name a real card in the Oracle reference. A token's name is allowed only if a card has that name too <span class="cr">CR 201.4</span>.</p>
+        <ul class="tight">
+          <li><span class="ok">Allowed:</span> one half of a split card (never both), an adventure's name, the back face of a double-faced card such as <i>Ulrich, Uncontested Alpha</i> <span class="cr">CR 201.4b–f</span></li>
+          <li><span class="no">Not allowed:</span> “Servo”, or any token name no card shares</li>
+        </ul>
+        <p>A card that names itself in its text means <b>this object</b>, not other things with that name. If <i>Bear Cub</i> gains an ability that names <i>Consuming Aberration</i>, that name now means <i>Bear Cub</i>. Since <i>Foundations</i>, non-legendary cards print “this creature” instead.</p>
+      </div>
+      <div>
+        <h3>The type line</h3>
+        <div class="tl" aria-label="Type line structure">
+          <span class="s1">Legendary Snow<small>Supertypes</small></span>
+          <span class="s2">Artifact Creature<small>Card types</small></span>
+          <span class="dash">—</span>
+          <span class="s3">Construct<small>Subtypes</small></span>
+        </div>
+        <p style="margin-top:14px"><b>Supertypes:</b> basic, legendary, snow (plus the older world, and ongoing) <span class="cr">CR 205.4a</span>. A legendary instant or sorcery can be cast only while you control a legendary creature or planeswalker <span class="cr">CR 205.4e</span>.</p>
+        <p><b>Card types:</b> <span id="types"></span></p>
+        <p><b>Subtypes</b> belong to a card type. An object can't gain a subtype that doesn't match one of its types <span class="cr">CR 205.3d</span>, so a non-land artifact can't become a Swamp. Wording matters: “in addition to its other types” adds; without it, the new subtype replaces the old.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Italic text never has rules meaning</h3>
+        <div class="tbox">
+          <p><mark style="--mk:var(--w)">Landfall —</mark> Whenever a land you control enters, you gain 1 life and draw a card.</p>
+          <p><mark style="--mk:var(--r)">Keen Senses —</mark> a flavour word in front of a one-off ability.</p>
+          <p>Flash <mark style="--mk:var(--u)">(You may cast this spell any time you could cast an instant.)</mark></p>
+          <p style="margin:0"><mark style="--mk:var(--g)">A line of story at the bottom of the box.</mark></p>
+        </div>
+        <div class="legend">
+          <div><i style="--mk:var(--w)"></i><span><b>Ability word</b>: groups similar cards, like Landfall on <i>Tatyova, Benthic Druid</i> <span class="cr">CR 207.2c</span></span></div>
+          <div><i style="--mk:var(--r)"></i><span><b>Flavour word</b>: narrative label, common in crossover sets</span></div>
+          <div><i style="--mk:var(--u)"></i><span><b>Reminder text</b>: a summary in parentheses, not the full rule <span class="cr">CR 207.2a</span></span></div>
+          <div><i style="--mk:var(--g)"></i><span><b>Flavour text</b>: worldbuilding quotes</span></div>
+        </div>
+      </div>
+      <div>
+        <h3>Text that does matter</h3>
+        <p><b>The Golden Rule.</b> When card text contradicts the rules, the card wins <span class="cr">CR 101.1</span>.</p>
+        <p><b>Oracle text wins over printed text.</b> Old wording like “Summon” or “remove from the game” is read as its current Oracle text on Scryfall or Gatherer.</p>
+        <p><b>Power and toughness.</b> Power is the combat damage a creature deals; toughness is the damage needed to destroy it <span class="cr">CR 208.1</span>. Vehicles print them even while they're not creatures. A <code>*/*</code> points to a characteristic-defining ability, which works in every zone; an undefined value counts as 0.</p>
+        <p><b>Loyalty and defense.</b> A planeswalker enters with loyalty counters equal to its printed loyalty <span class="cr">CR 209.1</span>; a battle does the same with defense counters.</p>
+        <p style="color:var(--mute);font-size:15px">Not on the L1 exam: Un-set acorn and silver-border mechanics, and Vanguard's hand and life modifiers.</p>
+      </div>
+    </div>
+
+    <div class="sec one">
+      <div><h3>Exam traps: parts of a card</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="1"></div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= EP 2 ================= -->
+<section id="ep2">
+  <div class="chap ch2"><div class="wrap"><div class="num">II</div><div><h2>Types, part 1: permanents</h2><p>Artifacts, creatures, enchantments, lands and planeswalkers. Battles are a permanent type too, but they're left off the L1 exam.</p></div></div></div>
+  <div class="band"><div class="wrap">
+
+    <div class="sec one">
+      <div>
+        <h3>Permanent card, permanent spell, permanent</h3>
+        <div class="flow" style="--n:3">
+          <div class="node"><b>Permanent card</b><span>In hand, library, graveyard, exile or command zone, with at least one permanent type</span></div>
+          <div class="node blu"><b>Permanent spell</b><span>The same card on the stack. It has no targets unless it's an Aura or a keyword like mutate or bestow says so</span></div>
+          <div class="node hl"><b>Permanent</b><span>Only on the battlefield, under the control of whoever controlled the spell</span></div>
+        </div>
+        <p style="margin-top:14px">An object with several card types follows the rules for all of them at once. An artifact creature can be hit by artifact removal and creature removal, and it has summoning sickness.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Lands are played, never cast</h3>
+        <p>Playing a land is a <b>special action</b> <span class="cr">CR 116.2a</span>: it doesn't use the stack, so nobody can respond to it. You can do it in your own main phase, with an empty stack, while you have priority, normally once per turn <span class="cr">CR 305.2</span>.</p>
+        <p>“Put a land onto the battlefield” effects like <i>Rampant Growth</i> are not land plays, so they don't use up your land for the turn. A land that is also another type can only be played as a land <span class="cr">CR 305.9</span>.</p>
+        <p>Lands are colourless unless something says otherwise (<i>Dryad Arbor</i> has a green colour indicator). They only care about summoning sickness if they're also creatures.</p>
+        <p>Non-basic land types (Cave, Desert, Gate, Locus, Urza's and others) have no built-in abilities <span class="cr">CR 205.3i</span>. <i>Wastes</i> is basic but has no land type; its <span class="mana" data-m="{T}"></span>: Add <span class="mana" data-m="{C}"></span> is printed text.</p>
+      </div>
+      <div class="box">
+        <h3>Try it: Blood Moon</h3>
+        <p style="font-size:15px">“Nonbasic lands are Mountains.” Setting a basic land type wipes the land's own text and gives only the new mana ability <span class="cr">CR 305.7</span>.</p>
+        <div class="row" style="margin-bottom:12px"><button id="bmBtn" aria-pressed="false">Blood Moon is on the battlefield</button></div>
+        <div class="oracle" id="bmCard" aria-live="polite"></div>
+        <p style="font-size:15px;margin:10px 0 0">With “in addition to its other land types” (<i>Urborg, Tomb of Yawgmoth</i>), the land keeps everything and gains the new ability.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Summoning sickness</h3>
+        <p>A creature can't attack, and can't use abilities with <span class="mana" data-m="{T}"></span> or <span class="mana" data-m="{Q}"></span> in the cost, unless its controller has controlled it continuously since their most recent turn began <span class="cr">CR 302.6</span>.</p>
+        <div class="scroll"><table>
+          <thead><tr><th>A summoning-sick creature…</th><th class="c">Can it?</th></tr></thead>
+          <tbody id="ssTable"></tbody>
+        </table></div>
+      </div>
+      <div>
+        <h3>It tracks the permanent, not the creature</h3>
+        <div class="flow" style="--n:2;margin-bottom:14px">
+          <div class="node hl"><b>Vehicle played turn 2</b><span>Crewed on turn 3: it can attack right away</span></div>
+          <div class="node bad"><b>Vehicle played turn 3</b><span>Crewed on turn 3: it can't attack without haste</span></div>
+        </div>
+        <p>Gaining control mid-turn makes a creature sick again. That's why <i>Act of Treason</i> says it “gains haste until end of turn”.</p>
+        <p><b>Crew N</b>: “Tap any number of other untapped creatures you control with total power N or greater: This permanent becomes an artifact creature until end of turn.” <span class="cr">CR 702.122a</span>. You may tap more power than needed, and crew a vehicle that's already a creature.</p>
+        <p><b>Dying vs. zero toughness.</b> Lethal damage <i>destroys</i> a creature, so indestructible saves it. Toughness 0 or less puts it into the graveyard without destroying it, so indestructible doesn't help.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>When the creature goes away</h3>
+        <div class="duo">
+          <div class="box"><p class="ok">Equipment</p><p style="font-size:15px">Becomes unattached and <b>stays on the battlefield</b> <span class="cr">CR 704.5n</span>.</p><p style="font-size:15px;margin:0">Equip: “Attach to target creature you control. Activate only as a sorcery.” <span class="cr">CR 702.6a</span>. It can move between your creatures, and can't equip itself.</p></div>
+          <div class="box"><p class="no">Aura</p><p style="font-size:15px">Unattached or illegally attached: <b>put into its owner's graveyard</b> <span class="cr">CR 704.5m</span>.</p><p style="font-size:15px;margin:0">Your <i>Pacifism</i> on an opponent's creature is still yours: controlling the Aura and controlling the creature are separate.</p></div>
+        </div>
+      </div>
+      <div>
+        <h3>Cast an Aura, or just put it there</h3>
+        <div class="scroll"><table>
+          <thead><tr><th></th><th>Cast as a spell</th><th>Enters without being cast</th></tr></thead>
+          <tbody>
+            <tr><td><b>Chooses</b></td><td>A target, defined by Enchant <span class="cr">CR 303.4a</span></td><td>A legal object or player as it enters, <b>not a target</b> <span class="cr">CR 303.4f</span></td></tr>
+            <tr><td><b>Hexproof / shroud</b></td><td class="no">Stops it</td><td class="ok">Ignored</td></tr>
+            <tr><td><b>Protection</b></td><td class="no">Stops it</td><td class="no">Still stops it</td></tr>
+            <tr><td><b>If illegal</b></td><td>Target illegal on resolution: the spell doesn't resolve</td><td>Can't enter attached to an illegal choice</td></tr>
+          </tbody>
+        </table></div>
+        <p style="margin-top:10px;font-size:15px">Example: <i>Sun Titan</i> returning an Aura from your graveyard.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Sagas</h3>
+        <div class="flow" style="--n:4">
+          <div class="node"><b>Enters</b><span>Gets 1 lore counter <span class="cr">714.3a</span></span></div>
+          <div class="node blu"><b>Chapter I</b><span>Triggers, uses the stack</span></div>
+          <div class="node"><b>Your next main phase</b><span>As it begins: +1 lore counter, a turn-based action <span class="cr">714.3b</span></span></div>
+          <div class="node hl"><b>Final chapter</b><span>Sacrificed once its last chapter ability has left the stack <span class="cr">704.5s</span></span></div>
+        </div>
+        <p style="margin-top:14px">That gap gives everyone a window to respond to the last chapter before the Saga goes.</p>
+        <h3 style="margin-top:18px">Predefined artifact tokens</h3>
+        <div class="scroll"><table><tbody id="tokTable"></tbody></table></div>
+      </div>
+      <div class="box">
+        <h3>Planeswalkers: loyalty is a cost</h3>
+        <p style="font-size:15px">Loyalty abilities: your main phase, empty stack, you have priority, once per turn for that permanent <span class="cr">CR 606.3</span>. Adding or removing counters is the <b>cost</b> <span class="cr">CR 606.4</span>, paid before anyone can respond.</p>
+        <div class="stepper" style="grid-template-columns:minmax(0,1fr)">
+          <div class="stage g"><div class="mini" id="pwCard"><b>Planeswalker</b><div class="stat" id="pwLoy">3</div><span style="font-size:13px">loyalty</span></div></div>
+          <ol class="steps" id="pwSteps"></ol>
+        </div>
+        <div class="row"><button id="pwNext">Next step</button><button id="pwReset">Reset</button></div>
+        <p style="font-size:15px;margin:12px 0 0">You can't activate −3 with only 2 loyalty. With exactly 3 you can: it drops to 0, goes to the graveyard, and the ability still resolves. Damage to a planeswalker removes loyalty counters <span class="cr">CR 120.3c</span>. Planeswalkers follow the ordinary legend rule.</p>
+      </div>
+    </div>
+
+    <div class="sec one"><div><h3>Exam traps: permanents</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="2"></div></div></div>
+  </div></div>
+</section>
+
+<!-- ================= EP 3 ================= -->
+<section id="ep3">
+  <div class="chap ch3"><div class="wrap"><div class="num">III</div><div><h2>Types, part 2: all the rest</h2><p>Instants, sorceries and kindred, plus the things that aren't cards at all: tokens and emblems.</p></div></div></div>
+  <div class="band"><div class="wrap">
+
+    <div class="sec">
+      <div>
+        <h3>When can you cast it?</h3>
+        <div class="strip" aria-label="Casting timing across a turn">
+          <div class="hd">Upkeep</div><div class="hd">Draw</div><div class="hd">Main 1</div><div class="hd">Combat</div><div class="hd">Main 2</div><div class="hd">End</div><div class="hd">Opp. turn</div><div class="hd">Response</div>
+          <div class="lbl">Instant: any time you have priority <span class="cr">CR 304</span></div>
+          <div class="y">✓</div><div class="y">✓</div><div class="y">✓</div><div class="y">✓</div><div class="y">✓</div><div class="y">✓</div><div class="y">✓</div><div class="y">✓</div>
+          <div class="lbl">Sorcery: your main phase, empty stack, you have priority <span class="cr">CR 307</span></div>
+          <div></div><div></div><div class="s">✓</div><div></div><div class="s">✓</div><div></div><div></div><div></div>
+        </div>
+        <p style="margin-top:14px">Card text can change sorcery timing (flash, for example). Instants and sorceries share the spell types Adventure, Arcane, Lesson, Omen and Trap <span class="cr">CR 205.3k</span>.</p>
+      </div>
+      <div>
+        <h3>Resolving, or fizzling</h3>
+        <p>An instant or sorcery follows its instructions in order, then goes to its <b>owner's</b> graveyard. It can never enter the battlefield; if something tries, it stays where it was <span class="cr">CR 304.4</span>.</p>
+        <div class="flow" style="--n:3;margin-bottom:12px">
+          <div class="node blu"><b>Resolves</b><span>Targets are checked again <span class="cr">608.2b</span></span></div>
+          <div class="node hl"><b>Some still legal</b><span>Does as much as it can, ignoring the illegal ones</span></div>
+          <div class="node bad"><b>All illegal</b><span>Doesn't resolve. None of it happens</span></div>
+        </div>
+        <div class="oracle"><b>Ice</b> <span class="mana" data-m="{1}{U}"></span>: Tap target permanent. Draw a card.</div>
+        <p style="font-size:15px">If that permanent is gone when <i>Ice</i> resolves, you don't draw either.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Kindred: creature types on non-creatures</h3>
+        <p>Kindred (formerly Tribal) always comes with another card type and shares the creature subtype list <span class="cr">CR 308.1–308.3</span>. That's the only way a non-creature card can be a Goblin or an Eldrazi.</p>
+        <div class="oracle"><b>Tarfire</b> <span class="mana" data-m="{R}"></span> · Kindred Instant — Goblin<br>Tarfire deals 2 damage to any target.</div>
+        <div class="oracle"><b>Goblin Matron</b>: When this creature enters, you may search your library for a <b>Goblin card</b>…</div>
+        <p style="font-size:15px">So <i>Goblin Matron</i> can find <i>Tarfire</i>. Likewise <i>All Is Dust</i> (Kindred Sorcery — Eldrazi) is an Eldrazi spell, and <i>Thornbite Staff</i> is a Kindred Artifact — Shaman Equipment.</p>
+        <p style="font-size:15px">Changeling means “this object is every creature type” and works everywhere, even outside the game <span class="cr">CR 702.73a</span>: see <i>Crib Swap</i> and <i>Nameless Inversion</i>.</p>
+      </div>
+      <div>
+        <h3>The life of a token</h3>
+        <div class="flow" style="--n:3">
+          <div class="node hl"><b>Created</b><span>Enters under its creator's control; that player owns it <span class="cr">111.2</span>. Never cast</span></div>
+          <div class="node blu"><b>Leaves</b><span>Really reaches the graveyard or exile, so “dies” and leaves triggers fire</span></div>
+          <div class="node bad"><b>Ceases to exist</b><span>At the next state-based action check <span class="cr">704.5d</span></span></div>
+        </div>
+        <ul class="tight" style="margin-top:14px">
+          <li>Once a token has left the battlefield it can't move again or come back <span class="cr">CR 111.8</span>. <i>Cloudshift</i> on a token: exiled, never returns.</li>
+          <li>Unnamed tokens are named after their subtypes plus “Token”, e.g. “Elf Warrior Token” <span class="cr">CR 111.4</span>.</li>
+          <li>No mana cost, so mana value 0, unless it's a copy, which copies the mana cost.</li>
+          <li>A token is never a “card”, so “nontoken” and “cards in your graveyard” ignore it.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="box">
+        <h3>Emblems</h3>
+        <ul class="tight">
+          <li>Live in the command zone and are not permanents, so nothing that removes permanents touches them <span class="cr">CR 114.1</span>.</li>
+          <li>No types, no mana cost, no colour; most have no name <span class="cr">CR 114.3</span>.</li>
+          <li>Owned and controlled by the player who gets it <span class="cr">CR 114.2</span>. <i>Chandra, Awakened Inferno</i>'s +2 gives <b>each opponent</b> the emblem, so they own it.</li>
+          <li>Abilities work from the command zone <span class="cr">CR 114.4</span>. <i>Elspeth, Knight-Errant</i>'s −8 emblem: “Artifacts, creatures, enchantments, and lands you control have indestructible.”</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Variant objects</h3>
+        <p><b>Dungeons</b> sit outside the game until you venture in, then go to the command zone with a marker moving room by room. When the last room is done, the dungeon is removed.</p>
+        <p style="color:var(--mute)">Planes and phenomena (Planechase), schemes (Archenemy) and conspiracies (Conspiracy draft) exist, but aren't on the L1 exam.</p>
+      </div>
+    </div>
+
+    <div class="sec one"><div><h3>Exam traps: the rest</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="3"></div></div></div>
+  </div></div>
+</section>
+
+<!-- ================= EP 4 ================= -->
+<section id="ep4">
+  <div class="chap ch4"><div class="wrap"><div class="num">IV</div><div><h2>Zones</h2><p>Where objects live and what happens when they move. Ante is the old eighth zone, banned everywhere and left off the exam.</p></div></div></div>
+  <div class="band"><div class="wrap">
+
+    <div class="sec one">
+      <div class="zonegrid">
+        <div>
+          <div class="row" id="zFilt" role="group" aria-label="Highlight zones" style="margin-bottom:12px"></div>
+          <div class="mat" id="mat"></div>
+        </div>
+        <div class="box" id="zInfo" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Moving zones makes a new object</h3>
+        <p>An object that changes zones becomes a new object with no memory of its previous existence <span class="cr">CR 400.7</span>. Counters, damage, pump effects, stolen control, summoning sickness and once-per-turn limits all reset.</p>
+        <ol class="steps" id="nsSteps"></ol>
+        <div class="row"><button id="nsNext">Next step</button><button id="nsReset">Reset</button></div>
+      </div>
+      <div class="stage b" style="min-height:300px">
+        <div class="stack3" id="nsStack"></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>The exceptions that can follow an object</h3>
+        <ul class="tight">
+          <li>Effects that move a card and then act on it, like <i>Cloudshift</i>: “Exile target creature you control, then return that card to the battlefield under your control.”</li>
+          <li>Leaves-the-battlefield and dies triggers “look back in time” at the object just before it left <span class="cr">CR 603.10a</span>.</li>
+          <li>Commander tax counts casts from the command zone all game.</li>
+        </ul>
+        <h3 style="margin-top:18px">Commanders changing zones</h3>
+        <div class="duo">
+          <div class="box"><b>To graveyard or exile</b><p style="font-size:15px;margin:6px 0 0">It gets there, then may move to the command zone as a state-based action. Dies triggers still fire <span class="cr">CR 903.9a</span>.</p></div>
+          <div class="box"><b>To hand or library</b><p style="font-size:15px;margin:6px 0 0">A replacement effect: it may go to the command zone instead and never arrives <span class="cr">CR 903.9b</span>.</p></div>
+        </div>
+      </div>
+      <div>
+        <h3>Phasing is not a zone change</h3>
+        <div class="scroll"><table>
+          <thead><tr><th></th><th>Flicker (<i>Cloudshift</i>)</th><th>Phase out (<i>Slip Out the Back</i>)</th></tr></thead>
+          <tbody>
+            <tr><td>Leaves the battlefield?</td><td class="ok">Yes</td><td class="no">No <span class="cr">702.26d</span></td></tr>
+            <tr><td>Enter / leave triggers</td><td class="ok">Fire</td><td class="no">Don't fire</td></tr>
+            <tr><td>Counters</td><td class="no">Lost</td><td class="ok">Kept</td></tr>
+            <tr><td>Auras and Equipment</td><td class="no">Fall off</td><td class="ok">Phase out with it <span class="cr">702.26g</span></td></tr>
+            <tr><td>A token</td><td class="no">Gone for good</td><td class="ok">Comes back</td></tr>
+            <tr><td>Summoning sick after?</td><td class="no">Yes</td><td class="ok">No</td></tr>
+          </tbody>
+        </table></div>
+        <p style="margin-top:10px;font-size:15px">A phased-out permanent is treated as though it doesn't exist and phases in during its controller's next untap step, before untapping. Effects can expire while it's away: steal it with <i>Act of Treason</i>, phase it out, and it phases in under its owner's control.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Searching and “fail to find”</h3>
+        <div class="oracle"><b>Rampant Growth</b>: Search your library for a <b>basic land card</b>…</div>
+        <p style="font-size:15px">A stated quality in a hidden zone: you may find nothing, even if one is there <span class="cr">CR 701.23b</span>.</p>
+        <div class="oracle"><b>Demonic Tutor</b>: Search your library for <b>a card</b>…</div>
+        <p style="font-size:15px">Just a quantity: you must find one if you can <span class="cr">CR 701.23d</span>. Either way, shuffle afterwards when the card tells you to.</p>
+      </div>
+      <div>
+        <h3>Small rules that come up a lot</h3>
+        <ul class="tight">
+          <li><b>Hand size</b> is normally 7 and is checked only in your own cleanup step <span class="cr">CR 402.2, 514.1</span>. Hold 15 cards all through your opponent's turn if you like.</li>
+          <li><b>Dies</b> means “put into a graveyard from the battlefield” <span class="cr">CR 700.4</span>. Under <i>Rest in Peace</i> the creature is exiled instead, so it never died.</li>
+          <li><b>Graveyard order</b> can't normally be changed <span class="cr">CR 404.2</span>; tournament rules may allow it in some formats. Several cards arriving at once: the owner picks their order <span class="cr">CR 404.3</span>.</li>
+          <li><b>Exile is in the game.</b> “Outside the game” means your sideboard, for wishes and Learn.</li>
+          <li><b>Face-down exiled cards</b> have no characteristics to players not allowed to see them <span class="cr">CR 406.3a</span>.</li>
+          <li><b>Drawing from an empty library</b> doesn't end the game on the spot; you lose at the next state-based action check.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec one"><div><h3>Exam traps: zones</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="4"></div></div></div>
+  </div></div>
+</section>
+
+<!-- ================= EP 5 ================= -->
+<section id="ep5">
+  <div class="chap ch5"><div class="wrap"><div class="num">V</div><div><h2>Game concepts</h2><p>The golden rules, starting and ending a game, targets, costs, damage, counters and the state-based actions that keep the game tidy.</p></div></div></div>
+  <div class="band"><div class="wrap">
+
+    <div class="sec one">
+      <div>
+        <h3>The four golden rules</h3>
+        <div class="trio" style="grid-template-columns:repeat(auto-fit,minmax(15em,1fr))">
+          <div class="box"><h3>Card beats rulebook</h3><p style="font-size:15px;margin:0"><i>Exploration</i> lets you play an extra land; <i>Reliquary Tower</i> removes your maximum hand size <span class="cr">CR 101.1</span>.</p></div>
+          <div class="box"><h3>“Can't” beats “can”</h3><p style="font-size:15px;margin:0">Regardless of timestamps <span class="cr">CR 101.2</span>. With <i>Platinum Angel</i> out you can't lose, at any life total. <i>Tibalt, Rakish Instigator</i>: “Your opponents can't gain life.”</p></div>
+          <div class="box"><h3>Do what you can</h3><p style="font-size:15px;margin:0">The impossible part of an instruction is ignored <span class="cr">CR 101.3</span>. “Discard two” with one card: discard one. Costs are different: you must pay all of a cost or none.</p></div>
+          <div class="box"><h3>APNAP</h3><p style="font-size:15px;margin:0">Simultaneous choices go active player first, then in turn order, each seeing earlier choices; then everything happens at once <span class="cr">CR 101.4</span>.</p></div>
+        </div>
+        <p style="margin-top:12px;font-size:15px"><b>Can't be countered</b> doesn't make a spell an illegal target. <i>Dismiss</i> (“Counter target spell. Draw a card.”) aimed at <i>Carnage Tyrant</i> resolves, fails to counter it, and you still draw.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Starting the game</h3>
+        <ol class="steps">
+          <li class="on">Decide who chooses to go first: any fair method in game 1; afterwards the loser of the previous game chooses <span class="cr">CR 103.1</span></li>
+          <li class="on">Shuffle and present decks (60+ constructed, 40+ limited)</li>
+          <li class="on">Draw 7; mulligan decisions in turn order <span class="cr">CR 103.5</span></li>
+          <li class="on">Opening-hand actions in turn order, e.g. a Leyline onto the battlefield <span class="cr">CR 103.6</span></li>
+          <li class="on">In a two-player game, the starting player skips their first draw <span class="cr">CR 103.8a</span></li>
+        </ol>
+        <h3 style="margin-top:16px">How a game ends</h3>
+        <ul class="tight">
+          <li>Concede any time, even mid-resolution. Nothing stops it <span class="cr">CR 104.3a</span></li>
+          <li>0 or less life, drew from an empty library, or 10+ poison counters: checked as state-based actions</li>
+          <li>Everyone left loses at once: the game is a draw <span class="cr">CR 104.4a</span></li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>London mulligan</h3>
+        <p style="font-size:15px">Shuffle back, draw a fresh 7, and when you keep, put one card on the bottom for each mulligan. In multiplayer (and Brawl) the first mulligan is free <span class="cr">CR 103.5c</span>.</p>
+        <div class="mull">
+          <div>
+            <label for="mr">Mulligans taken: <b id="mv">1</b></label>
+            <input id="mr" type="range" min="0" max="5" value="1">
+            <div class="row" style="margin-top:8px"><button id="mpBtn" aria-pressed="false">Multiplayer game</button></div>
+          </div>
+          <div>
+            <div class="hand" id="mHand" aria-hidden="true"></div>
+            <p id="mTxt" style="margin:14px 0 0;font-weight:600" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Owner vs. controller</h3>
+        <div class="duo">
+          <div class="box"><b>Owner</b><p style="font-size:15px;margin:6px 0 0">Started the game with the card in their deck <span class="cr">CR 108.3</span>; for a token, whoever created it; for an emblem, whoever got it. Never changes.</p></div>
+          <div class="box"><b>Controller</b><p style="font-size:15px;margin:6px 0 0">Spell: who cast it. Ability: who activated it, or controlled its source when it triggered. Permanent: who it entered under, unless control changes.</p></div>
+        </div>
+        <p style="margin-top:12px">An <b>object</b> is an ability on the stack, a card, a copy of a card, a token, a spell, a permanent or an emblem <span class="cr">CR 109.1</span>. Players and counters are not objects.</p>
+        <p><b>Numbers.</b> You can't choose a negative number or gain negative life; a negative result becomes 0, but power and toughness can go below zero <span class="cr">CR 107.1b</span>. A 1/1 with −3/−3 is −2/−2; give it +2/+2 and it's 0/0, not 2/2.</p>
+      </div>
+      <div>
+        <h3>Targets</h3>
+        <p>Something targets only if it says “target” <span class="cr">CR 115.1</span>, or is an Aura spell (the Aura permanent targets nothing) <span class="cr">CR 115.1b</span>. Equip targets; crew doesn't.</p>
+        <div class="duo">
+          <div class="box"><p class="no" style="margin-bottom:4px">“target”</p><p style="font-size:15px;margin:0">Stopped by hexproof and shroud. Checked when cast and again on resolution <span class="cr">601.2c, 608.2b</span>.</p></div>
+          <div class="box"><p class="ok" style="margin-bottom:4px">“choose”, “each”, a vote</p><p style="font-size:15px;margin:0">No target. <i>Council's Judgment</i> has players vote, so it gets past hexproof.</p></div>
+        </div>
+        <p style="margin-top:12px;font-size:15px">One “target” word can't pick the same thing twice; two separate “target” words can <span class="cr">CR 115.3</span>.</p>
+        <p><b>Costs</b> are paid in full or not at all <span class="cr">CR 118.3</span>, and can't be responded to: <i>Village Rites</i> sacrifices its creature as it's cast. A cost of <span class="mana" data-m="{0}"></span> can be paid; no mana cost can't.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Damage is not life loss</h3>
+        <p>Damage causes life loss. Life loss is not damage.</p>
+        <div class="scroll"><table>
+          <thead><tr><th></th><th class="c"><i>Lightning Bolt</i><br><small>3 damage</small></th><th class="c"><i>Sign in Blood</i><br><small>loses 2 life</small></th></tr></thead>
+          <tbody>
+            <tr><td>Can be prevented</td><td class="c ok">Yes</td><td class="c no">No</td></tr>
+            <tr><td>Triggers “deals damage”</td><td class="c ok">Yes</td><td class="c no">No</td></tr>
+            <tr><td>Doubled by <i>Twinflame Tyrant</i></td><td class="c ok">Yes*</td><td class="c no">No</td></tr>
+          </tbody>
+        </table></div>
+        <p style="font-size:14px;color:var(--mute);margin-top:6px">*When it's your source hitting an opponent or their permanent.</p>
+        <ul class="tight" style="margin-top:8px">
+          <li>To a player: lose that much life, or get poison counters if the source has infect <span class="cr">CR 120.3a–b</span></li>
+          <li>To a creature: marked until cleanup, or −1/−1 counters with wither or infect <span class="cr">CR 120.3d–e</span></li>
+          <li>To a planeswalker: remove that many loyalty counters <span class="cr">CR 120.3c</span></li>
+        </ul>
+        <p style="font-size:15px">Under <i>Platinum Emperion</i> (“Your life total can't change.”) damage is still dealt, so lifelink and damage triggers still work.</p>
+      </div>
+      <div>
+        <h3>Drawing and counters</h3>
+        <p>“Draw three cards” is three separate draws <span class="cr">CR 121.2</span>, so each can be replaced or trigger things on its own.</p>
+        <p>Counters aren't objects. They vanish when their permanent leaves the battlefield. Only +1/+1 and −1/−1 counters cancel each other out, in pairs, as a state-based action <span class="cr">CR 122.3</span>.</p>
+        <h3 style="margin-top:16px">Starting life</h3>
+        <p>20 in a normal game, 40 in Commander.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>State-based actions</h3>
+        <p>Checked whenever a player would get priority, never in the middle of something resolving. They all happen at once, the check repeats until nothing changes, then waiting triggers go on the stack <span class="cr">CR 704.3</span>.</p>
+        <ol class="sba" id="sbaList"></ol>
+      </div>
+      <div>
+        <h3>Watch it: Bolt vs. Tarmogoyf</h3>
+        <div class="oracle" style="font-size:14px"><b>Tarmogoyf</b> <span class="mana" data-m="{1}{G}"></span>: power equals the number of card types among cards in all graveyards; toughness is that number plus 1.</div>
+        <div class="stage r" style="min-height:200px"><div class="mini" id="tgCard"><b>Tarmogoyf</b><div class="stat" id="tgPT">2/3</div><span id="tgDmg" style="font-size:13px">0 damage</span></div></div>
+        <ol class="steps" id="tgSteps" style="margin-top:12px"></ol>
+        <div class="row"><button id="tgNext">Next step</button><button id="tgReset">Reset</button></div>
+      </div>
+    </div>
+
+    <div class="sec one"><div><h3>Exam traps: game concepts</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="5"></div></div></div>
+  </div></div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p><b>Sources.</b> Content comes from the JudgeCast <i>L1 Essentials</i> study guides for episodes 1 to 5. Card text was checked against current Oracle text on Scryfall, and rule numbers against the Comprehensive Rules (reference copy dated 16 January 2026). Where a study guide differed from those, this page follows Scryfall and the Comprehensive Rules.</p>
+    <p>Card art and frames here are simple drawings, not official card images. Magic: The Gathering is a trademark of Wizards of the Coast; this is an unofficial study page.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const ms=t=>t.match(/\{[^}]+\}/g).map(x=>{const v=x.slice(1,-1);let c='';if(/^[WUBRG]$/.test(v))c=v;else if(/^2\/[WUBRG]$/.test(v))return `<span class="ms H" style="--hc:var(--${v[2].toLowerCase()})">2/${v[2]}</span>`;return `<span class="ms ${c}">${v==='T'?'⟳':v==='Q'?'⟲':v}</span>`}).join('');
+document.querySelectorAll('[data-m]').forEach(e=>e.innerHTML=ms(e.dataset.m));
+
+/* ---- card anatomy ---- */
+const parts=[
+ {k:'name',n:'Name',x:8,y:34,rv:'y',t:'Card name',b:`<p>Identifies the object. Its rules name is always the English Oracle name <span class="cr">CR 201.2</span>, so foreign printings and alternate crossover titles don't count.</p><ul class="tight"><li>Split cards have both names outside the stack (<i>Fire</i> and <i>Ice</i>).</li><li>Double-faced and flip cards can have different names depending on which face is up.</li><li>A face-down creature has <b>no name at all</b>: not blank, and not “Morph”.</li></ul>`},
+ {k:'cost',n:'Mana cost',x:292,y:34,rv:'y',t:'Mana cost',b:`<p>Does three jobs: what you pay to cast it, its colour, and its mana value <span class="cr">CR 202</span>. On some <i>Future Sight</i> frames it sits on the left.</p><p><b>No mana cost is not {0}.</b> It's unpayable <span class="cr">CR 202.1b</span>. <i>Ancestral Vision</i> can't be cast normally; it uses suspend. Its mana value is still 0.</p>`},
+ {k:'art',n:'Illustration',x:8,y:140,rv:'n',t:'Illustration',b:`<p>No rules meaning in black-border Magic. A creature drawn with wings doesn't have flying; one holding a sword isn't Equipment. Check the type line, colour indicator and Oracle text.</p>`},
+ {k:'ind',n:'Colour indicator',x:8,y:248,rv:'y',t:'Colour indicator',b:`<p>A coloured dot left of the type line that sets the object's colour <span class="cr">CR 204.1</span>. It appears on cards without a mana cost: <i>Ancestral Vision</i> is blue because of it, and the back face of <i>Ulrich of the Krallenhorde</i> stays red and green after transforming.</p><p style="color:var(--mute)">Ambush Wolf has a mana cost, so no indicator; the dashed circle only marks where one would go.</p>`},
+ {k:'type',n:'Type line',x:150,y:232,rv:'y',t:'Type line',b:`<p>Supertypes, then card types, a long dash, then subtypes. Covered in full further down this chapter.</p>`},
+ {k:'set',n:'Expansion symbol',x:292,y:248,rv:'n',t:'Expansion symbol',b:`<p>Shows the set and rarity by colour: black common, silver uncommon, gold rare, orange-red mythic. More of a guideline than a rule: it has no rules meaning. Old cards that referred to set symbols now have Oracle errata naming the cards instead <span class="cr">CR 206.3</span>.</p><p>Reprints from The List and Mystery Booster keep their old symbol and add a small planeswalker mark bottom left.</p>`},
+ {k:'text',n:'Text box',x:8,y:320,rv:'y',t:'Text box',b:`<p>Upright text is rules text: the card's abilities. Italic text has no rules meaning <span class="cr">CR 207.2</span>. Ambush Wolf's text, from Scryfall:</p><div class="oracle">Flash <i>(You may cast this spell any time you could cast an instant.)</i><br>When this creature enters, exile up to one target card from a graveyard.</div><p>Rules text normally works on the battlefield, or while a spell resolves, unless it says otherwise.</p>`},
+ {k:'pt',n:'Power / toughness',x:292,y:377,rv:'y',t:'Power and toughness',b:`<p>Ambush Wolf is a 4/2: it deals 4 combat damage and is destroyed by 2 damage in one turn <span class="cr">CR 208.1</span>. Toughness 0 or less sends a creature to the graveyard.</p><p>Planeswalkers show loyalty here; battles show defense.</p>`},
+ {k:'foot',n:'Bottom line',x:292,y:404,rv:'n',t:'Collector information',b:`<p>Collector number, rarity letter, set code, language, artist credit, legal line and, on rares and mythics, the holofoil stamp. None of it affects play, but it helps a judge find the exact printing.</p>`}
+];
+const badges=$('#badges');
+badges.innerHTML=parts.map((p,i)=>`<g class="badge" data-k="${p.k}"><circle cx="${p.x}" cy="${p.y}" r="8"/><text x="${p.x}" y="${p.y+3.5}">${i+1}</text></g>`).join('');
+$('#partBtns').innerHTML=parts.map((p,i)=>`<button data-k="${p.k}" aria-pressed="false">${i+1}. ${p.n}</button>`).join('');
+const pick=k=>{const p=parts.find(q=>q.k===k);
+ document.querySelectorAll('#hots .hot').forEach(h=>h.classList.toggle('on',h.dataset.k===k));
+ document.querySelectorAll('#badges .badge').forEach(h=>h.classList.toggle('on',h.dataset.k===k));
+ document.querySelectorAll('#partBtns button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ $('#partBody').innerHTML=`<span class="rv ${p.rv}">${p.rv==='y'?'Has rules meaning':'No rules meaning'}</span><h3>${p.t}</h3>${p.b}`;};
+document.querySelectorAll('#hots .hot,#badges .badge').forEach(h=>h.addEventListener('click',()=>pick(h.dataset.k)));
+$('#partBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)});
+pick('cost');
+
+/* ---- mana value lab ---- */
+const mv=[
+ {n:'Fire // Ice',c:'{1}{R} // {1}{U}',off:()=>[4,'Off the stack a split card adds both halves: 2 + 2 = 4.'],on:()=>[2,'Cast as Fire, the spell has only Fire’s cost {1}{R}: 2.']},
+ {n:'Hangarback Walker',c:'{X}{X}',x:1,off:()=>[0,'X is 0 everywhere except the stack, so 0 in your hand and on the battlefield.'],on:x=>[2*x,`With X = ${x}, the cost is {${x}}{${x}}: ${2*x}.`]},
+ {n:'Reaper King',c:'{2/W}{2/U}{2/B}{2/R}{2/G}',off:()=>[10,'Each hybrid symbol counts its largest part (2), even if you paid with one coloured mana each.'],on:()=>[10,'Same on the stack: 5 × 2 = 10, whatever you actually paid.']},
+ {n:'Ulrich, Uncontested Alpha',c:'back face',off:()=>[5,'A back face uses its front face’s cost: Ulrich of the Krallenhorde, {3}{R}{G} = 5. A token copy of this back face has no front face, so its mana value is 0 (CR 202.3b).'],on:()=>[5,'Still calculated from the front face.']},
+ {n:'Ancestral Vision',c:'no mana cost',off:()=>[0,'No mana cost means mana value 0, and an unpayable cost: cast it with suspend instead.'],on:()=>[0,'Cast through suspend without paying its mana cost; mana value still 0.']},
+ {n:'Tatyova, Benthic Druid',c:'{3}{G}{U}',off:()=>[5,'3 + 1 + 1 = 5. Colour doesn’t matter for mana value.'],on:()=>[5,'Kicker or other extra costs wouldn’t change it either.']}
+];
+let mvI=0,onStack=false;
+$('#mvCards').innerHTML=mv.map((c,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${c.n}</button>`).join('');
+const mvDraw=()=>{const c=mv[mvI],x=+$('#xr').value;$('#xv').textContent=x;
+ const [v,why]=(onStack?c.on:c.off)(x);
+ $('#mvName').textContent=c.n;$('#mvCost').innerHTML=c.c.includes('{')?c.c.split(' // ').map(ms).join(' <span style="opacity:.6">//</span> '):`<span style="color:var(--mute)">${c.c}</span>`;
+ $('#mvBig').textContent=v;$('#mvWhy').textContent=why;
+ $('#xWrap').hidden=!(c.x&&onStack);
+ document.querySelectorAll('#mvCards button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===mvI));
+ $('#zOn').setAttribute('aria-pressed',onStack);$('#zOff').setAttribute('aria-pressed',!onStack);};
+$('#mvCards').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mvI=+b.dataset.i;mvDraw()}});
+$('#zOn').onclick=()=>{onStack=true;mvDraw()};$('#zOff').onclick=()=>{onStack=false;mvDraw()};
+$('#xr').oninput=mvDraw;mvDraw();
+
+$('#types').innerHTML=[['Artifact',1],['Battle',1],['Creature',1],['Enchantment',1],['Instant',0],['Kindred',0],['Land',1],['Planeswalker',1],['Sorcery',0]].map(([t,p])=>`<span class="tag" style="${p?'background:var(--gb)':''}">${t}</span>`).join('')+`<br><span style="font-size:14px;color:var(--mute)">Green = permanent types. An object can have several at once.</span>`;
+
+/* ---- traps ---- */
+/* each trap: [question, short answer, explanation, common mistake, rule] */
+const traps={
+1:[
+ ['Two face-down creatures are on the battlefield. Do they have the same name?','No, and they don’t have different names either.','A face-down creature has no name at all. “Same name” needs a name in common, and “different names” needs every object to have a name. So an effect looking for either finds nothing.','Treating both as named “Morph”.','CR 201.2a–b'],
+ ['Your opponent plays a Spanish Bear Cub with “Oso” printed on it. What is its name?','Bear Cub.','The rules always use the card’s English Oracle name, whatever language is printed. Alternate crossover titles at the top of some cards don’t count either.','Using the printed foreign or promotional title.','CR 201.2'],
+ ['Pithing Needle tells you to choose a card name. Can you name “Servo”?','No.','You must name a real card. A token’s name is only allowed if a card has that exact name too. One half of a split card, an adventure name and the back face of a double-faced card are all allowed.','Thinking any token name will do.','CR 201.4'],
+ ['Ancestral Vision has no mana cost. Can you cast it from your hand for free?','No.','A missing mana cost is not {0}: it’s a cost nobody can pay. You can only cast it another way, like suspend. Its mana value is still 0.','Reading “no cost” as “costs nothing”.','CR 202.1b'],
+ ['What colour is a Forest?','Colourless.','Colour comes only from coloured symbols in the mana cost, a colour indicator, or an effect. A Forest has none of those, so its green frame means nothing.','Going by the frame colour.','CR 202.2'],
+ ['What is the mana value of Fire // Ice?','It depends where the card is: 2 on the stack, 4 everywhere else.','While you cast one half, only that half counts ({1}{R} for Fire = 2). In your hand, library, graveyard or exile both halves add up: 2 + 2 = 4.','Picking one number for every zone.','CR 202.3d'],
+ ['You create a token copy of Ulrich, Uncontested Alpha (Ulrich’s back face). What is its mana value?','0.','The real transformed card borrows its front face’s cost, so it’s 5. A copy of the back face has no front face to borrow from, so it’s 0.','Assuming the copy is 5 like the real card.','CR 202.3b'],
+ ['You cast Reaper King by paying one mana of each colour. What is its mana value?','10.','Each {2/W}-style symbol counts its larger part, 2, however you paid for it. Five symbols × 2 = 10, in every zone.','Counting the 5 mana you actually spent.','CR 202.3'],
+ ['An effect tries to make a non-land artifact into a Swamp. Does it become a Swamp?','No.','Swamp is a land type, and an object can’t get a subtype that doesn’t belong to one of its card types. Without also becoming a land, nothing happens.','Thinking any object can take any subtype.','CR 205.3d'],
+ ['Does the word “Landfall —” on a card do anything by itself?','No.','Ability words, flavour words, reminder text and flavour text are all italic and have no rules meaning. Take “Landfall —” away and the card works exactly the same.','Treating italic text as rules text.','CR 207.2c']],
+2:[
+ ['Your opponent plays a land. Can you respond before it reaches the battlefield?','No.','Playing a land is a special action. It doesn’t use the stack, so there’s nothing to respond to.','Thinking a land play goes on the stack.','CR 116.2a'],
+ ['Blood Moon is out. What can your Reliquary Tower do now?','Only tap for {R}.','When an effect sets a land’s basic land type, the land loses the abilities from its own text. Reliquary Tower loses “no maximum hand size” and its {C} ability, and gets a Mountain’s red mana ability.','Thinking the land keeps its text and also taps for red.','CR 305.7'],
+ ['Your creature entered this turn and has no haste. Can it block? Can you tap it to crew a Vehicle?','Yes to both.','Summoning sickness only stops attacking and abilities with {T} or {Q} in the cost. Blocking is fine, and crew and convoke say “tap an untapped creature”, which isn’t the {T} symbol.','Thinking a summoning-sick creature can do nothing.','CR 302.6'],
+ ['You played a Vehicle last turn and crew it this turn. Can it attack?','Yes.','Summoning sickness asks how long you’ve controlled the permanent, not how long it has been a creature. Had you played the Vehicle this turn, it couldn’t attack without haste.','Thinking it’s sick because it just became a creature.','CR 302.6'],
+ ['Sun Titan returns an Aura from your graveyard to the battlefield. Can you attach it to an opponent’s creature with hexproof?','Yes.','An Aura that isn’t cast doesn’t target. You just choose what it enchants, so hexproof and shroud don’t matter. Protection still stops it.','Thinking hexproof always stops Auras.','CR 303.4f'],
+ ['The creature wearing your Equipment dies. What happens to the Equipment?','It stays on the battlefield, unattached.','Equipment just falls off. An Aura in the same spot would be put into its owner’s graveyard.','Treating Equipment like an Aura.','CR 704.5n'],
+ ['A Saga gets the lore counter for its final chapter. When is it sacrificed?','Only after that chapter’s ability has left the stack.','The final chapter triggers and goes on the stack first. Players can respond while it waits, and the Saga is sacrificed once the ability is gone.','Sacrificing it the moment the counter goes on.','CR 704.5s'],
+ ['A planeswalker with 3 loyalty activates its +1. Can your opponent respond with Lightning Bolt to kill it?','No. It ends up with 1 loyalty.','Adding the loyalty counter is the cost, paid before anyone else gets priority. By the time Bolt is cast the planeswalker has 4, and Bolt removes 3.','Thinking the +1 happens when the ability resolves.','CR 606.4'],
+ ['Can you control two different Jace planeswalkers at once?','Yes, as long as their full names differ.','Planeswalkers use the normal legend rule, which compares names. Sharing the subtype “Jace” doesn’t matter.','Thinking the shared subtype makes them clash.','CR 704.5j']],
+3:[
+ ['Does an instant ever enter the battlefield?','No.','It resolves on the stack and then goes to its owner’s graveyard. If an effect tries to put it onto the battlefield, it stays where it was.','Picturing it landing on the battlefield first.','CR 304.4'],
+ ['You cast Ice (“Tap target permanent. Draw a card.”), but the permanent is gone before Ice resolves. Do you draw?','No.','If every target is illegal when the spell resolves, it does nothing at all, including the parts that didn’t target. If at least one target is still legal, it does as much as it can.','Thinking the untargeted parts still happen.','CR 608.2b'],
+ ['Tarfire is a “Kindred Instant — Goblin”. Is it a creature?','No, but it is a Goblin card.','Kindred lets a non-creature card have creature types. Tarfire is still just an instant, but Goblin Matron (“search your library for a Goblin card”) can find it.','Thinking kindred cards are creatures.','CR 308'],
+ ['A creature token dies. Do “whenever a creature dies” abilities trigger?','Yes.','The token really does go to the graveyard, so dies triggers see it. It stops existing the next time state-based actions are checked.','Thinking tokens vanish before they reach the graveyard.','CR 111.7'],
+ ['You cast Cloudshift on your creature token. Does it come back?','No.','A token that has left the battlefield can’t move to another zone or come back. It’s exiled and then ceases to exist.','Expecting it to return like a card.','CR 111.8'],
+ ['What is the mana value of a 1/1 Soldier token?','0.','Tokens have no mana cost unless the effect that makes them says so, and no mana cost means mana value 0. A token copy of a card is different: it copies that card’s mana cost.','Using the cost of the spell that made it.','CR 202.1b'],
+ ['Can a board wipe, or a spell like Vindicate, remove an emblem?','No.','Emblems live in the command zone and aren’t permanents, so nothing that affects permanents can touch them.','Thinking emblems sit on the battlefield.','CR 114, 408.1']],
+4:[
+ ['You draw your 8th card during your main phase. Do you discard right away?','No.','Maximum hand size is only checked in your own cleanup step. You can hold any number of cards until then.','Discarding as soon as you go over 7.','CR 514.1'],
+ ['Three spells are on the stack and everyone passes. What resolves?','Only the top one.','After it resolves, players get priority again and can act before the next one resolves.','Resolving the whole stack in one go.','CR 117.4, 405.5'],
+ ['You cast Rampant Growth and have a basic land in your library. Must you find it?','No.','When you search a hidden zone for a card with a stated quality, like “basic land card”, you may choose to find nothing. Demonic Tutor (“a card”) is different: you must find one.','Thinking you must find a card that’s there.','CR 701.23b'],
+ ['Can a card that gets cards from “outside the game” take one from exile?','No.','Exile is a zone inside the game. “Outside the game” means places like your sideboard.','Treating exile as outside the game.','CR 406'],
+ ['Your opponent casts Murder on your creature, and you respond with Cloudshift. Does Murder kill it?','No. Murder does nothing.','The creature left the battlefield and came back, so it’s a new object. Murder’s only target is gone, so it doesn’t resolve.','Thinking it’s the same creature because it’s the same card.','CR 400.7'],
+ ['Your creature with +1/+1 counters phases out. Does it lose the counters?','No.','Phasing isn’t a zone change. Counters, attached Auras and Equipment all stay, tokens survive, and nothing triggers on leaving or entering.','Treating phasing like exiling and returning.','CR 702.26d'],
+ ['Rest in Peace is out and your creature is destroyed. Did it “die”?','No.','“Dies” means put into a graveyard from the battlefield. Rest in Peace exiles it instead, so dies triggers don’t fire.','Counting any destroyed creature as died.','CR 700.4']],
+5:[
+ ['One effect says you can do something, and a newer one says you can’t. Which wins?','The “can’t”, always.','Timestamps don’t matter here. When one effect allows something and another forbids it, the forbidding one wins.','Letting the newest effect win.','CR 101.2'],
+ ['Can you cast Dismiss (“Counter target spell. Draw a card.”) targeting Carnage Tyrant, which can’t be countered?','Yes.','“Can’t be countered” doesn’t stop it being targeted. Dismiss resolves, fails to counter it, and you still draw a card.','Thinking it can’t be targeted at all.','CR 101.2'],
+ ['A 1/1 creature gets −3/−3. What is its power and toughness?','−2/−2.','Power and toughness can go below zero. Most other negative results become 0 (you can’t draw −2 cards). The creature is still put into the graveyard for having 0 or less toughness.','Rounding it up to 0/0.','CR 107.1b'],
+ ['Council’s Judgment has players vote on a permanent. Does hexproof protect against it?','No.','Only spells and abilities that say “target” target (plus Aura spells). Voting or choosing isn’t targeting, so hexproof doesn’t help.','Thinking any spell that picks something targets it.','CR 115.1'],
+ ['Sign in Blood makes a player lose 2 life. Is that damage?','No.','Damage causes life loss, but life loss isn’t damage. It can’t be prevented, doesn’t trigger “deals damage” abilities, and damage doublers don’t affect it.','Treating life loss and damage as the same thing.','CR 120.3'],
+ ['Lightning Bolt hits a 2/3 Tarmogoyf, and there is no instant in any graveyard yet. Does Goyf die?','No.','Bolt deals 3 damage, and as its last step goes to the graveyard. That adds an instant, so Goyf becomes 3/4. State-based actions are only checked after Bolt has finished, and 3 damage doesn’t kill a 3/4.','Checking for death the moment damage is dealt.','CR 704.3'],
+ ['You end up with two copies of the same legendary permanent. Is the extra one sacrificed?','No. It’s put into the graveyard.','The legend rule puts the extra ones into the graveyard. That isn’t sacrificing or destroying, so sacrifice triggers don’t fire and indestructible doesn’t help.','Calling it a sacrifice.','CR 704.5j'],
+ ['An indestructible creature gets −5/−5. Does it survive?','No.','Indestructible stops destruction. A creature with 0 or less toughness isn’t destroyed; it’s simply put into the graveyard.','Thinking indestructible saves it from anything.','CR 704.5f']]};
+document.querySelectorAll('[data-traps]').forEach(el=>{el.innerHTML=traps[el.dataset.traps].map(([q,a,w,m,r])=>`<details class="trap"><summary><span class="tq">${q.replace(/\{[^}]+\}/g,x=>ms(x))}</span><span class="tbtn">Show answer</span></summary><div class="tans"><p class="tv">${a.replace(/\{[^}]+\}/g,x=>ms(x))}</p><p>${w.replace(/\{[^}]+\}/g,x=>ms(x))}</p><p class="tm"><b>Common mistake:</b> ${m}</p><span class="cr">${r}</span></div></details>`).join('')});
+
+/* ---- blood moon ---- */
+let bm=false;const bmDraw=()=>{$('#bmBtn').setAttribute('aria-pressed',bm);$('#bmBtn').textContent=bm?'Blood Moon is on the battlefield':'Put Blood Moon onto the battlefield';
+ $('#bmCard').innerHTML=bm?`<b>Reliquary Tower</b> · Land — Mountain<br><span style="text-decoration:line-through;opacity:.5">You have no maximum hand size.<br>${ms('{T}')}: Add ${ms('{C}')}.</span><br>${ms('{T}')}: Add ${ms('{R}')}. <span class="cr">(from being a Mountain)</span>`:`<b>Reliquary Tower</b> · Land<br>You have no maximum hand size.<br>${ms('{T}')}: Add ${ms('{C}')}.`};
+$('#bmBtn').onclick=()=>{bm=!bm;bmDraw()};bmDraw();
+
+$('#ssTable').innerHTML=[['Attack',0],['Use a {T} or {Q} ability',0],['Block',1],['Be tapped for crew or convoke (“Tap an untapped creature…”)',1],['Use abilities without {T} or {Q}',1],['Have its static and triggered abilities work',1]].map(([t,y])=>`<tr><td>${t.replace(/\{[TQ]\}/g,m=>ms(m))}</td><td class="c ${y?'ok':'no'}">${y?'Yes':'No'}</td></tr>`).join('');
+
+$('#tokTable').innerHTML=[['Treasure','{T}, Sacrifice this token: Add one mana of any color.'],['Food','{2}, {T}, Sacrifice this token: You gain 3 life.'],['Clue','{2}, Sacrifice this token: Draw a card.'],['Blood','{1}, {T}, Discard a card, Sacrifice this token: Draw a card.'],['Map','{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.'],['Powerstone','{T}: Add {C}. This mana can’t be spent to cast a nonartifact spell.']].map(([n,t])=>`<tr><td><b>${n}</b></td><td style="font-size:14px">${t.replace(/\{[^}]+\}/g,m=>ms(m))}</td></tr>`).join('');
+
+/* ---- steppers ---- */
+const stepper=(ids,steps,draw)=>{let i=0;const ol=$(ids.list);ol.innerHTML=steps.map(s=>`<li>${s}</li>`).join('');
+ const go=()=>{[...ol.children].forEach((li,j)=>li.classList.toggle('on',j<=i));draw(i);$(ids.next).disabled=i>=steps.length-1};
+ $(ids.next).onclick=()=>{if(i<steps.length-1){i++;go()}};$(ids.reset).onclick=()=>{i=0;go()};go();};
+stepper({list:'#pwSteps',next:'#pwNext',reset:'#pwReset'},['The planeswalker enters with 3 loyalty counters.','You activate +1. Paying the cost adds the counter now.','Your opponent finally gets priority and casts Lightning Bolt at it.','Bolt resolves: 3 damage removes 3 counters. It survives with 1.'],i=>{const l=[3,4,4,1][i];$('#pwLoy').textContent=l});
+stepper({list:'#tgSteps',next:'#tgNext',reset:'#tgReset'},['Two card types are in graveyards: Tarmogoyf is 2/3.','Lightning Bolt resolves and deals 3 damage. No check happens yet.','As its last step, Bolt goes to the graveyard: now there’s an instant too. Goyf is 3/4.','Bolt is done; state-based actions check. 3 damage on a 3/4: it survives.'],i=>{$('#tgPT').textContent=['2/3','2/3','3/4','3/4'][i];$('#tgDmg').textContent=i?'3 damage marked':'0 damage'});
+const nsDraw=i=>{const it=[['Murder',"targets your creature"],['Cloudshift','exile it, then return it']];
+ const st=[[0],[1,0],[0],[0],[0]][i];const gone=i===4;
+ $('#nsStack').innerHTML=st.map(j=>`<div class="si ${gone?'gone':''}"><span>${it[j][0]}</span><small>${it[j][1]}</small></div>`).join('')+`<div style="text-align:center;font-size:14px;color:var(--mute);margin-top:6px">${['Stack: top resolves first','Stack: top resolves first','Cloudshift has resolved','The creature on the battlefield is a new object','Murder: no legal target, does nothing'][i]}</div>`;};
+stepper({list:'#nsSteps',next:'#nsNext',reset:'#nsReset'},['Your opponent casts Murder targeting your creature.','You respond with Cloudshift. It goes on top of the stack.','Cloudshift resolves: the creature is exiled and returns.','The returned card is a new object, with no counters or damage, and summoning sick again.','Murder tries to resolve. Its target is gone, so it does nothing.'],nsDraw);
+
+/* ---- zones ---- */
+const zones=[
+ {k:'lib',n:'Library',own:1,pub:0,ord:1,r:'CR 401',d:'Your deck, face down. You can’t look at it or reorder it unless something tells you to (search, scry, surveil). Drawing from it when empty loses at the next state-based action check.'},
+ {k:'hand',n:'Hand',own:1,pub:0,ord:0,r:'CR 402',d:'You may look at your own hand any time; nobody else can without an effect. Starting and maximum size are normally 7, checked only in your cleanup step.'},
+ {k:'gy',n:'Graveyard',own:1,pub:1,ord:1,r:'CR 404',d:'Anyone can look at any graveyard. Order can’t normally be changed (CR 404.2). Destroyed, sacrificed, discarded, countered and resolved instants and sorceries go here.'},
+ {k:'bf',n:'Battlefield',own:0,pub:1,ord:0,r:'CR 403',d:'Once called “in play”. Only permanents can be here. Each permanent has an owner and a controller, even though everyone shares the zone. Layout has no rules meaning, but control and status must stay clear.'},
+ {k:'stk',n:'Stack',own:0,pub:1,ord:1,r:'CR 405',d:'Spells and abilities wait here. Last in, first out: when everyone passes, only the top object resolves, then players get priority again. Lands, mana abilities, special actions, turn-based actions and state-based actions don’t use it.'},
+ {k:'exi',n:'Exile',own:0,pub:1,ord:0,r:'CR 406',d:'Once “removed from the game”, but it is in the game. Used for removal, temporary banishment and cards waiting to be cast (suspend, foretell, adventures). Face-down exiled cards have no characteristics to players who can’t see them.'},
+ {k:'cmd',n:'Command',own:0,pub:1,ord:0,r:'CR 408',d:'For special objects that aren’t permanents and can’t be destroyed: commanders, emblems and dungeons (and variant cards like planes and schemes).'}];
+const filt=[['all','All zones',()=>1],['pub','Public',z=>z.pub],['hid','Hidden',z=>!z.pub],['ord','Ordered',z=>z.ord],['own','One per player',z=>z.own],['sh','Shared',z=>!z.own]];
+let zSel='stk',zF='all';
+$('#zFilt').innerHTML=filt.map(f=>`<button data-f="${f[0]}" aria-pressed="${f[0]==='all'}">${f[1]}</button>`).join('');
+const zDraw=()=>{const f=filt.find(x=>x[0]===zF)[2];
+ $('#mat').innerHTML=zones.map(z=>`<button class="zone z-${z.k} ${zF!=='all'&&!f(z)?'dim':''} ${zF!=='all'&&f(z)?'lit':''} ${z.k===zSel?'sel':''}" data-k="${z.k}" aria-pressed="${z.k===zSel}"><b>${z.n}</b><span>${z.own?'Each player':'Shared'} · ${z.pub?'public':'hidden'} · ${z.ord?'ordered':'unordered'}</span></button>`).join('');
+ const z=zones.find(x=>x.k===zSel);
+ $('#zInfo').innerHTML=`<h3 style="font-size:26px">${z.n}</h3><div style="margin-bottom:10px"><span class="tag">${z.own?'One per player':'Shared'}</span><span class="tag">${z.pub?'Public':'Hidden'}</span><span class="tag">${z.ord?'Ordered':'Unordered'}</span><span class="cr">${z.r}</span></div><p style="margin:0">${z.d}</p>`;
+ document.querySelectorAll('#zFilt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===zF));};
+$('#mat').addEventListener('click',e=>{const b=e.target.closest('.zone');if(b){zSel=b.dataset.k;zDraw()}});
+$('#zFilt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){zF=b.dataset.f;zDraw()}});
+zDraw();
+
+/* ---- mulligan ---- */
+let mp=false;const mDraw=()=>{const n=+$('#mr').value;$('#mv').textContent=n;const bot=Math.max(0,mp?n-1:n);const keep=Math.max(0,7-bot);
+ $('#mHand').innerHTML=Array.from({length:7},(_,i)=>`<i class="${i>=keep?'bot':''}"></i>`).join('');
+ $('#mpBtn').setAttribute('aria-pressed',mp);
+ $('#mTxt').textContent=n===0?'Keep all 7 cards.':`Draw 7, put ${bot} on the bottom: keep ${keep}.`+(mp&&n>=1?' (First mulligan free.)':'');};
+$('#mr').oninput=mDraw;$('#mpBtn').onclick=()=>{mp=!mp;mDraw()};mDraw();
+
+/* ---- SBAs ---- */
+$('#sbaList').innerHTML=[['A player at 0 or less life loses','704.5a'],['A player who drew from an empty library loses','704.5b'],['A player with 10+ poison counters loses','704.5c'],['A token outside the battlefield ceases to exist','704.5d'],['A spell copy off the stack, or a card copy off the stack and battlefield, ceases to exist','704.5e'],['A creature with toughness 0 or less goes to its owner’s graveyard (not destroyed)','704.5f'],['A creature with lethal damage marked is destroyed','704.5g'],['A creature dealt deathtouch damage is destroyed','704.5h'],['A planeswalker with 0 loyalty goes to its owner’s graveyard','704.5i'],['Legend rule: keep one legendary with that name, the rest go to the graveyard','704.5j'],['An unattached or illegally attached Aura goes to the graveyard','704.5m'],['Illegally attached Equipment or Fortification becomes unattached','704.5n'],['Anything else that’s attached but shouldn’t be becomes unattached','704.5p'],['+1/+1 and −1/−1 counters cancel in pairs','704.5q'],['A Saga past its final chapter, with no chapter ability on the stack, is sacrificed','704.5s']].map(([t,r])=>`<li>${t} <span class="cr">${r}</span></li>`).join('');
+}
+</script>
+</body>
+</html>
