@@ -23,7 +23,7 @@
 --ok:light-dark(#1f7a44,#5cc28a);--no:light-dark(#b8321f,#ef7a5e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
 h1{font-size:clamp(34px,5vw,52px)}
@@ -346,6 +346,46 @@ nav.tabs a{padding:8px 12px;font-size:14px}
 .ms.P{box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
 .pip{min-width:22px;width:auto;padding:0 5px;border-radius:999px}
 .stp:disabled,button:disabled{opacity:.45;cursor:not-allowed}
+
+/* ---------- chapter switcher ---------- */
+nav.tabs .bar{display:flex;align-items:center;gap:8px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
+nav.tabs .bar .wrap{flex:1;margin:0;padding:0;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 28px),transparent);mask:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 28px),transparent);padding-inline:12px}
+nav.tabs .bar .wrap::-webkit-scrollbar{display:none}
+nav.tabs a[aria-current=true]{background:var(--panel);box-shadow:inset 0 -3px 0 var(--ink)}
+.cbtn{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 22px/1 "Source Sans 3",sans-serif;cursor:pointer;display:grid;place-items:center}
+.cbtn:hover:not(:disabled),.cpick:hover{background:var(--panel)}
+.cbtn:disabled{opacity:.35;cursor:default}
+.cbtn:focus-visible,.cpick:focus-visible,.chgrid a:focus-visible,.chend a:focus-visible,.chend button:focus-visible{outline:3px solid var(--u);outline-offset:2px}
+.cpick{flex:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px/1.1 "Source Sans 3",sans-serif;cursor:pointer;text-align:left}
+.cpick .pip{width:30px;height:30px;font-size:14px}
+.cpick .lbl{display:grid}
+.cpick .lbl small{font-size:12px;font-weight:600;color:var(--mute)}
+.cpick .car{font-size:12px;color:var(--mute);transition:transform .2s}
+.cpick[aria-expanded=true] .car{transform:rotate(180deg)}
+.chpanel{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(0,0,0,.35);max-height:calc(100vh - 80px);overflow-y:auto}
+.chpanel[hidden]{display:none}
+.chpanel .in{max-width:1240px;margin:0 auto;padding:18px max(5vw,16px) 22px}
+.chpanel .grp{margin-bottom:16px}
+.chpanel .grp:last-child{margin-bottom:0}
+.chpanel h4{margin:0 0 8px;font:700 13px "Source Sans 3",sans-serif;color:var(--mute)}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+nav.tabs .chgrid a{min-height:0;font-weight:400;font-size:inherit;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);text-decoration:none;background:var(--bg)}
+nav.tabs .chgrid a:hover{background:var(--panel)}
+nav.tabs .chgrid a[aria-current=true]{box-shadow:none;border-color:var(--ink);background:var(--panel)}
+.chgrid .pip{width:30px;height:30px;font-size:14px;grid-row:span 2}
+.chgrid b{grid-column:2;font:700 16px/1.2 Cinzel,Georgia,serif}
+.chgrid span.d{grid-column:2;font-size:13px;line-height:1.35;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chprog{position:absolute;left:0;bottom:-1px;height:3px;background:var(--ink);width:0;transition:width .15s}
+.chend{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px) 40px}
+.chend a{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);text-decoration:none;min-height:44px}
+.chend a:hover{background:var(--panel)}
+.chend a small{font-size:13px;color:var(--mute);font-weight:600}
+.chend a b{font:700 17px/1.2 Cinzel,Georgia,serif;display:flex;align-items:center;gap:8px}
+.chend a.nx{text-align:right;align-items:flex-end;grid-column:3}
+.chend a.pv{grid-column:1}
+.chend button{grid-column:2;align-self:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+.chend button:hover{background:var(--panel)}
+@media(max-width:760px){nav.tabs .bar .wrap{display:none}.cpick{flex:1;min-width:0}.cpick .lbl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chgrid{grid-template-columns:minmax(0,1fr)}.chend{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.chend button{grid-column:1/-1;grid-row:2}.chend a.nx{grid-column:2}.chend a b{font-size:15px}}
 </style>
 </head>
 <body>
@@ -358,6 +398,10 @@ nav.tabs a{padding:8px 12px;font-size:14px}
 </header>
 
 <nav class="tabs" aria-label="Chapters">
+<div class="bar">
+  <button class="cbtn" id="chPrev" aria-label="Previous chapter">‹</button>
+  <button class="cpick" id="chPick" aria-expanded="false" aria-controls="chPanel"><span class="pip k-w" id="chPip">1</span><span class="lbl"><small id="chOf">Chapter 1 of 18</small><span id="chName">Parts of a card</span></span><span class="car" aria-hidden="true">▼</span></button>
+  <button class="cbtn" id="chNext" aria-label="Next chapter">›</button>
   <div class="wrap">
     <a href="#ep1"><span class="pip k-w">1</span>Parts of a card</a>
     <a href="#ep2"><span class="pip k-g">2</span>Permanents</a>
@@ -378,6 +422,9 @@ nav.tabs a{padding:8px 12px;font-size:14px}
     <a href="#ep17"><span class="pip k-g">17</span>Keyword abilities</a>
     <a href="#ep18"><span class="pip k-u">18</span>Commander</a>
   </div>
+</div>
+<div class="chpanel" id="chPanel" hidden><div class="in" id="chGrid"></div></div>
+<div class="chprog" id="chProg"></div>
 </nav>
 
 <!-- ================= EP 1 ================= -->
@@ -2734,6 +2781,44 @@ stepper({list:'#wdSteps',next:'#wdNext',reset:'#wdReset'},['Your opponent contro
  $('#txCastHand').onclick=()=>{h.push(`Cast from hand for ${ms('{1}{U}{B}')}: no tax, and the tax doesn’t go up.`);z='bf';draw()};
  $('#txReset').onclick=reset;reset();}
 
+}
+</script>
+
+<script>
+{
+const secs=[...document.querySelectorAll('section[id^=ep]')];
+const tabs=[...document.querySelectorAll('nav.tabs .wrap a')];
+const info=secs.map((s,i)=>{const t=tabs[i];return{id:s.id,n:i+1,name:t.textContent.replace(/^\d+/,'').trim(),k:t.querySelector('.pip').className.match(/k-\w/)[0],d:(s.querySelector('.chap p')||{}).textContent||''}});
+const groups=[['Cards and zones',0,5],['The turn and the stack',5,11],['Effects and the rules engine',11,15],['Keywords and Commander',15,18]];
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=c=>`<a href="#${c.id}" data-n="${c.n}"><span class="pip ${c.k}">${c.n}</span><b>${esc(c.name)}</b><span class="d">${esc(c.d)}</span></a>`;
+const grid=document.getElementById('chGrid');
+grid.innerHTML=groups.map(([g,a,b])=>`<div class="grp"><h4>${g} · ${a+1}–${b}</h4><div class="chgrid">${info.slice(a,b).map(card).join('')}</div></div>`).join('');
+const panel=document.getElementById('chPanel'),pick=document.getElementById('chPick'),prev=document.getElementById('chPrev'),next=document.getElementById('chNext'),prog=document.getElementById('chProg');
+const open=v=>{panel.hidden=!v;pick.setAttribute('aria-expanded',v);if(v){const c=grid.querySelector('a[aria-current=true]')||grid.querySelector('a');c.focus({preventScroll:true});panel.scrollTop=Math.max(0,c.getBoundingClientRect().top-panel.getBoundingClientRect().top-70)}};
+pick.onclick=()=>open(panel.hidden);
+grid.addEventListener('click',e=>{if(e.target.closest('a'))open(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){open(false);pick.focus()}});
+document.addEventListener('click',e=>{if(!panel.hidden&&!e.target.closest('nav.tabs'))open(false)});
+const go=n=>{const s=secs[n-1];if(s){s.scrollIntoView();history.replaceState(null,'','#'+s.id)}};
+let cur=0;
+const navH=()=>document.querySelector('nav.tabs').offsetHeight;
+const now=()=>{const y=window.scrollY+navH()+40;let n=1;secs.forEach((s,i)=>{if(s.offsetTop<=y)n=i+1});return n};
+prev.onclick=()=>go(now()-1);next.onclick=()=>go(now()+1);
+secs.forEach((s,i)=>{const p=info[i-1],x=info[i+1];const d=document.createElement('div');d.className='chend';
+ d.innerHTML=(p?`<a class="pv" href="#${p.id}"><small>‹ Previous</small><b><span class="pip ${p.k}">${p.n}</span>${esc(p.name)}</b></a>`:'')+`<button type="button">All chapters</button>`+(x?`<a class="nx" href="#${x.id}"><small>Next ›</small><b><span class="pip ${x.k}">${x.n}</span>${esc(x.name)}</b></a>`:'');
+ d.querySelector('button').onclick=e=>{e.stopPropagation();window.scrollTo({top:secs[i].offsetTop-80});open(true)};
+ s.appendChild(d)});
+const update=()=>{const y=window.scrollY+navH()+40;let n=0;secs.forEach((s,i)=>{if(s.offsetTop<=y)n=i+1});
+ if(n===0){prog.style.width='0'}else{const s=secs[n-1],f=Math.min(1,Math.max(0,(y-s.offsetTop)/s.offsetHeight));prog.style.width=((n-1+f)/secs.length*100)+'%';prog.style.background=`var(--${info[n-1].k.slice(2)})`}
+ const show=n||1;if(show===cur)return;cur=show;const c=info[show-1];
+ document.getElementById('chPip').className='pip '+c.k;document.getElementById('chPip').textContent=c.n;
+ document.getElementById('chName').textContent=c.name;document.getElementById('chOf').textContent=`Chapter ${c.n} of ${secs.length}`;
+ prev.disabled=show<=1;next.disabled=show>=secs.length;
+ tabs.forEach((t,i)=>t.setAttribute('aria-current',i===show-1));grid.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',+a.dataset.n===show));
+ const t=tabs[show-1],w=t.parentElement;w.scrollTo({left:t.offsetLeft-w.offsetLeft-w.clientWidth/2+t.offsetWidth/2,behavior:'smooth'})};
+let raf=0;window.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;update()})},{passive:true});
+window.addEventListener('resize',update);window.addEventListener('hashchange',update);window.addEventListener('load',()=>setTimeout(update,50));update();
 }
 </script>
 </body>
