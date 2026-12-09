@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MTG Rules Primer</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#18151d">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MTG Rules">
 <meta name="claude:search" content="An illustrated study guide to the core rules of Magic: The Gathering, covering parts of a card, permanent and non-permanent types, zones and game concepts. Readers click through an interactive card anatomy, a mana value lab, a zone map, a mulligan calculator, step-by-step rules scenarios, card previews and a picture-based multiple-choice quiz for each chapter. Eighteen chapters, from card anatomy through priority, combat, the stack, layers, replacement effects, state-based actions, keywords and Commander, each banded in one of the five mana colours, like a judge's study binder.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3161,6 +3168,11 @@ document.querySelectorAll('details.qblock[data-quiz]').forEach(box=>{
   };
   draw(false);
 });
+}
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
 }
 </script>
 </body>
