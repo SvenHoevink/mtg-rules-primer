@@ -21,6 +21,8 @@ An illustrated, interactive study page for the rules of Magic: The Gathering, co
 17. Keyword abilities
 18. Commander
 
+Every chapter has a picture-based multiple-choice quiz, a quick yes-or-no quiz and a set of exam traps.
+
 The content is based on the JudgeCast *L1 Essentials* study guides (episodes 1–18). Card text and official rulings were checked against Scryfall, and rule numbers against the official Comprehensive Rules (effective 19 June 2026). Tournament shortcuts come from the official Magic Tournament Rules.
 
 **Live site:** https://svenhoevink.github.io/mtg-rules-primer/
