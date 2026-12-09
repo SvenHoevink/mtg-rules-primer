@@ -455,7 +455,7 @@ nav.tabs a{padding:8px 12px;font-size:14px}
           <button id="zOn" aria-pressed="false">On the stack</button>
         </div>
         <div id="xWrap" style="margin-top:12px" hidden><label for="xr">Value chosen for X: <b id="xv">1</b></label><input id="xr" type="range" min="0" max="6" value="1"></div>
-        <p style="margin-top:14px;font-size:15px;color:var(--mute)">Additional and alternative costs (kicker, commander tax, flashback, overload) and cost reductions (affinity, delve, convoke) change what you pay, never the mana value.</p>
+        <p style="margin-top:14px;font-size:15px;color:var(--mute)">Additional and alternative costs (kicker, commander tax, flashback, overload) , cost reductions (affinity) and other ways to pay (delve, convoke) change what you pay, never the mana value.</p>
       </div>
       <div class="mvres" aria-live="polite">
         <div id="mvName" style="font:700 20px Cinzel,serif"></div>
@@ -469,7 +469,7 @@ nav.tabs a{padding:8px 12px;font-size:14px}
       <div>
         <h3>Colour comes from three places only</h3>
         <div class="duo">
-          <div class="box"><p class="ok">Sets colour</p><ul class="tight"><li>Coloured symbols in the mana cost, including hybrid and Phyrexian <span class="cr">CR 202.2</span></li><li>A colour indicator <span class="cr">CR 204.1</span></li><li>A characteristic-defining ability or an effect, like a token described as “red”</li></ul></div>
+          <div class="box"><p class="ok">Sets colour</p><ul class="tight"><li>Coloured symbols in the mana cost, including hybrid and Phyrexian <span class="cr">CR 202.2</span></li><li>A colour indicator <span class="cr">CR 202.2e</span></li><li>A characteristic-defining ability or an effect, like a token described as “red”</li></ul></div>
           <div class="box"><p class="no">Does not</p><ul class="tight"><li>Frame or border colour: a Forest is colourless</li><li>The artwork</li><li>Symbols in the text box: <i>Gilded Lotus</i> (<span class="mana" data-m="{5}"></span>) taps for coloured mana yet is colourless</li></ul></div>
         </div>
         <p style="margin-top:12px;font-size:15px;color:var(--mute)">Colour is not the same as Commander's colour identity.</p>
@@ -539,6 +539,8 @@ nav.tabs a{padding:8px 12px;font-size:14px}
       </div>
     </div>
 
+    <div class="sec one"><div><h3>Also from this episode</h3><ul class="more"><li>The alternate title on a crossover printing has no effect on game play: for game rules and effects the card has only its Oracle name, so that's the name you choose <span class="cr">201.4, 201.6</span>.</li></ul></div></div>
+
     <div class="sec one">
       <div><h3>Exam traps: parts of a card</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="1"></div></div>
     </div>
@@ -565,10 +567,10 @@ nav.tabs a{padding:8px 12px;font-size:14px}
     <div class="sec">
       <div>
         <h3>Lands are played, never cast</h3>
-        <p>Playing a land is a <b>special action</b> <span class="cr">CR 116.2a</span>: it doesn't use the stack, so nobody can respond to it. You can do it in your own main phase, with an empty stack, while you have priority, normally once per turn <span class="cr">CR 305.2</span>.</p>
+        <p>Playing a land is a <b>special action</b> <span class="cr">CR 116.2a</span>: it doesn't use the stack, so nobody can respond to it. You can do it in your own main phase, with an empty stack, while you have priority, normally once per turn <span class="cr">CR 305.1–305.2</span>.</p>
         <p>“Put a land onto the battlefield” effects like <i>Rampant Growth</i> are not land plays, so they don't use up your land for the turn. A land that is also another type can only be played as a land <span class="cr">CR 305.9</span>.</p>
         <p>Lands are colourless unless something says otherwise (<i>Dryad Arbor</i> has a green colour indicator). They only care about summoning sickness if they're also creatures.</p>
-        <p>Non-basic land types (Cave, Desert, Gate, Locus, Urza's and others) have no built-in abilities <span class="cr">CR 205.3i</span>. <i>Wastes</i> is basic but has no land type; its <span class="mana" data-m="{T}"></span>: Add <span class="mana" data-m="{C}"></span> is printed text.</p>
+        <p>Non-basic land types (Cave, Desert, Gate, Locus, Urza's and others) have no built-in abilities <span class="cr">CR 205.3i, 305.6</span>. <i>Wastes</i> is basic but has no land type; its <span class="mana" data-m="{T}"></span>: Add <span class="mana" data-m="{C}"></span> is printed text.</p>
       </div>
       <div class="box">
         <h3>Try it: Blood Moon</h3>
@@ -604,7 +606,7 @@ nav.tabs a{padding:8px 12px;font-size:14px}
       <div>
         <h3>When the creature goes away</h3>
         <div class="duo">
-          <div class="box"><p class="ok">Equipment</p><p style="font-size:15px">Becomes unattached and <b>stays on the battlefield</b> <span class="cr">CR 704.5n</span>.</p><p style="font-size:15px;margin:0">Equip: “Attach to target creature you control. Activate only as a sorcery.” <span class="cr">CR 702.6a</span>. It can move between your creatures, and can't equip itself.</p></div>
+          <div class="box"><p class="ok">Equipment</p><p style="font-size:15px">Becomes unattached and <b>stays on the battlefield</b> <span class="cr">CR 704.5n</span>.</p><p style="font-size:15px;margin:0">Equip [cost]: “[Cost]: Attach this permanent to target creature you control. Activate only as a sorcery.” <span class="cr">CR 702.6a</span>. It can move between your creatures, and can't equip itself.</p></div>
           <div class="box"><p class="no">Aura</p><p style="font-size:15px">Unattached or illegally attached: <b>put into its owner's graveyard</b> <span class="cr">CR 704.5m</span>.</p><p style="font-size:15px;margin:0">Your <i>Pacifism</i> on an opponent's creature is still yours: controlling the Aura and controlling the creature are separate.</p></div>
         </div>
       </div>
@@ -629,7 +631,7 @@ nav.tabs a{padding:8px 12px;font-size:14px}
         <div class="flow" style="--n:4">
           <div class="node"><b>Enters</b><span>Gets 1 lore counter <span class="cr">714.3a</span></span></div>
           <div class="node blu"><b>Chapter I</b><span>Triggers, uses the stack</span></div>
-          <div class="node"><b>Your next main phase</b><span>As it begins: +1 lore counter, a turn-based action <span class="cr">714.3b</span></span></div>
+          <div class="node"><b>Your next precombat main phase</b><span>As it begins: +1 lore counter, a turn-based action <span class="cr">714.3c</span></span></div>
           <div class="node hl"><b>Final chapter</b><span>Sacrificed once its last chapter ability has left the stack <span class="cr">704.5s</span></span></div>
         </div>
         <p style="margin-top:14px">That gap gives everyone a window to respond to the last chapter before the Saga goes.</p>
@@ -647,6 +649,8 @@ nav.tabs a{padding:8px 12px;font-size:14px}
         <p style="font-size:15px;margin:12px 0 0">You can't activate −3 with only 2 loyalty. With exactly 3 you can: it drops to 0, goes to the graveyard, and the ability still resolves. Damage to a planeswalker removes loyalty counters <span class="cr">CR 120.3c</span>. Planeswalkers follow the ordinary legend rule.</p>
       </div>
     </div>
+
+    <div class="sec one"><div><h3>Also from this episode</h3><ul class="more"><li>Damage to a planeswalker removes loyalty; it isn't life loss <span class="cr">120.3c</span>.</li><li>A planeswalker that leaves and comes back is a new object, so it can activate a loyalty ability again that turn <span class="cr">400.7, 606.3</span>.</li><li>A creature you haven't controlled continuously since your most recent turn began can't attack or use abilities with the tap or untap symbol in their cost, including a <i>Dryad Arbor</i> you just played <span class="cr">302.6</span>.</li></ul></div></div>
 
     <div class="sec one"><div><h3>Exam traps: permanents</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="2"></div></div></div>
   </div></div>
@@ -711,7 +715,7 @@ nav.tabs a{padding:8px 12px;font-size:14px}
       <div class="box">
         <h3>Emblems</h3>
         <ul class="tight">
-          <li>Live in the command zone and are not permanents, so nothing that removes permanents touches them <span class="cr">CR 114.1</span>.</li>
+          <li>Live in the command zone and are not permanents, so nothing that removes permanents touches them <span class="cr">CR 114.1, 114.5, 408.1</span>.</li>
           <li>No types, no mana cost, no colour; most have no name <span class="cr">CR 114.3</span>.</li>
           <li>Owned and controlled by the player who gets it <span class="cr">CR 114.2</span>. <i>Chandra, Awakened Inferno</i>'s +2 gives <b>each opponent</b> the emblem, so they own it.</li>
           <li>Abilities work from the command zone <span class="cr">CR 114.4</span>. <i>Elspeth, Knight-Errant</i>'s −8 emblem: “Artifacts, creatures, enchantments, and lands you control have indestructible.”</li>
@@ -724,13 +728,15 @@ nav.tabs a{padding:8px 12px;font-size:14px}
       </div>
     </div>
 
+    <div class="sec one"><div><h3>Also from this episode</h3><ul class="more"><li>The player who creates a token owns it, even if another player's spell told them to <span class="cr">111.2</span>.</li><li>Instants and sorceries normally go to the graveyard as the last step of resolving <span class="cr">608.2n</span>; an effect such as flashback can send them to exile instead.</li></ul></div></div>
+
     <div class="sec one"><div><h3>Exam traps: the rest</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="3"></div></div></div>
   </div></div>
 </section>
 
 <!-- ================= EP 4 ================= -->
 <section id="ep4">
-  <div class="chap ch4"><div class="wrap"><div class="num">IV</div><div><h2>Zones</h2><p>Where objects live and what happens when they move. Ante is the old eighth zone, banned everywhere and left off the exam.</p></div></div></div>
+  <div class="chap ch4"><div class="wrap"><div class="num">IV</div><div><h2>Zones</h2><p>Where objects live and what happens when they move. Ante is the old eighth zone, forbidden in tournament play and left off the exam.</p></div></div></div>
   <div class="band"><div class="wrap">
 
     <div class="sec one">
@@ -765,7 +771,7 @@ nav.tabs a{padding:8px 12px;font-size:14px}
         </ul>
         <h3 style="margin-top:18px">Commanders changing zones</h3>
         <div class="duo">
-          <div class="box"><b>To graveyard or exile</b><p style="font-size:15px;margin:6px 0 0">It gets there, then may move to the command zone as a state-based action. Dies triggers still fire <span class="cr">CR 903.9a</span>.</p></div>
+          <div class="box"><b>To graveyard or exile</b><p style="font-size:15px;margin:6px 0 0">It gets there, then may move to the command zone as a state-based action. If it went to the graveyard from the battlefield, dies triggers still fire <span class="cr">CR 903.9a, 700.4</span>.</p></div>
           <div class="box"><b>To hand or library</b><p style="font-size:15px;margin:6px 0 0">A replacement effect: it may go to the command zone instead and never arrives <span class="cr">CR 903.9b</span>.</p></div>
         </div>
       </div>
@@ -777,7 +783,7 @@ nav.tabs a{padding:8px 12px;font-size:14px}
             <tr><td>Leaves the battlefield?</td><td class="ok">Yes</td><td class="no">No <span class="cr">702.26d</span></td></tr>
             <tr><td>Enter / leave triggers</td><td class="ok">Fire</td><td class="no">Don't fire</td></tr>
             <tr><td>Counters</td><td class="no">Lost</td><td class="ok">Kept</td></tr>
-            <tr><td>Auras and Equipment</td><td class="no">Fall off</td><td class="ok">Phase out with it <span class="cr">702.26g</span></td></tr>
+            <tr><td>Auras and Equipment</td><td class="no">Aura to graveyard, Equipment unattached <span class="cr">704.5m–n</span></td><td class="ok">Phase out with it <span class="cr">702.26g</span></td></tr>
             <tr><td>A token</td><td class="no">Gone for good</td><td class="ok">Comes back</td></tr>
             <tr><td>Summoning sick after?</td><td class="no">Yes</td><td class="ok">No</td></tr>
           </tbody>
@@ -800,12 +806,14 @@ nav.tabs a{padding:8px 12px;font-size:14px}
           <li><b>Hand size</b> is normally 7 and is checked only in your own cleanup step <span class="cr">CR 402.2, 514.1</span>. Hold 15 cards all through your opponent's turn if you like.</li>
           <li><b>Dies</b> means “put into a graveyard from the battlefield” <span class="cr">CR 700.4</span>. Under <i>Rest in Peace</i> the creature is exiled instead, so it never died.</li>
           <li><b>Graveyard order</b> can't normally be changed <span class="cr">CR 404.2</span>; tournament rules may allow it in some formats. Several cards arriving at once: the owner picks their order <span class="cr">CR 404.3</span>.</li>
-          <li><b>Exile is in the game.</b> “Outside the game” means your sideboard, for wishes and Learn.</li>
-          <li><b>Face-down exiled cards</b> have no characteristics to players not allowed to see them <span class="cr">CR 406.3a</span>.</li>
+          <li><b>Exile is in the game.</b> “Outside the game” means your sideboard, for wishes and Learn <span class="cr">CR 400.11a</span>.</li>
+          <li><b>Face-down exiled cards</b> have no characteristics, and only players an effect allows can look at them <span class="cr">CR 406.3, 406.3a</span>.</li>
           <li><b>Drawing from an empty library</b> doesn't end the game on the spot; you lose at the next state-based action check.</li>
         </ul>
       </div>
     </div>
+
+    <div class="sec one"><div><h3>Also from this episode</h3><ul class="more"><li>You may look at face-down spells and permanents you control at any time, but not other players' <span class="cr">708.5</span>.</li><li>Cards going to a hand, library or graveyard always go to their owner's <span class="cr">400.3</span>.</li></ul></div></div>
 
     <div class="sec one"><div><h3>Exam traps: zones</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="4"></div></div></div>
   </div></div>
@@ -833,7 +841,7 @@ nav.tabs a{padding:8px 12px;font-size:14px}
       <div>
         <h3>Starting the game</h3>
         <ol class="steps">
-          <li class="on">Decide who chooses to go first: any fair method in game 1; afterwards the loser of the previous game chooses <span class="cr">CR 103.1</span></li>
+          <li class="on">Decide who chooses to go first: any mutually agreeable method (coin, dice) in game 1; afterwards the loser of the previous game chooses <span class="cr">CR 103.1</span></li>
           <li class="on">Shuffle and present decks (60+ constructed, 40+ limited)</li>
           <li class="on">Draw 7; mulligan decisions in turn order <span class="cr">CR 103.5</span></li>
           <li class="on">Opening-hand actions in turn order, e.g. a Leyline onto the battlefield <span class="cr">CR 103.6</span></li>
@@ -875,9 +883,9 @@ nav.tabs a{padding:8px 12px;font-size:14px}
       </div>
       <div>
         <h3>Targets</h3>
-        <p>Something targets only if it says “target” <span class="cr">CR 115.1</span>, or is an Aura spell (the Aura permanent targets nothing) <span class="cr">CR 115.1b</span>. Equip targets; crew doesn't.</p>
+        <p>Something targets only if it says “target” (directly or through a keyword such as equip) <span class="cr">CR 115.1a–e</span>, or is an Aura spell (the Aura permanent targets nothing) <span class="cr">CR 115.1b</span>. Equip targets; crew doesn't.</p>
         <div class="duo">
-          <div class="box"><p class="no" style="margin-bottom:4px">“target”</p><p style="font-size:15px;margin:0">Stopped by hexproof and shroud. Checked when cast and again on resolution <span class="cr">601.2c, 608.2b</span>.</p></div>
+          <div class="box"><p class="no" style="margin-bottom:4px">“target”</p><p style="font-size:15px;margin:0">Stopped by shroud, and by hexproof when an opponent is targeting. Checked when cast and again on resolution <span class="cr">601.2c, 608.2b</span>.</p></div>
           <div class="box"><p class="ok" style="margin-bottom:4px">“choose”, “each”, a vote</p><p style="font-size:15px;margin:0">No target. <i>Council's Judgment</i> has players vote, so it gets past hexproof.</p></div>
         </div>
         <p style="margin-top:12px;font-size:15px">One “target” word can't pick the same thing twice; two separate “target” words can <span class="cr">CR 115.3</span>.</p>
@@ -929,6 +937,8 @@ nav.tabs a{padding:8px 12px;font-size:14px}
       </div>
     </div>
 
+    <div class="sec one"><div><h3>Also from this episode</h3><ul class="more"><li>Magic uses only whole numbers; if something could create a fraction, the card says whether to round up or down <span class="cr">107.1a</span>.</li><li>Indestructible ignores the lethal-damage and deathtouch state-based actions, but not 0 toughness <span class="cr">702.12b, 704.5f</span>.</li></ul></div></div>
+
     <div class="sec one"><div><h3>Exam traps: game concepts</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="5"></div></div></div>
   </div></div>
 </section>
@@ -962,7 +972,7 @@ nav.tabs a{padding:8px 12px;font-size:14px}
         <h3>What holding priority lets you do</h3>
         <div class="duo">
           <div class="box"><h3>Cast a spell</h3><p style="font-size:15px;margin:0">An instant any time you have priority. Anything else only in your main phase, with the stack empty <span class="cr">CR 117.1a</span>.</p></div>
-          <div class="box"><h3>Activate an ability</h3><p style="font-size:15px;margin:0">Any time you have priority, unless the ability says otherwise <span class="cr">CR 117.1b</span>.</p></div>
+          <div class="box"><h3>Activate an ability</h3><p style="font-size:15px;margin:0">Any time you have priority, unless the ability or a rule says otherwise (e.g. loyalty abilities, <span class="cr">606.3</span>) <span class="cr">CR 117.1b</span>.</p></div>
           <div class="box"><h3>Take a special action</h3><p style="font-size:15px;margin:0">Some at any time, such as turning a face-down creature face up; others only in your main phase with an empty stack, such as playing a land <span class="cr">CR 117.1c, 116.2</span>.</p></div>
           <div class="box"><h3>Activate mana abilities</h3><p style="font-size:15px;margin:0">Whenever you have priority, <b>and</b> also whenever you're asked to pay mana, even in the middle of casting or resolving something <span class="cr">CR 117.1d</span>.</p></div>
         </div>
@@ -989,15 +999,15 @@ nav.tabs a{padding:8px 12px;font-size:14px}
         <h3>Holding priority</h3>
         <p>Because you get priority back after casting (117.3c), you can respond to your own spell before anyone else can. You cast <i>Lightning Bolt</i>, keep priority, and cast <i>Twincast</i> copying it.</p>
         <div class="oracle"><b>Twincast</b> <span class="mana" data-m="{U}{U}"></span><br>Copy target instant or sorcery spell. You may choose new targets for the copy.</div>
-        <p style="font-size:15px">If you had passed first, your opponent could counter the Bolt, leaving Twincast with nothing to copy. Holding priority guarantees the copy exists. Your opponent can still respond to everything afterwards.</p>
+        <p style="font-size:15px">If you had passed first, your opponent could counter the Bolt, leaving Twincast with nothing to copy. Holding priority guarantees you can cast Twincast while the Bolt is still on the stack. Your opponent can still respond to both, for example by countering the Bolt so Twincast has no legal target <span class="cr">608.2b</span>.</p>
         <div class="box" style="margin-top:12px">
           <h3>At a tournament: shortcuts <span class="mtr">MTR 4.2</span></h3>
           <ul class="tight" style="font-size:15px;margin:0">
             <li>When you put something on the stack you're assumed to pass priority, unless you clearly say you're holding it.</li>
-            <li>Passing with an empty stack in your first main phase: your opponent is assumed to act in the beginning of combat step, not your main phase.</li>
-            <li>“Go”, “Your turn” and similar: your opponent is assumed to act in your end step.</li>
+            <li>Saying “Combat?” in your first main phase with an empty stack: if your opponent acts, they're assumed to act in the beginning of combat step unless they say otherwise, and you still get priority in that step afterwards.</li>
+            <li>“Your turn” and similar propose passing priority through the rest of your turn. If your opponent then acts “at end of turn”, that's in your end step, and you still get priority there afterwards.</li>
           </ul>
-          <p class="note" style="margin-bottom:0">These are Magic Tournament Rules conventions, not Comprehensive Rules. Casual games don't have to follow them.</p>
+          <p class="note" style="margin-bottom:0">These are Magic Tournament Rules conventions, not Comprehensive Rules.</p>
         </div>
       </div>
       <div>
@@ -1028,7 +1038,7 @@ nav.tabs a{padding:8px 12px;font-size:14px}
             <tr><td>Cast an instant, or a spell with flash</td><td class="c"><span class="pill u">instant</span></td></tr>
             <tr><td>Activate most abilities (incl. <i>Mishra's Factory</i> becoming a creature)</td><td class="c"><span class="pill u">instant</span></td></tr>
             <tr><td>Turn a face-down creature face up</td><td class="c"><span class="pill u">instant</span> <span class="cr">116.2b</span></td></tr>
-            <tr><td>Cast a creature, artifact, enchantment, planeswalker, battle or sorcery</td><td class="c"><span class="pill n">sorcery</span> <span class="cr">505.6a</span></td></tr>
+            <tr><td>Cast a creature, artifact, enchantment, planeswalker, battle or sorcery</td><td class="c"><span class="pill n">sorcery</span> <span class="cr">117.1a, 505.6a</span></td></tr>
             <tr><td>Play a land (also only once per turn by default)</td><td class="c"><span class="pill n">sorcery</span> <span class="cr">116.2a</span></td></tr>
             <tr><td>Loyalty abilities (one per planeswalker per turn)</td><td class="c"><span class="pill n">sorcery</span> <span class="cr">606.3</span></td></tr>
             <tr><td>Equip</td><td class="c"><span class="pill n">sorcery</span> <span class="cr">702.6a</span></td></tr>
@@ -1052,13 +1062,15 @@ nav.tabs a{padding:8px 12px;font-size:14px}
       </div>
     </div>
 
+    <div class="sec one"><div><h3>Also from this episode</h3><ul class="more"><li>Something that triggers in the untap step waits until a player would next get priority, usually in upkeep <span class="cr">502.4</span>.</li><li>If state-based actions happen or something triggers during cleanup, players get priority, and another cleanup step follows <span class="cr">514.3a</span>.</li><li>Waiting triggers go on the stack in APNAP order, each player choosing the order of their own <span class="cr">603.3b</span>.</li></ul></div></div>
+
     <div class="sec one"><div><h3>Exam traps: timing and priority</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="6"></div></div></div>
   </div></div>
 </section>
 
 <!-- ================= EP 7 ================= -->
 <section id="ep7">
-  <div class="chap ch2"><div class="wrap"><div class="num">VII</div><div><h2>Steps &amp; phases</h2><p>Five phases, eleven possible steps, and what the game does by itself in each one. Comprehensive Rules sections 500 to 514.</p></div></div></div>
+  <div class="chap ch2"><div class="wrap"><div class="num">VII</div><div><h2>Steps &amp; phases</h2><p>Five phases, ten steps (eleven when first strike adds a second combat damage step), and what the game does by itself in each one. Comprehensive Rules sections 500 to 514.</p></div></div></div>
   <div class="band"><div class="wrap">
 
     <div class="sec one">
@@ -1085,7 +1097,7 @@ nav.tabs a{padding:8px 12px;font-size:14px}
           <li><b>Mana empties</b> at the end of every step and phase, not just at the end of the turn <span class="cr">CR 500.5</span>. Mana made in upkeep is gone by your draw step.</li>
           <li><b>“At the beginning of”</b> triggers trigger as the step starts and go on the stack before the active player gets priority <span class="cr">CR 500.6</span>.</li>
           <li><b>Steps with priority</b> only end when every player passes in a row with the stack empty. An empty stack alone isn't enough <span class="cr">CR 500.2</span>.</li>
-          <li><b>Skipped steps:</b> no attackers means no declare blockers and no combat damage step <span class="cr">CR 508.8</span>. In a two-player game the starting player skips their first draw step <span class="cr">CR 103.8a</span>; in other multiplayer games nobody does <span class="cr">103.8c</span>.</li>
+          <li><b>Skipped steps:</b> no attackers means no declare blockers and no combat damage step <span class="cr">CR 508.8</span>. In a two-player game the starting player skips their first draw step <span class="cr">CR 103.8a</span>; in Two-Headed Giant the starting team skips it <span class="cr">103.8b</span>; in other multiplayer games nobody does <span class="cr">103.8c</span>.</li>
           <li><b>Precombat main</b> is only the first main phase. Any other main phase, including one after a skipped combat, is postcombat <span class="cr">CR 505.1a</span>.</li>
         </ul>
         <div class="oracle"><b>Flickerwisp</b> <span class="mana" data-m="{1}{W}{W}"></span><br>Flying<br>When this creature enters, exile another target permanent. Return that card to the battlefield under its owner's control at the beginning of the next end step.</div>
@@ -1110,6 +1122,8 @@ nav.tabs a{padding:8px 12px;font-size:14px}
         <p style="font-size:15px">The normal draw happens first as a turn-based action <span class="cr">504.1</span>; the Mine's trigger goes on the stack afterwards, and players can respond to it.</p>
       </div>
     </div>
+
+    <div class="sec one"><div><h3>Also from this episode</h3><ul class="more"><li>Drawing from an empty library doesn't lose you the game until state-based actions are checked <span class="cr">704.5b</span>.</li><li>Only the active player discards to hand size in cleanup <span class="cr">514.1</span>.</li><li>Each planeswalker still gets only one loyalty ability per turn, across both main phases <span class="cr">606.3</span>.</li><li>Phasing happens before untapping, so a permanent that phases in also untaps <span class="cr">502.1, 502.3</span>.</li></ul></div></div>
 
     <div class="sec one"><div><h3>Exam traps: steps and phases</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="7"></div></div></div>
   </div></div>
@@ -1155,8 +1169,8 @@ nav.tabs a{padding:8px 12px;font-size:14px}
           <li>Choose attackers: untapped creatures you've controlled since your turn began, or with haste <span class="cr">508.1a, 302.6</span>.</li>
           <li>Choose what each attacks: a player, a planeswalker, or a battle.</li>
           <li>Check restrictions (“can't attack”) and requirements (“attacks each combat if able”). Obey as many requirements as possible without breaking a restriction <span class="cr">508.1c–d</span>.</li>
-          <li>Pay any costs to attack, such as <i>Propaganda</i>'s {2} per creature. The total is locked in <span class="cr">508.1h</span>.</li>
           <li>Tap the attackers (vigilance skips this). Tapping isn't a cost <span class="cr">508.1f</span>.</li>
+          <li>Pay any costs to attack, such as <i>Propaganda</i>'s {2} per creature. The total is locked in <span class="cr">508.1h</span>.</li>
           <li>They become attacking creatures, and “whenever … attacks” abilities trigger <span class="cr">508.1k, 508.1m</span>.</li>
         </ol>
         <p style="font-size:15px">An illegal declaration is rewound to the moment before it <span class="cr">CR 733</span>.</p>
@@ -1209,12 +1223,12 @@ nav.tabs a{padding:8px 12px;font-size:14px}
       <div>
         <h3>Put onto the battlefield attacking</h3>
         <div class="oracle"><b>Kaalia of the Vast</b> <span class="mana" data-m="{1}{R}{W}{B}"></span><br>Flying<br>Whenever Kaalia attacks an opponent, you may put an Angel, Demon, or Dragon creature card from your hand onto the battlefield tapped and attacking that opponent.</div>
-        <p>A creature put onto the battlefield attacking was never declared as an attacker, so “whenever this creature attacks” abilities don't trigger for it <span class="cr">CR 508.4</span>. Its controller chooses what it's attacking, as long as that's something a creature could legally attack.</p>
+        <p>A creature put onto the battlefield attacking was never declared as an attacker, so “whenever this creature attacks” abilities don't trigger for it <span class="cr">CR 508.4</span>. Unless the effect says what it's attacking (Kaalia says: that opponent), its controller chooses. Attack restrictions such as Propaganda or defender don't apply to it <span class="cr">508.4c</span>.</p>
         <p style="font-size:15px">If that happens during declare blockers or later, it enters unblocked <span class="cr">CR 506.3d</span>.</p>
       </div>
       <div>
         <h3>Leaving combat</h3>
-        <p>A creature is removed from combat if it leaves the battlefield, changes controller, phases out, or an effect says so. Regenerating also removes it <span class="cr">CR 506.4</span>. Once declared, an effect that would have stopped it attacking or blocking doesn't remove it <span class="cr">506.4a</span>.</p>
+        <p>A creature is removed from combat if it leaves the battlefield, changes controller, phases out, or an effect says so. Regenerating, or stopping being a creature, also removes it <span class="cr">CR 506.4</span>. Once declared, an effect that would have stopped it attacking or blocking doesn't remove it <span class="cr">506.4a</span>.</p>
         <div class="duo">
           <div class="oracle" style="margin:0"><b>Reconnaissance</b> <span class="mana" data-m="{W}"></span><br>{0}: Remove target attacking creature you control from combat and untap it.</div>
           <div class="oracle" style="margin:0"><b>Maze of Ith</b><br>{T}: Untap target attacking creature. Prevent all combat damage that would be dealt to and dealt by that creature this turn.</div>
@@ -1222,6 +1236,8 @@ nav.tabs a{padding:8px 12px;font-size:14px}
         <p style="font-size:15px;margin-top:10px">Maze of Ith doesn't remove the creature from combat; it is still attacking, just untapped and harmless. All creatures leave combat as the end of combat step ends <span class="cr">CR 511.3</span>.</p>
       </div>
     </div>
+
+    <div class="sec one"><div><h3>Also from this episode</h3><ul class="more"><li>You never have to pay a cost (such as Propaganda's) to satisfy an attack requirement <span class="cr">508.1d</span>.</li><li>Summoning sickness only stops attacking and abilities with the tap or untap symbol in their cost; a new creature can block <span class="cr">302.6</span>.</li><li>Blocking doesn't tap the blocker; only attacking has a tap step <span class="cr">508.1f</span>.</li><li>Lethal damage for trample ignores indestructible and prevention effects <span class="cr">702.19b</span>.</li><li>Lifelink isn't a trigger: the life is gained as the damage is dealt <span class="cr">702.15b</span>.</li><li>Players get priority after each combat damage step, so you can act between first-strike and regular damage <span class="cr">510.3</span>.</li></ul></div></div>
 
     <div class="sec one"><div><h3>Exam traps: combat</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="8"></div></div></div>
   </div></div>
@@ -1294,9 +1310,11 @@ nav.tabs a{padding:8px 12px;font-size:14px}
           <li><i>Cyclonic Rift</i> overloaded changes “target” to “each”, so it targets nothing and gets past hexproof.</li>
         </ul>
         <div class="oracle"><b>Cyclonic Rift</b> <span class="mana" data-m="{1}{U}"></span><br>Return target nonland permanent you don't control to its owner's hand.<br>Overload {6}{U}</div>
-        <div class="node bad" style="margin:14px 0 0"><b>Can't finish? Rewind.</b><span>If any step can't be completed, the whole cast is reversed and payments are cancelled. Mana abilities you used may also be reversed, but not if cards moved from a library or something random happened <span class="cr">CR 733.1</span>.</span></div>
+        <div class="node bad" style="margin:14px 0 0"><b>Can't finish? Rewind.</b><span>If any step can't be completed, the whole cast is reversed and payments are cancelled. Mana abilities you used may also be reversed, unless they moved cards to or from a library, shuffled a library, or revealed cards from it <span class="cr">CR 733.1</span>.</span></div>
       </div>
     </div>
+
+    <div class="sec one"><div><h3>Also from this episode</h3><ul class="more"><li>You can only start casting a spell if a rule or effect allows it and nothing forbids it <span class="cr">601.3</span>.</li><li>Cast triggers go on the stack above the spell, so they resolve first <span class="cr">601.2i, 405.5</span>.</li><li>Targets are chosen before the total cost, so costs like Fireball's {1} per extra target can see them <span class="cr">601.2c, 601.2f</span>.</li><li>The same object can't be chosen twice for one instance of the word “target” <span class="cr">115.3</span>.</li></ul></div></div>
 
     <div class="sec one"><div><h3>Exam traps: casting a spell</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="9"></div></div></div>
   </div></div>
@@ -1371,11 +1389,11 @@ nav.tabs a{padding:8px 12px;font-size:14px}
           </div>
           <div class="verdict" id="fsV" aria-live="polite"></div>
         </div>
-        <p class="note">Compare <i>Valakut, the Molten Pinnacle</i>: “Whenever a Mountain you control enters, if you control at least five other Mountains, …” Destroy a Mountain in response and the trigger does nothing.</p>
+        <p class="note">Compare <i>Valakut, the Molten Pinnacle</i>: “Whenever a Mountain you control enters, if you control at least five other Mountains, …” If you control exactly five other Mountains and one of them is destroyed in response, the trigger does nothing when it resolves <span class="cr">603.4</span>.</p>
       </div>
       <div>
         <h3>Looking back in time</h3>
-        <p>Normally the game checks triggers by looking at how things are just <b>after</b> an event. Leaves-the-battlefield triggers, sacrifice triggers, and a few others look at how things were just <b>before</b> it <span class="cr">CR 603.10a</span>.</p>
+        <p>Normally the game checks triggers by looking at how things are just <b>after</b> an event. Leaves-the-battlefield triggers, sacrifice triggers, and a few others look at how things were just <b>before</b> it <span class="cr">CR 603.10, 603.10a</span>.</p>
         <p style="font-size:15px">That's why <i>Blood Artist</i> sees the creatures that die alongside it in a <i>Day of Judgment</i>, including itself.</p>
         <div class="oracle"><b>Rest in Peace</b> <span class="mana" data-m="{1}{W}"></span><br>When this enchantment enters, exile all graveyards.<br>If a card or token would be put into a graveyard from anywhere, exile it instead.</div>
         <p style="font-size:15px">With <i>Rest in Peace</i> out, creatures don't die: they're exiled instead, so <i>Blood Artist</i> never triggers.</p>
@@ -1406,6 +1424,8 @@ nav.tabs a{padding:8px 12px;font-size:14px}
       </div>
     </div>
 
+    <div class="sec one"><div><h3>Also from this episode</h3><ul class="more"><li>Once a trigger is on the stack it exists independently of its source: destroying the creature in response doesn't stop it <span class="cr">113.7a</span>.</li><li>A delayed triggered ability triggers only once, the next time its event happens, unless it has a stated duration such as “this turn” <span class="cr">603.7b</span>.</li><li>A delayed “at the beginning of the next end step” trigger created during the end step waits for the next turn's end step; the step doesn't back up <span class="cr">513.2</span>.</li><li>When a player would get priority, state-based actions are performed first, then waiting triggers go on the stack, then the check repeats <span class="cr">704.3</span>.</li><li>A modal trigger can't use a mode that has no legal targets; if no mode can be chosen, the ability is removed from the stack <span class="cr">603.3c</span>.</li><li>An ability triggers once per event, but can trigger repeatedly if one event has multiple occurrences: five creatures dying at once trigger Blood Artist five times <span class="cr">603.2c</span>.</li></ul></div></div>
+
     <div class="sec one"><div><h3>Exam traps: triggered abilities</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="10"></div></div></div>
   </div></div>
 </section>
@@ -1422,7 +1442,7 @@ nav.tabs a{padding:8px 12px;font-size:14px}
           <div class="node"><b>1. Intervening if</b><span>Triggers only: is the condition still true? <span class="cr">608.2a</span></span></div>
           <div class="node blu"><b>2. Check targets</b><span>All illegal: it doesn't resolve. Some illegal: those are ignored <span class="cr">608.2b</span></span></div>
           <div class="node"><b>3. Follow the text</b><span>In the order written, reading the whole sentence <span class="cr">608.2c</span></span></div>
-          <div class="node"><b>4. Make choices</b><span>Any not already made while casting <span class="cr">608.2d</span></span></div>
+          <div class="node"><b>4. Make choices as you go</b><span>Any not already made while casting, made while applying the effect <span class="cr">608.2d</span></span></div>
           <div class="node hl"><b>5. To the graveyard</b><span>The very last step, for instants and sorceries <span class="cr">608.2n</span></span></div>
         </div>
       </div>
@@ -1465,8 +1485,8 @@ nav.tabs a{padding:8px 12px;font-size:14px}
     <div class="sec">
       <div>
         <h3>Permanent spells</h3>
-        <p>A creature, artifact, enchantment, planeswalker or battle spell resolves by entering the battlefield under its caster's control <span class="cr">CR 608.3a</span>. An Aura spell checks its target first; if the target is illegal, it goes to the graveyard <span class="cr">608.3b</span>.</p>
-        <p style="font-size:15px">Once a spell that can legally resolve starts resolving, it finishes, even if something during resolution moves it <span class="cr">608.2m</span>.</p>
+        <p>A creature, artifact, enchantment, planeswalker or battle spell resolves by entering the battlefield under the control of the spell's controller <span class="cr">CR 608.3a</span>. An Aura spell checks its target first; if the target is illegal, it goes to the graveyard <span class="cr">608.3b</span>.</p>
+        <p style="font-size:15px">Once an instant, sorcery or ability that can legally resolve starts resolving, it finishes, even if something during resolution moves it off the stack <span class="cr">608.2m</span>.</p>
       </div>
       <div>
         <h3>Spells cast while another resolves</h3>
@@ -1474,6 +1494,8 @@ nav.tabs a{padding:8px 12px;font-size:14px}
         <p style="font-size:15px">Choices affecting several players are made in APNAP order, one action at a time <span class="cr">608.2e</span>.</p>
       </div>
     </div>
+
+    <div class="sec one"><div><h3>Also from this episode</h3><ul class="more"><li>Cast triggers (cascade, storm, prowess) trigger when the spell becomes cast, so they still happen even if the spell later fizzles <span class="cr">601.2i</span>.</li><li>After any spell or ability resolves, the active player receives priority, whoever controlled it <span class="cr">117.3b</span>.</li><li>An ability isn't put in a graveyard: as the last part of its resolution it is removed from the stack and ceases to exist <span class="cr">608.2n</span>.</li></ul></div></div>
 
     <div class="sec one"><div><h3>Exam traps: resolving</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="11"></div></div></div>
   </div></div>
@@ -1521,14 +1543,14 @@ nav.tabs a{padding:8px 12px;font-size:14px}
           <li><b>“Until end of turn”</b> ends in the cleanup step <span class="cr">514.2</span>.</li>
           <li><b>No stated duration</b> lasts for the rest of the game. <i>Donate</i>: “Target player gains control of target permanent you control.” It never comes back <span class="cr">611.2a</span>.</li>
           <li><b>“For as long as”</b>: if that duration never starts, or ends before it applies, the effect does nothing at all <span class="cr">611.2b</span>. Remove <i>Sower of Temptation</i> in response to its trigger and you never gain control.</li>
-          <li><b>“Until your next turn”</b>: <i>Teferi's Protection</i>'s effects last until your next turn begins.</li>
+          <li><b>“Until your next turn”</b>: <i>Teferi's Protection</i>'s life-total lock and protection from everything last until your next turn begins.</li>
         </ul>
         <div class="oracle"><b>Sower of Temptation</b> <span class="mana" data-m="{2}{U}{U}"></span><br>Flying<br>When this creature enters, gain control of target creature for as long as this creature remains on the battlefield.</div>
       </div>
       <div>
         <h3>Counters vs. pump</h3>
         <div class="duo">
-          <div class="box"><b><i>Travel Preparations</i></b><p style="font-size:15px;margin:6px 0 0">Puts +1/+1 counters: a one-shot effect. The counters stay until the permanent leaves.</p></div>
+          <div class="box"><b><i>Travel Preparations</i></b><p style="font-size:15px;margin:6px 0 0">Puts +1/+1 counters: a one-shot effect. The counters stay until they're removed or the permanent leaves the battlefield <span class="cr">122.2</span>.</p></div>
           <div class="box"><b><i>Giant Growth</i></b><p style="font-size:15px;margin:6px 0 0">“Gets +3/+3 until end of turn”: a continuous effect that wears off in cleanup.</p></div>
         </div>
         <h3 style="margin-top:18px">Effects that change the rules</h3>
@@ -1540,16 +1562,18 @@ nav.tabs a{padding:8px 12px;font-size:14px}
       <div>
         <h3>“Until” exile: <i>Banishing Light</i></h3>
         <div class="oracle"><b>Banishing Light</b> <span class="mana" data-m="{2}{W}"></span><br>When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.</div>
-        <p style="font-size:15px">One ability, with a built-in return. As soon as Banishing Light leaves, a second one-shot effect returns the card at once; nothing goes on the stack <span class="cr">CR 610.3</span>. If Banishing Light leaves before its trigger resolves, nothing is exiled at all.</p>
+        <p style="font-size:15px">One ability, with a built-in return. As soon as Banishing Light leaves, a second one-shot effect returns the card at once; nothing goes on the stack <span class="cr">CR 610.3</span>. If Banishing Light leaves before its trigger resolves, nothing is exiled at all <span class="cr">610.3b</span>.</p>
         <p style="font-size:15px">The returning card is a new object: no counters, and its Auras are gone. A token never comes back.</p>
       </div>
       <div>
         <h3>Compare: <i>Oblivion Ring</i></h3>
         <div class="oracle"><b>Oblivion Ring</b> <span class="mana" data-m="{2}{W}"></span><br>When this enchantment enters, exile another target nonland permanent.<br>When this enchantment leaves the battlefield, return the exiled card to the battlefield under its owner's control.</div>
         <p style="font-size:15px">Two separate triggers. Destroy O-Ring with its enter trigger on the stack: the leave trigger resolves first and returns nothing, then the enter trigger exiles the target <b>for good</b>.</p>
-        <p style="font-size:15px"><b>Timestamps:</b> a permanent gets one when it enters; an Aura or Equipment gets a new one each time it's attached <span class="cr">CR 613.7, 613.7e</span>.</p>
+        <p style="font-size:15px"><b>Timestamps:</b> a permanent gets one when it enters; an Aura or Equipment gets a new one each time it's attached <span class="cr">CR 613.7d, 613.7e</span>.</p>
       </div>
     </div>
+
+    <div class="sec one"><div><h3>Also from this episode</h3><ul class="more"><li>“For as long as” ends when its condition stops: if <i>Sower of Temptation</i> leaves later, its “for as long as this creature remains on the battlefield” duration is over and you lose control.</li><li>A continuous effect from a resolving spell gets its timestamp when it's created <span class="cr">613.7b</span>.</li></ul></div></div>
 
     <div class="sec one"><div><h3>Exam traps: effects</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="12"></div></div></div>
   </div></div>
@@ -1585,7 +1609,7 @@ nav.tabs a{padding:8px 12px;font-size:14px}
     <div class="sec one">
       <div>
         <h3>Layer calculator: <i>Grizzly Bears</i></h3>
-        <p>Start with a 2/2 and pile on effects. The table walks through layers 6 and 7 in order.</p>
+        <p>Start with a 2/2 and pile on effects. The table walks through layers 4 to 7 in order.</p>
         <div class="lcalc">
           <div>
             <div class="row" id="lyOpts" role="group" aria-label="Effects on Grizzly Bears">
@@ -1623,10 +1647,12 @@ nav.tabs a{padding:8px 12px;font-size:14px}
       <div>
         <h3>Layer 1: copies</h3>
         <div class="oracle"><b>Clone</b> <span class="mana" data-m="{3}{U}"></span><br>You may have this creature enter as a copy of any creature on the battlefield.</div>
-        <p style="font-size:15px">A copy takes only the <b>copiable values</b>: what's printed, plus other copy effects <span class="cr">CR 707.2</span>. It doesn't copy counters, Auras, Equipment, tapped status, or pump and type-changing effects. Clone copying a pumped Bears is a 2/2.</p>
-        <p style="font-size:15px">Layer 1 has two sublayers: 1a copy effects, then 1b face-down status <span class="cr">613.2a–b</span>. A face-down morph is a nameless 2/2 with no other characteristics <span class="cr">708.2</span>.</p>
+        <p style="font-size:15px">A copy takes only the <b>copiable values</b>: what's printed, as modified by other copy effects, face-down status, and “as … enters” abilities that set power and toughness <span class="cr">CR 707.2</span>. It doesn't copy counters, Auras, Equipment, tapped status, or pump and type-changing effects. Clone copying a pumped Bears is a 2/2.</p>
+        <p style="font-size:15px">Layer 1 has two sublayers: 1a copy effects, then 1b face-down status <span class="cr">613.2a–b</span>. A face-down morph is a 2/2 creature with no text, no name, no subtypes and no mana cost <span class="cr">702.37a, 708.2a</span>.</p>
       </div>
     </div>
+
+    <div class="sec one"><div><h3>Also from this episode</h3><ul class="more"><li>An effect that has started applying in one layer keeps applying in the later layers to the same objects, even if the ability creating it is removed during this process <span class="cr">613.6</span>.</li></ul></div></div>
 
     <div class="sec one"><div><h3>Exam traps: layers</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="13"></div></div></div>
   </div></div>
@@ -1701,7 +1727,7 @@ nav.tabs a{padding:8px 12px;font-size:14px}
           <li>Effects that change <b>who controls</b> something as it enters <span class="cr">616.1b</span>.</li>
           <li>Effects that make it enter as a <b>copy</b> <span class="cr">616.1c</span>.</li>
           <li>Effects that make it enter <b>back face up</b> <span class="cr">616.1d</span>.</li>
-          <li>Then <b>any</b> remaining effect, chosen by the affected player or the affected object's controller (owner if none) <span class="cr">616.1e</span>.</li>
+          <li>Then <b>any</b> remaining effect, chosen by the affected player or the affected object's controller (owner if none) <span class="cr">616.1, 616.1e</span>.</li>
           <li>Repeat with whatever is still applicable <span class="cr">616.1f</span>.</li>
         </ol>
         <p style="font-size:15px"><i>Thought Reflection</i> plus another draw replacement: the drawing player chooses the order (official ruling).</p>
@@ -1714,6 +1740,8 @@ nav.tabs a{padding:8px 12px;font-size:14px}
         <p style="font-size:15px">After <i>Skullcrack</i> (“Damage can't be prevented this turn.”), prevention effects still apply but prevent nothing, any extra effects they have still happen, and shields aren't used up <span class="cr">CR 615.12</span>.</p>
       </div>
     </div>
+
+    <div class="sec one"><div><h3>Also from this episode</h3><ul class="more"><li>With <i>Rest in Peace</i> on the battlefield, “dies” abilities don't trigger: cards and tokens are never put into a graveyard (Rest in Peace ruling, <span class="cr">700.4</span>).</li><li>“Enters with” and “As … enters” are replacement effects on how the permanent enters <span class="cr">614.1c</span>; a choice they need is made before it enters <span class="cr">614.12a</span>.</li><li>You can pay life only if your life total is at least that amount: at 1 life you can't pay 2 life for <i>Hallowed Fountain</i>, so it enters tapped <span class="cr">119.4</span>.</li><li>If an event can't happen, only a self-replacement effect can replace it <span class="cr">614.17c</span>.</li></ul></div></div>
 
     <div class="sec one"><div><h3>Exam traps: replacement effects</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="14"></div></div></div>
   </div></div>
@@ -1732,7 +1760,7 @@ nav.tabs a{padding:8px 12px;font-size:14px}
             <label class="num2" style="margin-bottom:8px">Toughness after effects (before −X/−X) <input type="number" id="sbT" min="0" max="12" value="3"></label>
             <label for="sbM">−X/−X effect: <b id="sbMv">0</b></label><input id="sbM" type="range" min="0" max="6" value="0">
             <label for="sbD">Damage marked: <b id="sbDv">3</b></label><input id="sbD" type="range" min="0" max="8" value="3">
-            <div class="row" id="sbK" style="margin-top:8px"><button data-k="dt" aria-pressed="false">Some damage was from deathtouch</button><button data-k="ind" aria-pressed="false">Indestructible</button></div>
+            <div class="row" id="sbK" style="margin-top:8px"><button data-k="dt" aria-pressed="false">Deathtouch damage dealt since the last check</button><button data-k="ind" aria-pressed="false">Indestructible</button></div>
             <div class="row" style="margin-top:10px"><button id="sbPre1"><i>Darksteel Myr</i> + <i>Disfigure</i></button><button id="sbPre2">Indestructible vs. 5 damage</button></div>
           </div>
           <div>
@@ -1766,7 +1794,7 @@ nav.tabs a{padding:8px 12px;font-size:14px}
             <tr><th colspan="2">Attachments</th></tr>
             <tr><td>704.5m</td><td>An Aura attached illegally or to nothing goes to the graveyard</td></tr>
             <tr><td>704.5n</td><td>Equipment or a Fortification attached illegally becomes unattached and stays</td></tr>
-            <tr><td>704.5p</td><td>A creature or battle that's attached becomes unattached (and other non-Aura, non-Equipment permanents)</td></tr>
+            <tr><td>704.5p</td><td>A creature or battle that's attached becomes unattached (and any other permanent that isn't an Aura, Equipment or Fortification)</td></tr>
             <tr><th colspan="2">Counters and Sagas</th></tr>
             <tr><td>704.5q</td><td>+1/+1 and −1/−1 counters cancel in pairs</td></tr>
             <tr><td>704.5r</td><td>Extra counters above a stated maximum are removed</td></tr>
@@ -1810,6 +1838,8 @@ nav.tabs a{padding:8px 12px;font-size:14px}
         <p style="font-size:15px">If several state-based actions would have the same result at once, a single replacement effect replaces all of them <span class="cr">704.7</span>.</p>
       </div>
     </div>
+
+    <div class="sec one"><div><h3>Also from this episode</h3><ul class="more"><li><i>Lightning Bolt</i> on a 2/3 <i>Tarmogoyf</i>: if no instant was in a graveyard, Bolt goes to the graveyard before state-based actions are checked, Tarmogoyf becomes 3/4 and survives (Tarmogoyf ruling).</li><li>An attempted draw from an empty library counts “since the last time state-based actions were checked” <span class="cr">704.5b</span>.</li><li>A token that leaves the battlefield still triggers “dies” abilities before it ceases to exist <span class="cr">111.7</span>.</li><li>A planeswalker with 0 loyalty is put into the graveyard, not destroyed, so indestructible doesn't save it <span class="cr">704.5i</span>.</li><li>The legend rule puts the extras into the graveyard; it isn't destruction, and it does trigger “dies” abilities <span class="cr">704.5j, 700.4</span>.</li><li>Protection: an Aura with the stated quality is put into the graveyard; Equipment with it becomes unattached but stays on the battlefield <span class="cr">702.16c–d</span>.</li></ul></div></div>
 
     <div class="sec one"><div><h3>Exam traps: state-based actions</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="15"></div></div></div>
   </div></div>
@@ -1876,7 +1906,7 @@ nav.tabs a{padding:8px 12px;font-size:14px}
         </div>
         <ul class="tight" style="margin-top:12px">
           <li>Scry 0 is not a scry: “whenever you scry” doesn't trigger <span class="cr">701.22b</span>.</li>
-          <li>Mill more cards than you have? Mill as many as you can, and you don't lose for it <span class="cr">701.17b</span>. <i>Glimpse the Unthinkable</i>: “Target player mills ten cards.”</li>
+          <li>Mill more cards than you have? Mill as many as you can <span class="cr">701.17b</span>; only drawing from an empty library makes you lose <span class="cr">704.5b</span>. <i>Glimpse the Unthinkable</i>: “Target player mills ten cards.”</li>
         </ul>
         <h3 style="margin-top:16px">Search</h3>
         <p style="font-size:15px">Looking for a card with a stated quality (<i>Rampant Growth</i>: “a basic land card”)? You may fail to find. Looking for just “a card” (<i>Demonic Tutor</i>)? You must find one if you can <span class="cr">701.23b, 701.23d</span>.</p>
@@ -1884,7 +1914,7 @@ nav.tabs a{padding:8px 12px;font-size:14px}
       <div>
         <h3>Transform keeps the object</h3>
         <div class="oracle"><b>Delver of Secrets</b> <span class="mana" data-m="{U}"></span> 1/1<br>At the beginning of your upkeep, look at the top card of your library. You may reveal that card. If an instant or sorcery card is revealed this way, transform this creature.<br><span style="opacity:.7">// <b>Insectile Aberration</b> 3/2 · Flying</span></div>
-        <p style="font-size:15px">Transforming isn't a zone change. Counters, Auras, damage and effects stay on it <span class="cr">712.18</span>. Only double-faced cards and tokens can transform; for anything else nothing happens <span class="cr">701.27c</span>.</p>
+        <p style="font-size:15px">Transforming isn't a zone change. Counters, Auras, damage and effects stay on it <span class="cr">712.18</span>. Only double-faced cards and double-faced tokens can transform; for anything else nothing happens <span class="cr">701.27c</span>.</p>
         <h3 style="margin-top:16px">Designations: goad and suspect</h3>
         <ul class="tight">
           <li><b>Goaded</b> until your next turn: it attacks each combat if able, and attacks a player other than you if able <span class="cr">701.15b</span>. In a two-player game it must still attack, and the only player it can attack is you.</li>
@@ -1892,6 +1922,8 @@ nav.tabs a{padding:8px 12px;font-size:14px}
         </ul>
       </div>
     </div>
+
+    <div class="sec one"><div><h3>Also from this episode</h3><ul class="more"><li>Fight damage isn't combat damage <span class="cr">701.14d</span>, so first strike, double strike and trample don't matter; deathtouch and lifelink still work <span class="cr">702.2b, 702.15b</span>.</li><li>Proliferate chooses, it doesn't target, so hexproof doesn't stop it; players with counters can be chosen too <span class="cr">701.34a</span>.</li><li>Shuffling a library of zero or one cards still triggers “whenever … shuffled” abilities <span class="cr">701.24e</span>.</li><li>Revealing a card doesn't make it leave its zone <span class="cr">701.20b</span>.</li><li>The player who creates a token owns it <span class="cr">111.2</span>.</li><li>If an Aura or Equipment can't legally be attached to the new object, it doesn't move <span class="cr">701.3b</span>.</li><li>Each scry looks at the top N cards as they are then, so scry 1 twice isn't the same as scry 2 <span class="cr">701.22a</span>.</li><li>Detain: until your next turn it can't attack or block and its activated abilities can't be activated <span class="cr">701.35a</span>. Exert: it doesn't untap during your next untap step <span class="cr">701.43a</span>.</li></ul></div></div>
 
     <div class="sec one"><div><h3>Exam traps: keyword actions</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="16"></div></div></div>
   </div></div>
@@ -1957,7 +1989,7 @@ nav.tabs a{padding:8px 12px;font-size:14px}
           <li><b>Flashback:</b> cast from your graveyard by paying the flashback cost instead of the mana cost (an alternative cost). If it would leave the stack, it's exiled <span class="cr">702.34a</span>.</li>
           <li><b>Convoke:</b> tap creatures to pay: a coloured creature can pay one mana of its colour, any creature can pay {1} <span class="cr">702.51a</span>.</li>
           <li><b>Delve:</b> exile cards from your graveyard to pay <b>generic</b> mana only <span class="cr">702.66a</span>.</li>
-          <li>Convoke and delve aren't additional or alternative costs. They apply after the total cost is fixed, and the mana value doesn't change <span class="cr">702.51b, 702.66b</span>.</li>
+          <li>Convoke and delve aren't additional or alternative costs. They apply after the total cost is fixed, and the mana value doesn't change <span class="cr">702.51b, 702.66b, 202.3</span>.</li>
         </ul>
         <div class="oracle"><b>Tasigur, the Golden Fang</b> <span class="mana" data-m="{5}{B}"></span><br>Delve<br>{2}{G/U}{G/U}: Mill two cards, then return a nonland card of an opponent's choice from your graveyard to your hand.</div>
         <p style="font-size:15px">Delve can pay the {5}, never the {B}. Its mana value stays 6.</p>
@@ -1971,10 +2003,12 @@ nav.tabs a{padding:8px 12px;font-size:14px}
           <li><b>Ward</b> and <b>undying</b> are triggers too, so they can be responded to.</li>
         </ul>
         <h3 style="margin-top:16px">Several instances of one keyword</h3>
-        <p style="font-size:15px">Each instance works independently <span class="cr">CR 113.2c</span>. For most static keywords (flying, shroud, deathtouch) a second copy adds nothing <span class="cr">702.18b</span>; triggered ones such as prowess, ward or cascade really do trigger again.</p>
+        <p style="font-size:15px">Each instance works independently <span class="cr">CR 113.2c</span>. For most static keywords (flying, shroud, deathtouch) a second copy adds nothing <span class="cr">702.9c, 702.18b, 702.2f</span>; triggered ones such as prowess, ward or cascade really do trigger again.</p>
         <p style="font-size:15px"><b>Cycling</b> is an activated ability from your hand: “[Cost], Discard this card: Draw a card.” <span class="cr">702.29a</span></p>
       </div>
     </div>
+
+    <div class="sec one"><div><h3>Also from this episode</h3><ul class="more"><li>Giving first strike after first-strike damage doesn't stop the creature dealing damage in the regular step <span class="cr">702.7c</span>; removing double strike during the first-strike step stops its second hit <span class="cr">702.4c</span>.</li><li>If a trampler's blockers are all gone, all its damage goes to the player or planeswalker <span class="cr">702.19d</span>.</li><li>Deathtouch works from any zone <span class="cr">702.2d</span>; multiple instances of lifelink are redundant <span class="cr">702.15f</span>.</li><li>A blocked creature stays blocked even if its blockers leave or it gains menace afterwards <span class="cr">509.1h</span>.</li><li>Ability words such as landfall have no special rules meaning <span class="cr">207.2c</span>.</li><li>“Hexproof from [quality]” only stops spells and abilities of that quality that your opponents control <span class="cr">702.11d</span>.</li><li>Additional costs such as kicker apply even when you cast for an alternative cost <span class="cr">118.9d</span>.</li></ul></div></div>
 
     <div class="sec one"><div><h3>Exam traps: keyword abilities</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="17"></div></div></div>
   </div></div>
@@ -2002,7 +2036,7 @@ nav.tabs a{padding:8px 12px;font-size:14px}
           <tbody>
             <tr><td><i>Atraxa, Praetors' Voice</i></td><td class="ok">Yes</td><td>Legendary creature</td></tr>
             <tr><td><i>Shorikai, Genesis Engine</i></td><td class="ok">Yes</td><td>Legendary Artifact — Vehicle</td></tr>
-            <tr><td><i>Grist, the Hunger Tide</i></td><td class="ok">Yes</td><td>“As long as Grist isn't on the battlefield, it's a 1/1 Insect creature”, so it's a creature card in your deck</td></tr>
+            <tr><td><i>Grist, the Hunger Tide</i></td><td class="ok">Yes</td><td>“As long as Grist isn't on the battlefield, it's a 1/1 Insect creature in addition to its other types.”, so it's a creature card in your deck</td></tr>
             <tr><td><i>Lord Windgrace</i></td><td class="ok">Yes</td><td>“Lord Windgrace can be your commander.”</td></tr>
             <tr><td><i>Jace, the Mind Sculptor</i></td><td class="no">No</td><td>A planeswalker without that text</td></tr>
             <tr><td><i>Sol Ring</i></td><td class="no">No</td><td>Not legendary</td></tr>
@@ -2015,7 +2049,7 @@ nav.tabs a{padding:8px 12px;font-size:14px}
     <div class="sec one">
       <div>
         <h3>Colour identity checker</h3>
-        <p>Colour identity is every colour in a card's mana cost <b>and rules text</b>, plus colour indicators and characteristic-defining abilities <span class="cr">CR 903.4</span>. Reminder text doesn't count <span class="cr">903.4c</span>; the back face does <span class="cr">903.4d</span>. Pick a commander, then see which cards fit.</p>
+        <p>Colour identity is the colour of every mana symbol in a card's mana cost <b>and rules text</b>, plus colour indicators and characteristic-defining abilities <span class="cr">CR 903.4</span>. Reminder text doesn't count <span class="cr">903.4c</span>; the back face does <span class="cr">903.4d</span>. Pick a commander, then see which cards fit.</p>
         <div class="row" id="ciCmd" role="group" aria-label="Commander" style="margin-bottom:10px"></div>
         <div class="ci">
           <div class="box" id="ciInfo" aria-live="polite"></div>
@@ -2054,7 +2088,7 @@ nav.tabs a{padding:8px 12px;font-size:14px}
           <div class="box"><b>Hand or library</b><p style="font-size:15px;margin:6px 0 0">A replacement effect: it can go to the command zone <i>instead</i>, and never arrives <span class="cr">903.9b</span>. This one can apply more than once to the same event.</p></div>
         </div>
         <div class="oracle" style="margin-top:12px"><b>Come Back Wrong</b> <span class="mana" data-m="{2}{B}"></span><br>Destroy target creature. If a creature card is put into a graveyard this way, return it to the battlefield under your control. Sacrifice it at the beginning of your next end step.</div>
-        <p style="font-size:15px">Used on an opponent's commander, it comes back under your control: the state-based action never gets a chance in between, because no player gets priority mid-resolution (official ruling).</p>
+        <p style="font-size:15px">Used on an opponent's commander, it comes back under your control: the state-based action never gets a chance in between, because state-based actions are only checked when a player would get priority <span class="cr">704.3</span> and no player can act in between (Come Back Wrong ruling).</p>
       </div>
       <div>
         <h3>21 commander damage</h3>
@@ -2071,9 +2105,11 @@ nav.tabs a{padding:8px 12px;font-size:14px}
           <div class="oracle" style="margin:0;font-size:14px"><b>Bribery</b> <span class="mana" data-m="{3}{U}{U}"></span><br>Search target opponent's library for a creature card and put that card onto the battlefield under your control. Then that player shuffles.</div>
         </div>
         <p style="font-size:15px;margin-top:10px">If the player who used them leaves: your creature under their <i>Control Magic</i> comes back to you, because the control effect ends. Your creature they put onto the battlefield with <i>Bribery</i> involves no control-changing effect, so they still control it, and it's <b>exiled</b>.</p>
-        <p class="note">Store events often use extra house rules (such as banning certain cards). Those are local policy, not the Comprehensive Rules.</p>
+        <p class="note">Store events often add their own expectations (such as power-level brackets or proxy policies). Those are store policy, not the Comprehensive Rules.</p>
       </div>
     </div>
+
+    <div class="sec one"><div><h3>Also from this episode</h3><ul class="more"><li>At the start of the game each commander goes face up into the command zone <span class="cr">903.6</span>.</li><li>Partner commanders work independently: casting one ignores how many times the other was cast, and 21 combat damage counts per commander <span class="cr">702.124d</span>.</li><li>Cards from outside the game can't be brought into a Commander game unless rules or effects specifically allow it <span class="cr">903.11</span>.</li><li>In a two-player game the player who goes first skips their first draw <span class="cr">103.8a</span>.</li><li>If a player leaves the game during their own turn, that turn still finishes without an active player <span class="cr">800.4j</span>.</li></ul></div></div>
 
     <div class="sec one"><div><h3>Exam traps: Commander</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="18"></div></div></div>
   </div></div>
@@ -2081,7 +2117,7 @@ nav.tabs a{padding:8px 12px;font-size:14px}
 
 <footer class="band">
   <div class="wrap">
-    <p><b>Sources.</b> Content comes from the JudgeCast <i>L1 Essentials</i> study guides for episodes 1 to 18. Card text and official rulings were checked against Scryfall, and rule numbers against the official Comprehensive Rules effective 19 June 2026. Tournament shortcuts (marked MTR) come from the official Magic Tournament Rules. Where a study guide differed from those, this page follows Scryfall and the official documents.</p>
+    <p><b>Sources.</b> Content comes from the JudgeCast <i>L1 Essentials</i> study guides for episodes 1 to 18. Card text and official rulings were checked against Scryfall, and rule numbers against the official Comprehensive Rules effective 19 June 2026. Tournament shortcuts (marked MTR) are as described in the study guides. Where a study guide differed from those, this page follows Scryfall and the official documents.</p>
     <p>Card art and frames here are simple drawings, not official card images. Magic: The Gathering is a trademark of Wizards of the Coast; this is an unofficial study page.</p>
   </div>
 </footer>
@@ -2097,9 +2133,9 @@ const parts=[
  {k:'name',n:'Name',x:8,y:34,rv:'y',t:'Card name',b:`<p>Identifies the object. Its rules name is always the English Oracle name <span class="cr">CR 201.2</span>, so foreign printings and alternate crossover titles don't count.</p><ul class="tight"><li>Split cards have both names outside the stack (<i>Fire</i> and <i>Ice</i>).</li><li>Double-faced and flip cards can have different names depending on which face is up.</li><li>A face-down creature has <b>no name at all</b>: not blank, and not “Morph”.</li></ul>`},
  {k:'cost',n:'Mana cost',x:292,y:34,rv:'y',t:'Mana cost',b:`<p>Does three jobs: what you pay to cast it, its colour, and its mana value <span class="cr">CR 202</span>. On some <i>Future Sight</i> frames it sits on the left.</p><p><b>No mana cost is not {0}.</b> It's unpayable <span class="cr">CR 202.1b</span>. <i>Ancestral Vision</i> can't be cast normally; it uses suspend. Its mana value is still 0.</p>`},
  {k:'art',n:'Illustration',x:8,y:140,rv:'n',t:'Illustration',b:`<p>No rules meaning in black-border Magic. A creature drawn with wings doesn't have flying; one holding a sword isn't Equipment. Check the type line, colour indicator and Oracle text.</p>`},
- {k:'ind',n:'Colour indicator',x:8,y:248,rv:'y',t:'Colour indicator',b:`<p>A coloured dot left of the type line that sets the object's colour <span class="cr">CR 204.1</span>. It appears on cards without a mana cost: <i>Ancestral Vision</i> is blue because of it, and the back face of <i>Ulrich of the Krallenhorde</i> stays red and green after transforming.</p><p style="color:var(--mute)">Ambush Wolf has a mana cost, so no indicator; the dashed circle only marks where one would go.</p>`},
+ {k:'ind',n:'Colour indicator',x:8,y:248,rv:'y',t:'Colour indicator',b:`<p>A coloured dot left of the type line that sets the object's colour <span class="cr">CR 202.2e, 204.1</span>. It appears on cards without a mana cost: <i>Ancestral Vision</i> is blue because of it, and the back face of <i>Ulrich of the Krallenhorde</i> stays red and green after transforming.</p><p style="color:var(--mute)">Ambush Wolf has a mana cost, so no indicator; the dashed circle only marks where one would go.</p>`},
  {k:'type',n:'Type line',x:150,y:232,rv:'y',t:'Type line',b:`<p>Supertypes, then card types, a long dash, then subtypes. Covered in full further down this chapter.</p>`},
- {k:'set',n:'Expansion symbol',x:292,y:248,rv:'n',t:'Expansion symbol',b:`<p>Shows the set and rarity by colour: black common, silver uncommon, gold rare, orange-red mythic. More of a guideline than a rule: it has no rules meaning. Old cards that referred to set symbols now have Oracle errata naming the cards instead <span class="cr">CR 206.3</span>.</p><p>Reprints from The List and Mystery Booster keep their old symbol and add a small planeswalker mark bottom left.</p>`},
+ {k:'set',n:'Expansion symbol',x:292,y:248,rv:'n',t:'Expansion symbol',b:`<p>Shows the set and rarity by colour: black common, silver uncommon, gold rare, orange-red mythic. More of a guideline than a rule: it has no rules meaning. Old cards that referred to set symbols now have Oracle errata saying they affect cards “with a name originally printed” in that set <span class="cr">CR 206.3</span>.</p><p>Reprints from The List and Mystery Booster keep their old symbol and add a small planeswalker mark bottom left.</p>`},
  {k:'text',n:'Text box',x:8,y:320,rv:'y',t:'Text box',b:`<p>Upright text is rules text: the card's abilities. Italic text has no rules meaning <span class="cr">CR 207.2</span>. Ambush Wolf's text, from Scryfall:</p><div class="oracle">Flash <i>(You may cast this spell any time you could cast an instant.)</i><br>When this creature enters, exile up to one target card from a graveyard.</div><p>Rules text normally works on the battlefield, or while a spell resolves, unless it says otherwise.</p>`},
  {k:'pt',n:'Power / toughness',x:292,y:377,rv:'y',t:'Power and toughness',b:`<p>Ambush Wolf is a 4/2: it deals 4 combat damage and is destroyed by 2 damage in one turn <span class="cr">CR 208.1</span>. Toughness 0 or less sends a creature to the graveyard.</p><p>Planeswalkers show loyalty here; battles show defense.</p>`},
  {k:'foot',n:'Bottom line',x:292,y:404,rv:'n',t:'Collector information',b:`<p>Collector number, rarity letter, set code, language, artist credit, legal line and, on rares and mythics, the holofoil stamp. None of it affects play, but it helps a judge find the exact printing.</p>`}
@@ -2151,7 +2187,7 @@ const traps={
  ['What colour is a Forest?','Colourless.','Colour comes only from coloured symbols in the mana cost, a colour indicator, or an effect. A Forest has none of those, so its green frame means nothing.','Going by the frame colour.','CR 202.2'],
  ['What is the mana value of Fire // Ice?','It depends where the card is: 2 on the stack, 4 everywhere else.','While you cast one half, only that half counts ({1}{R} for Fire = 2). In your hand, library, graveyard or exile both halves add up: 2 + 2 = 4.','Picking one number for every zone.','CR 202.3d'],
  ['You create a token copy of Ulrich, Uncontested Alpha (Ulrich’s back face). What is its mana value?','0.','The real transformed card borrows its front face’s cost, so it’s 5. A copy of the back face has no front face to borrow from, so it’s 0.','Assuming the copy is 5 like the real card.','CR 202.3b'],
- ['You cast Reaper King by paying one mana of each colour. What is its mana value?','10.','Each {2/W}-style symbol counts its larger part, 2, however you paid for it. Five symbols × 2 = 10, in every zone.','Counting the 5 mana you actually spent.','CR 202.3'],
+ ['You cast Reaper King by paying one mana of each colour. What is its mana value?','10.','Each {2/W}-style symbol counts its larger part, 2, however you paid for it. Five symbols × 2 = 10, in every zone.','Counting the 5 mana you actually spent.','CR 202.3f'],
  ['An effect tries to make a non-land artifact into a Swamp. Does it become a Swamp?','No.','Swamp is a land type, and an object can’t get a subtype that doesn’t belong to one of its card types. Without also becoming a land, nothing happens.','Thinking any object can take any subtype.','CR 205.3d'],
  ['Does the word “Landfall —” on a card do anything by itself?','No.','Ability words, flavour words, reminder text and flavour text are all italic and have no rules meaning. Take “Landfall —” away and the card works exactly the same.','Treating italic text as rules text.','CR 207.2c']],
 2:[
@@ -2170,23 +2206,23 @@ const traps={
  ['Tarfire is a “Kindred Instant — Goblin”. Is it a creature?','No, but it is a Goblin card.','Kindred lets a non-creature card have creature types. Tarfire is still just an instant, but Goblin Matron (“search your library for a Goblin card”) can find it.','Thinking kindred cards are creatures.','CR 308'],
  ['A creature token dies. Do “whenever a creature dies” abilities trigger?','Yes.','The token really does go to the graveyard, so dies triggers see it. It stops existing the next time state-based actions are checked.','Thinking tokens vanish before they reach the graveyard.','CR 111.7'],
  ['You cast Cloudshift on your creature token. Does it come back?','No.','A token that has left the battlefield can’t move to another zone or come back. It’s exiled and then ceases to exist.','Expecting it to return like a card.','CR 111.8'],
- ['What is the mana value of a 1/1 Soldier token?','0.','Tokens have no mana cost unless the effect that makes them says so, and no mana cost means mana value 0. A token copy of a card is different: it copies that card’s mana cost.','Using the cost of the spell that made it.','CR 202.1b'],
+ ['What is the mana value of a 1/1 Soldier token?','0.','Tokens have no mana cost unless the effect that makes them says so, and no mana cost means mana value 0. A token copy of a card is different: it copies that card’s mana cost.','Using the cost of the spell that made it.','CR 202.1b, 202.3a'],
  ['Can a board wipe, or a spell like Vindicate, remove an emblem?','No.','Emblems live in the command zone and aren’t permanents, so nothing that affects permanents can touch them.','Thinking emblems sit on the battlefield.','CR 114, 408.1']],
 4:[
  ['You draw your 8th card during your main phase. Do you discard right away?','No.','Maximum hand size is only checked in your own cleanup step. You can hold any number of cards until then.','Discarding as soon as you go over 7.','CR 514.1'],
  ['Three spells are on the stack and everyone passes. What resolves?','Only the top one.','After it resolves, players get priority again and can act before the next one resolves.','Resolving the whole stack in one go.','CR 117.4, 405.5'],
  ['You cast Rampant Growth and have a basic land in your library. Must you find it?','No.','When you search a hidden zone for a card with a stated quality, like “basic land card”, you may choose to find nothing. Demonic Tutor (“a card”) is different: you must find one.','Thinking you must find a card that’s there.','CR 701.23b'],
- ['Can a card that gets cards from “outside the game” take one from exile?','No.','Exile is a zone inside the game. “Outside the game” means places like your sideboard.','Treating exile as outside the game.','CR 406'],
+ ['Can a card that gets cards from “outside the game” take one from exile?','No.','Exile is a zone inside the game. “Outside the game” means places like your sideboard.','Treating exile as outside the game.','CR 400.11, 400.11a'],
  ['Your opponent casts Murder on your creature, and you respond with Cloudshift. Does Murder kill it?','No. Murder does nothing.','The creature left the battlefield and came back, so it’s a new object. Murder’s only target is gone, so it doesn’t resolve.','Thinking it’s the same creature because it’s the same card.','CR 400.7'],
- ['Your creature with +1/+1 counters phases out. Does it lose the counters?','No.','Phasing isn’t a zone change. Counters, attached Auras and Equipment all stay, tokens survive, and nothing triggers on leaving or entering.','Treating phasing like exiling and returning.','CR 702.26d'],
+ ['Your creature with +1/+1 counters phases out. Does it lose the counters?','No.','Phasing isn’t a zone change. Counters, attached Auras and Equipment all stay, tokens survive, and nothing triggers on leaving or entering.','Treating phasing like exiling and returning.','CR 702.26d, 702.26g'],
  ['Rest in Peace is out and your creature is destroyed. Did it “die”?','No.','“Dies” means put into a graveyard from the battlefield. Rest in Peace exiles it instead, so dies triggers don’t fire.','Counting any destroyed creature as died.','CR 700.4']],
 5:[
  ['One effect says you can do something, and a newer one says you can’t. Which wins?','The “can’t”, always.','Timestamps don’t matter here. When one effect allows something and another forbids it, the forbidding one wins.','Letting the newest effect win.','CR 101.2'],
  ['Can you cast Dismiss (“Counter target spell. Draw a card.”) targeting Carnage Tyrant, which can’t be countered?','Yes.','“Can’t be countered” doesn’t stop it being targeted. Dismiss resolves, fails to counter it, and you still draw a card.','Thinking it can’t be targeted at all.','CR 101.2'],
  ['A 1/1 creature gets −3/−3. What is its power and toughness?','−2/−2.','Power and toughness can go below zero. Most other negative results become 0 (you can’t draw −2 cards). The creature is still put into the graveyard for having 0 or less toughness.','Rounding it up to 0/0.','CR 107.1b'],
- ['Council’s Judgment has players vote on a permanent. Does hexproof protect against it?','No.','Only spells and abilities that say “target” target (plus Aura spells). Voting or choosing isn’t targeting, so hexproof doesn’t help.','Thinking any spell that picks something targets it.','CR 115.1'],
+ ['Council’s Judgment has players vote on a permanent. Does hexproof protect against it?','No.','Only spells and abilities that say “target” (or use a keyword like equip) target, plus Aura spells. Voting or choosing isn’t targeting, so hexproof doesn’t help.','Thinking any spell that picks something targets it.','CR 115.1'],
  ['Sign in Blood makes a player lose 2 life. Is that damage?','No.','Damage causes life loss, but life loss isn’t damage. It can’t be prevented, doesn’t trigger “deals damage” abilities, and damage doublers don’t affect it.','Treating life loss and damage as the same thing.','CR 120.3'],
- ['Lightning Bolt hits a 2/3 Tarmogoyf, and there is no instant in any graveyard yet. Does Goyf die?','No.','Bolt deals 3 damage, and as its last step goes to the graveyard. That adds an instant, so Goyf becomes 3/4. State-based actions are only checked after Bolt has finished, and 3 damage doesn’t kill a 3/4.','Checking for death the moment damage is dealt.','CR 704.3'],
+ ['Lightning Bolt hits a 2/3 Tarmogoyf, and there is no instant in any graveyard yet. Does Goyf die?','No.','Bolt deals 3 damage, and as its last step goes to the graveyard. That adds an instant, so Goyf becomes 3/4. State-based actions are only checked after Bolt has finished, and 3 damage doesn’t kill a 3/4.','Checking for death the moment damage is dealt.','CR 608.2n, 704.3'],
  ['You end up with two copies of the same legendary permanent. Is the extra one sacrificed?','No. It’s put into the graveyard.','The legend rule puts the extra ones into the graveyard. That isn’t sacrificing or destroying, so sacrifice triggers don’t fire and indestructible doesn’t help.','Calling it a sacrifice.','CR 704.5j'],
  ['An indestructible creature gets −5/−5. Does it survive?','No.','Indestructible stops destruction. A creature with 0 or less toughness isn’t destroyed; it’s simply put into the graveyard.','Thinking indestructible saves it from anything.','CR 704.5f']]};
 Object.assign(traps,{
@@ -2202,7 +2238,7 @@ Object.assign(traps,{
 7:[
  ['You tap a land for mana in your upkeep, planning to use it in your draw step. Is it still there?','No.','Unspent mana empties at the end of every step and phase, not only at the end of the turn.','Thinking mana lasts the whole turn.','CR 500.5'],
  ['Can you cast an instant during your untap step?','No.','Nobody gets priority in the untap step. Anything that triggers there waits until upkeep.','Thinking instants can be cast at any time.','CR 502.4'],
- ['In a four-player Commander game, does the starting player skip their first draw?','No.','Only in a two-player game does the starting player skip it. In other multiplayer games everyone draws on their first turn.','Applying the two-player rule to multiplayer.','CR 103.8a, 103.8c'],
+ ['In a four-player Commander game, does the starting player skip their first draw?','No.','Only in a two-player game (and for the starting team in Two-Headed Giant) is the first draw skipped. In other multiplayer games, such as Commander, everyone draws on their first turn.','Applying the two-player rule to multiplayer.','CR 103.8a–c'],
  ['You flicker a creature with Flickerwisp during your end step. When does it come back?','At the beginning of the next turn’s end step.','The “next end step” has already begun, so the delayed trigger waits for the following one.','Expecting it back at the end of this turn.','CR 513.2'],
  ['Can a player ever cast spells during the cleanup step?','Yes, but only if something happens there.','If state-based actions are performed or abilities trigger during cleanup, the active player gets priority. Afterwards, another cleanup step follows.','Thinking it’s always impossible.','CR 514.3a'],
  ['An effect gives you an extra combat and main phase. Do your Sagas get a lore counter in the extra main phase?','No.','Lore counters are added only in the precombat main phase, which is the first main phase of the turn.','Adding one every main phase.','CR 505.1a, 505.4'],
@@ -2249,8 +2285,9 @@ Object.assign(traps,{
  ['You Donate a permanent. When does it come back?','Never.','A continuous effect with no stated duration lasts until the end of the game.','Expecting it back at end of turn.','CR 611.2a'],
  ['Sower of Temptation is killed with its enter trigger on the stack. What happens when the trigger resolves?','Nothing.','“For as long as” Sower remains on the battlefield never started, so the effect does nothing.','Taking the creature permanently.','CR 611.2b'],
  ['Oblivion Ring is destroyed with its enter trigger on the stack. What happens to its target?','It’s exiled for good.','The leaves trigger resolves first and returns nothing. Then the enter trigger exiles the target, with nothing left to bring it back.','Thinking the target is safe.','Oblivion Ring Oracle text'],
- ['Banishing Light is destroyed with its trigger on the stack. What happens to its target?','Nothing. It isn’t exiled.','It’s one “until” ability. If Banishing Light has already left, the target isn’t exiled at all.','Treating it like Oblivion Ring.','Banishing Light ruling, CR 610.3']],
+ ['Banishing Light is destroyed with its trigger on the stack. What happens to its target?','Nothing. It isn’t exiled.','It’s one “until” ability. If Banishing Light has already left, the target isn’t exiled at all.','Treating it like Oblivion Ring.','Banishing Light ruling, CR 610.3b']],
 13:[
+ ['Giant Growth resolves on your Grizzly Bears, then Humility enters. What size is the Bears?','4/4.','Humility sets base P/T in layer 7b; Giant Growth modifies P/T in 7c. Sublayer order beats timestamps, so 1/1 + 3/3 = 4/4.','Saying 1/1 because Humility is newer.','CR 613.4b–c'],
  ['Humility and your Glorious Anthem are out. What size is your Grizzly Bears?','2/2.','Humility sets base P/T to 1/1 in layer 7b; the Anthem adds +1/+1 later, in 7c.','Thinking Humility makes everything 1/1 no matter what.','CR 613.4b–c'],
  ['You switch a 1/2’s power and toughness, then give it +2/+0. What is it?','2/3.','Switching applies in 7d, after every other P/T effect, whenever they started.','Answering 4/1.','CR 613.4d, Inside Out ruling'],
  ['Clone copies a 2/2 Grizzly Bears that has a +1/+1 counter and Giant Growth. What is the Clone?','A 2/2 Grizzly Bears.','Copy effects take only copiable values. Counters and pump effects aren’t copied.','Copying the current 6/6.','CR 707.2, Clone ruling'],
@@ -2334,7 +2371,7 @@ const zones=[
  {k:'gy',n:'Graveyard',own:1,pub:1,ord:1,r:'CR 404',d:'Anyone can look at any graveyard. Order can’t normally be changed (CR 404.2). Destroyed, sacrificed, discarded, countered and resolved instants and sorceries go here.'},
  {k:'bf',n:'Battlefield',own:0,pub:1,ord:0,r:'CR 403',d:'Once called “in play”. Only permanents can be here. Each permanent has an owner and a controller, even though everyone shares the zone. Layout has no rules meaning, but control and status must stay clear.'},
  {k:'stk',n:'Stack',own:0,pub:1,ord:1,r:'CR 405',d:'Spells and abilities wait here. Last in, first out: when everyone passes, only the top object resolves, then players get priority again. Lands, mana abilities, special actions, turn-based actions and state-based actions don’t use it.'},
- {k:'exi',n:'Exile',own:0,pub:1,ord:0,r:'CR 406',d:'Once “removed from the game”, but it is in the game. Used for removal, temporary banishment and cards waiting to be cast (suspend, foretell, adventures). Face-down exiled cards have no characteristics to players who can’t see them.'},
+ {k:'exi',n:'Exile',own:0,pub:1,ord:0,r:'CR 406',d:'Once “removed from the game”, but it is in the game. Used for removal, temporary banishment and cards waiting to be cast (suspend, foretell, adventures). Face-down exiled cards have no characteristics, and only players allowed to look at them may do so.'},
  {k:'cmd',n:'Command',own:0,pub:1,ord:0,r:'CR 408',d:'For special objects that aren’t permanents and can’t be destroyed: commanders, emblems and dungeons (and variant cards like planes and schemes).'}];
 const filt=[['all','All zones',()=>1],['pub','Public',z=>z.pub],['hid','Hidden',z=>!z.pub],['ord','Ordered',z=>z.ord],['own','One per player',z=>z.own],['sh','Shared',z=>!z.own]];
 let zSel='stk',zF='all';
@@ -2356,7 +2393,7 @@ let mp=false;const mDraw=()=>{const n=+$('#mr').value;$('#mv').textContent=n;con
 $('#mr').oninput=mDraw;$('#mpBtn').onclick=()=>{mp=!mp;mDraw()};mDraw();
 
 /* ---- SBAs ---- */
-$('#sbaList').innerHTML=[['A player at 0 or less life loses','704.5a'],['A player who drew from an empty library loses','704.5b'],['A player with 10+ poison counters loses','704.5c'],['A token outside the battlefield ceases to exist','704.5d'],['A spell copy off the stack, or a card copy off the stack and battlefield, ceases to exist','704.5e'],['A creature with toughness 0 or less goes to its owner’s graveyard (not destroyed)','704.5f'],['A creature with lethal damage marked is destroyed','704.5g'],['A creature dealt deathtouch damage is destroyed','704.5h'],['A planeswalker with 0 loyalty goes to its owner’s graveyard','704.5i'],['Legend rule: keep one legendary with that name, the rest go to the graveyard','704.5j'],['An unattached or illegally attached Aura goes to the graveyard','704.5m'],['Illegally attached Equipment or Fortification becomes unattached','704.5n'],['Anything else that’s attached but shouldn’t be becomes unattached','704.5p'],['+1/+1 and −1/−1 counters cancel in pairs','704.5q'],['A Saga past its final chapter, with no chapter ability on the stack, is sacrificed','704.5s']].map(([t,r])=>`<li>${t} <span class="cr">${r}</span></li>`).join('');
+$('#sbaList').innerHTML=[['A player at 0 or less life loses','704.5a'],['A player who drew from an empty library loses','704.5b'],['A player with 10+ poison counters loses','704.5c'],['A token outside the battlefield ceases to exist','704.5d'],['A spell copy off the stack, or a card copy off the stack and battlefield, ceases to exist','704.5e'],['A creature with toughness 0 or less goes to its owner’s graveyard (not destroyed)','704.5f'],['A creature with lethal damage marked is destroyed','704.5g'],['A creature dealt deathtouch damage is destroyed','704.5h'],['A planeswalker with 0 loyalty goes to its owner’s graveyard','704.5i'],['Legend rule: keep one legendary with that name, the rest go to the graveyard','704.5j'],['An unattached or illegally attached Aura goes to the graveyard','704.5m'],['Illegally attached Equipment or Fortification becomes unattached','704.5n'],['Anything else that’s attached but shouldn’t be becomes unattached','704.5p'],['+1/+1 and −1/−1 counters cancel in pairs','704.5q'],['A Saga with lore counters at or above its final chapter number, and no chapter ability on the stack, is sacrificed','704.5s']].map(([t,r])=>`<li>${t} <span class="cr">${r}</span></li>`).join('');
 
 /* ================= chapters 6-18 ================= */
 
@@ -2381,10 +2418,10 @@ const lbl=t=>`<div class="lbl">${t}</div>`;
 {const T=[
  ['Beginning',[
   {n:'Untap',p:0,t:['Phasing: your permanents with phasing phase out, phased-out ones phase in (502.1)','Day/night check (502.2)','Untap your permanents (502.3)'],x:'No player gets priority, so nothing can be cast. Anything that triggers here waits until upkeep (502.4).'},
-  {n:'Upkeep',p:1,t:[],x:'No turn-based actions (503.1). Triggers from the untap step and “at the beginning of your upkeep” go on the stack before the active player gets priority, in any order the controller likes (503.1a).'},
+  {n:'Upkeep',p:1,t:[],x:'No turn-based actions (503.1). Triggers from the untap step and “at the beginning of your upkeep” go on the stack before the active player gets priority, in APNAP order, each player ordering their own; the order in which they triggered doesn’t matter (503.1a, 603.3b).'},
   {n:'Draw',p:1,t:['The active player draws a card (504.1)'],x:'The draw doesn’t use the stack, so it can’t be responded to. In a two-player game the starting player skips their first draw step (103.8a).'}]],
  ['Main',[
-  {n:'Precombat main',p:1,t:['Archenemy only: set a scheme in motion (505.3)','Put a lore counter on each of your Sagas (505.4)','Roll to visit your Attractions (505.5)'],x:'The only phase where you can normally cast creatures, artifacts, enchantments, planeswalkers, battles and sorceries, or play a land, with the stack empty (505.6). Lore counters are added only in the precombat main phase.'}]],
+  {n:'Precombat main',p:1,t:['Archenemy only: set a scheme in motion (505.3)','Put a lore counter on each of your Sagas (505.4)','Roll to visit your Attractions (505.5)'],x:'The only phase where you can normally cast creatures, artifacts, enchantments, planeswalkers, battles and sorceries, or play a land, with the stack empty (505.6a–b, 310.1). Lore counters are added only in the precombat main phase.'}]],
  ['Combat',[
   {n:'Beginning of combat',p:1,t:['Only in some multiplayer games: choose the defending player (507.1)'],x:'Your last chance to act before attackers are declared, e.g. to tap a potential attacker.'},
   {n:'Declare attackers',p:1,t:['Declare attackers and tap them (508.1)'],x:'“Whenever … attacks” abilities trigger. Then the active player gets priority (508.2). No attackers: skip declare blockers and combat damage (508.8).'},
@@ -2401,7 +2438,7 @@ const lbl=t=>`<div class="lbl">${t}</div>`;
   const s=T.flatMap(x=>x[1]).find(x=>x.n===sel);
   $('#turnInfo').innerHTML=`<h3>${s.n}</h3><p style="margin-bottom:8px">${s.p?'<span class="pill y">Players get priority</span>':'<span class="pill n">No priority (normally)</span>'}</p>${s.t.length?`<p style="font-weight:700;margin-bottom:4px">Turn-based actions, in order</p><ol class="tba">${s.t.map(x=>`<li>${x}</li>`).join('')}</ol>`:'<p style="color:var(--mute)">No turn-based actions.</p>'}<p style="margin:0">${s.x}</p>`;};
  $('#turnMap').addEventListener('click',e=>{const b=e.target.closest('.stp');if(b){sel=b.dataset.n;draw()}});draw();}
-stepper({list:'#cuSteps',next:'#cuNext',reset:'#cuReset'},['After combat: a 5/5 (2/2 + Giant Growth) with 3 damage marked.','End step: nothing changes.','Cleanup, first: discard down to seven cards if needed.','Cleanup, second, all at once: damage is removed and Giant Growth ends.','It survives. It was never a 2/2 with 3 damage.'],i=>{$('#cuPT').textContent=i>=3?'2/2':'5/5';$('#cuDmg').textContent=i>=3?'no damage':'3 damage marked'});
+stepper({list:'#cuSteps',next:'#cuNext',reset:'#cuReset'},['After combat: a 5/5 (2/2 + Giant Growth) with 3 damage marked.','End step: nothing changes.','Cleanup, first: the active player (here your opponent) discards down to their maximum hand size, normally seven.','Cleanup, second, all at once: damage is removed and Giant Growth ends.','It survives. It was never a 2/2 with 3 damage.'],i=>{$('#cuPT').textContent=i>=3?'2/2':'5/5';$('#cuDmg').textContent=i>=3?'no damage':'3 damage marked'});
 
 /* ---- ep8 combat lab ---- */
 {const kA={tr:1,dt:0,fs:0,ds:0,ll:0},kB={none:0,fs:0,dt:0,ind:0,gone:0};
@@ -2421,7 +2458,7 @@ stepper({list:'#cuSteps',next:'#cuNext',reset:'#cuReset'},['After combat: a 5/5 
    const name=s===0?'Combat damage':s===1?'First-strike damage step':'Regular damage step';
    const parts=[];let toB=0,toP=0;
    if(aGo&&a.P>0){if(!blocked)toP=a.P;
-    else if(blocking&&bAlive){const lethal=a.dt?1:Math.max(0,b.T-bD);toB=a.tr?Math.min(a.P,lethal):a.P;toP=a.P-toB;}
+    else if(blocking&&bAlive){const lethal=bD>=b.T?0:(a.dt?1:b.T-bD);toB=a.tr?Math.min(a.P,lethal):a.P;toP=a.P-toB;}
     else if(a.tr)toP=a.P;}
    const toA=bGo&&b.P>0?b.P:0;
    if(toB){bD+=toB;if(a.dt)bDT=1;parts.push(`Attacker deals ${toB} to the blocker${a.dt?' (deathtouch)':''}.`)}
@@ -2505,9 +2542,9 @@ stepper({list:'#cuSteps',next:'#cuNext',reset:'#cuReset'},['After combat: a 5/5 
 {let cr,anth,cap;
  const reset=()=>{cr=[{n:'Grizzly Bears',p:2,t:2,o:0}];anth=0;cap='Your Grizzly Bears, alone on the battlefield.';draw()};
  const draw=()=>{$('#efAnth').setAttribute('aria-pressed',!!anth);
-  $('#efBoard').innerHTML=cr.map(c=>{const p=c.p+(c.o?3:0)+anth,t=c.t+(c.o?3:0)+anth;return `<div class="crt ${c.o||anth?'buff':''}"><b>${c.n}</b><div class="stat">${p}/${t}</div><small>${[c.o&&'Overrun +3/+3',anth&&'Anthem +1/+1'].filter(Boolean).join(' · ')||'—'}</small></div>`}).join('');
+  $('#efBoard').innerHTML=cr.map(c=>{const p=c.p+3*(c.o||0)+anth,t=c.t+3*(c.o||0)+anth;return `<div class="crt ${c.o||anth?'buff':''}"><b>${c.n}</b><div class="stat">${p}/${t}</div><small>${[c.o&&(c.o>1?c.o+'× Overrun +'+3*c.o+'/+'+3*c.o:'Overrun +3/+3'),anth&&'Anthem +1/+1'].filter(Boolean).join(' · ')||'—'}</small></div>`}).join('');
   $('#efCap').textContent=cap;};
- $('#efOver').onclick=()=>{cr.forEach(c=>c.o=1);cap='Overrun resolved: every creature you control right now gets +3/+3. That set is now locked (611.2c).';draw()};
+ $('#efOver').onclick=()=>{cr.forEach(c=>c.o=(c.o||0)+1);cap='Overrun resolved: every creature you control right now gets +3/+3. That set is now locked (611.2c). Each Overrun is a separate effect, so a second one adds another +3/+3.';draw()};
  $('#efRaise').onclick=()=>{cr.push({n:'Soldier token',p:1,t:1,o:0},{n:'Soldier token',p:1,t:1,o:0});cap=cr.some(c=>c.o)?'The new Soldiers don’t get Overrun’s bonus: they weren’t there when it resolved.'+(anth?' They do get the Anthem bonus.':''):'Two 1/1 Soldiers enter.'+(anth?' Glorious Anthem affects them at once.':'');draw()};
  $('#efAnth').onclick=()=>{anth^=1;cap=anth?'Glorious Anthem is a static ability: it affects every creature you control, including ones that arrive later (611.3a).':'Anthem gone: its bonus stops immediately.';draw()};
  $('#efReset').onclick=reset;reset();}
@@ -2570,11 +2607,11 @@ stepper({list:'#paSteps',next:'#paNext',reset:'#paReset'},['Your <i>Mishra’s F
 /* ---- ep16 keyword actions ---- */
 {const A=[
  ['Removal','destroy','Destroy','701.8','Move it from the battlefield to its owner’s graveyard. Only “destroy” effects and the lethal-damage and deathtouch state-based actions destroy anything (701.8b).','<b>Murder</b> {1}{B}{B}<br>Destroy target creature.','Indestructible stops it; regeneration can replace it.'],
- ['Removal','sac','Sacrifice','701.21','Its controller moves it from the battlefield to the graveyard. You can only sacrifice your own permanents.','<b>Diabolic Edict</b> {1}{B}<br>Target player sacrifices a creature of their choice.','Not destruction: indestructible and regeneration don’t help (701.21a).'],
+ ['Removal','sac','Sacrifice','701.21','Its controller moves it from the battlefield to the graveyard. You can only sacrifice permanents you control.','<b>Diabolic Edict</b> {1}{B}<br>Target player sacrifices a creature of their choice.','Not destruction: indestructible and regeneration don’t help (701.21a).'],
  ['Removal','exile','Exile','701.13','Move the object to the exile zone from wherever it is.','<b>Swords to Plowshares</b> {W}<br>Exile target creature. Its controller gains life equal to its power.','Gets past indestructible, and “dies” triggers don’t fire.'],
  ['Removal','counter','Counter','701.6','Cancel a spell or ability on the stack. It doesn’t resolve; a countered spell goes to its owner’s graveyard.','<b>Counterspell</b> {U}{U}<br>Counter target spell.','Abilities can be countered too, but only by effects that say so.'],
- ['Removal','regen','Regenerate','701.19','A replacement shield: the next time it would be destroyed this turn, instead remove all its damage, tap it, and remove it from combat.','','“Can’t be regenerated” stops the shield from applying, not the spell that makes it (701.19c). It never saves a creature from 0 toughness (704.5f).'],
- ['Library','mill','Mill','701.17','Put that many cards from the top of the library into the graveyard.','<b>Glimpse the Unthinkable</b> {U}{B}<br>Target player mills ten cards.','Mill as many as you can; milling doesn’t make you lose (701.17b).'],
+ ['Removal','regen','Regenerate','701.19','A replacement shield: the next time it would be destroyed this turn, instead remove all its damage and tap it; if it’s attacking or blocking, remove it from combat.','','“Can’t be regenerated” stops the shield from applying, not the spell that makes it (701.19c). It never saves a creature from 0 toughness (704.5f).'],
+ ['Library','mill','Mill','701.17','Put that many cards from the top of the library into the graveyard.','<b>Glimpse the Unthinkable</b> {U}{B}<br>Target player mills ten cards.','Mill as many as you can (701.17b); only drawing from an empty library makes you lose (704.5b).'],
  ['Library','scry','Scry','701.22','Look at the top N cards, put any number on the bottom and the rest back on top in any order.','<b>Opt</b> {U}<br>Scry 1. Draw a card.','Scry 0 is no scry at all (701.22b).'],
  ['Library','surv','Surveil','701.25','Look at the top N cards, put any number into your graveyard and the rest back on top in any order.','','Like scry, but to the graveyard.'],
  ['Library','search','Search','701.23','Look through the zone and find a card matching the description.','<b>Rampant Growth</b> {1}{G}<br>Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.','With a stated quality you may fail to find; for just “a card” you must find one (701.23b, d).'],
@@ -2582,9 +2619,9 @@ stepper({list:'#paSteps',next:'#paNext',reset:'#paReset'},['Your <i>Mishra’s F
  ['Library','reveal','Reveal','701.20','Show the card to all players for as long as the effect needs.','<b>Thoughtseize</b> {B}<br>Target player reveals their hand. You choose a nonland card from it. That player discards that card. You lose 2 life.',''],
  ['Library','discover','Discover','701.57','Exile from the top until a nonland card with mana value N or less. You may cast it free if the spell’s mana value is N or less; if you don’t, put it into your hand. The rest go to the bottom in a random order.','','Unlike cascade, the card goes to your hand if you don’t cast it.'],
  ['Library','explore','Explore','701.44','Reveal the top card. A land goes to your hand. Otherwise put a +1/+1 counter on the exploring permanent; you may put the card into your graveyard.','',''],
- ['Hand','discard','Discard','701.9','Move a card from your hand to your graveyard. By default the player discarding chooses.','<b>Faithless Looting</b> {R}<br>Draw two cards, then discard two cards.','Random discard or an opponent choosing only happens when the card says so (701.9b).'],
+ ['Hand','discard','Discard','701.9','Move a card from your hand to your graveyard. By default the player discarding chooses.','<b>Faithless Looting</b> {R}<br>Draw two cards, then discard two cards.<br>Flashback {2}{R}','Random discard or an opponent choosing only happens when the card says so (701.9b).'],
  ['Hand','connive','Connive','701.50','Draw a card, then discard a card. If a nonland card was discarded, put a +1/+1 counter on the conniving permanent.','',''],
- ['Permanents','attach','Attach','701.3','Move an Aura, Equipment or Fortification onto an object or player it can legally be attached to.','<b>Bonesplitter</b> {1}<br>Equipped creature gets +2/+0.<br>Equip {1}','Re-attaching gives it a new timestamp (701.3c).'],
+ ['Permanents','attach','Attach','701.3','Move an Aura, Equipment or Fortification onto an object or player it can legally be attached to.','<b>Bonesplitter</b> {1}<br>Equipped creature gets +2/+0.<br>Equip {1}','Moving it onto a different object or player gives it a new timestamp (701.3c).'],
  ['Permanents','create','Create','701.7','Put the specified tokens onto the battlefield.','<b>Raise the Alarm</b> {1}{W}<br>Create two 1/1 white Soldier creature tokens.',''],
  ['Permanents','tap','Tap / untap','701.26','Turn a permanent sideways, or back upright. Only an untapped permanent can be tapped.','<b>Twiddle</b> {U}<br>You may tap or untap target artifact, creature, or land.',''],
  ['Permanents','transform','Transform','701.27','Turn a double-faced permanent to its other face. It stays the same object (712.18).','<b>Delver of Secrets</b> {U}<br>…If an instant or sorcery card is revealed this way, transform this creature.','A single-faced permanent can’t transform: nothing happens (701.27c).'],
@@ -2615,7 +2652,7 @@ stepper({list:'#paSteps',next:'#paNext',reset:'#paReset'},['Your <i>Mishra’s F
  ['Lifelink','cb','Static','702.15','Damage it deals also makes its controller gain that much life, at the same time. Not a trigger.'],
  ['Vigilance','cb','Static','702.20b','Attacking doesn’t cause it to tap.'],
  ['Defender','cb','Static','702.3b','Can’t attack. It can still block.'],
- ['Haste','cb','Static','702.10b–c','Can attack and use {T} abilities without having been under your control since your turn began.'],
+ ['Haste','cb','Static','702.10b–c','Can attack and use {T} and {Q} abilities even if you haven’t controlled it continuously since your most recent turn began.'],
  ['Hexproof','pr','Static','702.11b','Can’t be the target of spells or abilities your opponents control.'],
  ['Shroud','pr','Static','702.18a','Can’t be the target of any spells or abilities, including yours.'],
  ['Ward','pr','Triggered','702.21a','When it becomes the target of an opponent’s spell or ability, counter that unless they pay the ward cost.'],
@@ -2631,7 +2668,7 @@ stepper({list:'#paSteps',next:'#paNext',reset:'#paReset'},['Your <i>Mishra’s F
  ['Disguise','co','Static','702.168a','Cast it face down for {3} as a 2/2 with ward {2}, no name and no subtypes; turn it face up for its disguise cost.'],
  ['Prowess','tr','Triggered','702.108a','Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.'],
  ['Cascade','tr','Triggered','702.85a','When you cast it, exile until a nonland card with lower mana value; you may cast it free if the resulting spell’s mana value is also lower. The rest go to the bottom in a random order.'],
- ['Extort','tr','Triggered','702.101a','Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much.'],
+ ['Extort','tr','Triggered','702.101a','Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain life equal to the total life lost this way.'],
  ['Undying','tr','Triggered','702.93a','When it’s put into a graveyard from the battlefield, if it had no +1/+1 counters, return it with a +1/+1 counter.'],
  ['Persist','tr','Triggered','702.79a','Like undying, but checks −1/−1 counters and returns with a −1/−1 counter.'],
  ['Infect','cb','Static','702.90b–c','Damage to players gives poison counters; damage to creatures becomes −1/−1 counters.'],
@@ -2656,7 +2693,7 @@ stepper({list:'#wdSteps',next:'#wdNext',reset:'#wdReset'},['Your opponent contro
   ['Yuriko, the Tiger’s Shadow','UB','{1}{U}{B}','Blue-black.'],
   ['Atraxa, Praetors’ Voice','WUBG','{G}{W}{U}{B}','Four colours: no red.'],
   ['Thrasios + Tymna','WUBG','{G}{U} + {1}{W}{B}','Two partners: their identities combine (702.124c). Same four colours as Atraxa.'],
-  ['Kenrith, the Returned King','WUBRG','{4}{W}','Costs only {W}, but its activated abilities have {R}, {G}, {U} and {B} in them: identity is all five colours.']];
+  ['Kenrith, the Returned King','WUBRG','{4}{W}','Its mana cost has only {W}, but its activated abilities have {R}, {G}, {U} and {B} in them: identity is all five colours.']];
  const CD=[
   ['Blind Obedience','W','The extort reminder text mentions {W/B}, but reminder text is ignored (903.4c).'],
   ['Noble Hierarch','GUW','Costs {G}, but “{T}: Add {G}, {W}, or {U}.” puts three colours in its rules text.'],
