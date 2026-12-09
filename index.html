@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MTG Rules Primer</title>
-<meta name="claude:search" content="An illustrated study guide to the core rules of Magic: The Gathering, covering parts of a card, permanent and non-permanent types, zones and game concepts. Readers click through an interactive card anatomy, a mana value lab, a zone map, a mulligan calculator and step-by-step rules scenarios. Five chapters, each banded in one of the five mana colours, like a judge's study binder.">
+<meta name="claude:search" content="An illustrated study guide to the core rules of Magic: The Gathering, covering parts of a card, permanent and non-permanent types, zones and game concepts. Readers click through an interactive card anatomy, a mana value lab, a zone map, a mulligan calculator and step-by-step rules scenarios. Eighteen chapters, from card anatomy through priority, combat, the stack, layers, replacement effects, state-based actions, keywords and Commander, each banded in one of the five mana colours, like a judge's study binder.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -180,6 +180,172 @@ footer p{max-width:80ch}
 @media(max-width:700px){.sec,.duo{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr)}.node{margin-right:0;margin-bottom:22px}.node:last-child{margin-bottom:0}.node:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-20px;border:8px solid transparent;border-top:12px solid var(--mute);transform:translateX(-50%)}}
 @media(max-width:600px){.mat{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"bf bf" "stk exi" "cmd gy" "lib hand"}.z-bf{min-height:120px}.strip{grid-template-columns:repeat(4,minmax(0,1fr))}.chap .wrap{grid-template-columns:minmax(0,1fr);gap:4px}table{font-size:14px}th,td{padding:7px 5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ---------- chapters 6-18 ---------- */
+nav.tabs a{padding:8px 12px;font-size:14px}
+.chap .num{min-width:1.2em}
+.sub{font-size:15px;color:var(--mute)}
+.mtr{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--wb);color:var(--ink);margin-left:4px;white-space:nowrap}
+.note{font-size:15px;color:var(--mute);margin-top:10px}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
+.pill.y{background:var(--gb);color:var(--g);border-color:transparent}.pill.n{background:var(--rb);color:var(--r);border-color:transparent}.pill.u{background:var(--ub);color:var(--u);border-color:transparent}
+/* priority board */
+.pboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:stretch}
+.players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.pl{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);transition:border-color .25s,background .25s}
+.pl b{font-family:Cinzel,serif;display:block;font-size:16px}
+.pl span{font-size:13px;color:var(--mute)}
+.pl.on{border-color:var(--w);background:var(--wb)}
+.pl.on span{color:var(--ink)}
+.baton{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--w);color:#fff;visibility:hidden}
+.pl.on .baton{visibility:visible}
+.stackbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:180px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.stackbox .lbl{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-bottom:auto}
+.sobj{padding:9px 12px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:10px;animation:drop .3s}
+.sobj small{font-weight:400;color:var(--mute)}
+.sobj.trg{border-style:dashed}
+.sobj.top{box-shadow:0 0 0 3px var(--w)}
+.sempty{font-size:14px;color:var(--mute);text-align:center;padding:14px 0}
+@keyframes drop{from{transform:translateY(-8px);opacity:0}to{transform:none;opacity:1}}
+.cap{font-size:14px;color:var(--mute);margin-top:8px;min-height:2.6em}
+/* branch */
+.branch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:10px}
+.branch .node{margin:0}
+.branch .node::after{display:none}
+.loop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600}
+.loop span{padding:8px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.loop i{font-style:normal;color:var(--mute)}
+/* turn map */
+.turn{display:grid;grid-template-columns:1.6fr 0.7fr 2.4fr 0.7fr 1.2fr;gap:6px}
+.ph{border-radius:12px;padding:8px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.ph h4{margin:0;font:700 13px "Source Sans 3",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.ph .steps2{display:flex;flex-wrap:wrap;gap:5px;flex:1}
+.stp{flex:1 1 4.5em;min-height:56px;border-radius:9px;border:2px solid var(--line);background:var(--bg);font:600 13px/1.2 "Source Sans 3",sans-serif;padding:6px;text-align:center;color:var(--ink);cursor:pointer}
+.stp.np{background:repeating-linear-gradient(135deg,var(--bg) 0 6px,var(--panel) 6px 12px)}
+.stp[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.stp .d{display:block;width:8px;height:8px;border-radius:50%;margin:4px auto 0;background:var(--g)}
+.stp.np .d{background:var(--r)}
+.tkey{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin:10px 0 0}
+.tkey span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--g)}
+.tkey span.x::before{background:var(--r)}
+.tinfo{margin-top:14px}
+.tinfo h3{font-size:24px}
+.tba{counter-reset:t;list-style:none;padding:0;margin:0 0 10px}
+.tba li{position:relative;padding:6px 0 6px 34px}
+.tba li::before{counter-increment:t;content:counter(t);position:absolute;left:0;top:6px;width:24px;height:24px;border-radius:6px;background:var(--gb);color:var(--g);font-weight:700;font-size:13px;display:grid;place-items:center}
+/* combat lab */
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
+.ctl{display:grid;gap:12px}
+.ctl fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0}
+.ctl legend{font-weight:700;padding:0 6px}
+.ctl .row button{min-height:38px;padding:6px 11px;font-size:14px}
+.num2{display:flex;align-items:center;gap:6px;font-size:15px}
+.num2 input{width:58px;font:600 16px "Source Sans 3",sans-serif;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.arena{background:var(--ub);border-radius:14px;padding:14px;display:grid;gap:12px}
+.arena .pair{display:flex;justify-content:center;gap:24px;align-items:center;flex-wrap:wrap}
+.arena .mini{width:140px}
+.arena .mini .stat{font-size:32px}
+.arena .mini small{display:block;font-size:12px;color:var(--mute);min-height:1.3em}
+.lifes{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.lifes span{background:var(--bg);border-radius:10px;padding:6px 12px;border:1px solid var(--line)}
+.log{list-style:none;margin:0;padding:0;font-size:15px}
+.log li{padding:6px 0;border-bottom:1px solid var(--line)}
+.log li b{font-family:Cinzel,serif}
+.mini.gone{opacity:.35;transform:rotate(-6deg) translateY(10px)}
+/* casting */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chips span{display:grid;place-items:center;min-width:44px;height:44px;padding:0 8px;border-radius:10px;border:2px solid var(--line);font:800 18px Cinzel,serif;color:var(--mute);background:var(--bg);transition:all .25s}
+.chips span.on{border-color:var(--b);background:var(--bb);color:var(--ink)}
+.chips span.now{background:var(--b);color:#fff;border-color:var(--b)}
+.castview{display:grid;gap:10px}
+.cv{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;font-size:15px;padding:8px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.cv b{color:var(--mute);font-weight:700}
+.cv.lit{border-color:var(--b);box-shadow:inset 3px 0 0 var(--b)}
+.costcalc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.costlines{list-style:none;padding:0;margin:0}
+.costlines li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.costlines li.tot{font-weight:700;font-size:17px;border-bottom:0}
+.costlines li.off{color:var(--mute);text-decoration:line-through}
+/* life tiles */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.tile{border-radius:12px;padding:10px;text-align:center;background:var(--bg);border:2px solid var(--line)}
+.tile b{display:block;font:800 34px/1 Cinzel,serif}
+.tile span{font-size:13px;color:var(--mute)}
+.tile.lost{border-color:var(--r);background:var(--rb)}
+/* felidar */
+.ifbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+.verdict{border-radius:14px;padding:16px;text-align:center;font-weight:700;font-size:18px}
+.verdict.y{background:var(--gb);color:var(--g)}.verdict.n{background:var(--rb);color:var(--r)}.verdict.u{background:var(--ub);color:var(--u)}
+/* board */
+.board{display:flex;flex-wrap:wrap;gap:10px;min-height:150px;align-items:flex-start;background:var(--gb);border-radius:14px;padding:14px}
+.crt{width:118px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);padding:8px;text-align:center;animation:drop .3s}
+.crt b{display:block;font:700 13px/1.2 Cinzel,serif;min-height:2.4em}
+.crt .stat{font:800 28px/1.1 Cinzel,serif}
+.crt small{display:block;font-size:12px;color:var(--mute);min-height:1.3em}
+.crt.buff{border-color:var(--g);box-shadow:0 0 0 3px var(--gb)}
+/* layers */
+.ladder{display:grid;gap:6px}
+.lyr{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.lyr .n{font:800 22px Cinzel,serif;text-align:center;border-radius:8px;padding:4px 0;color:#fff}
+.lyr p{margin:0;font-size:15px}
+.lyr p b{font-family:Cinzel,serif}
+.lcalc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.ltab td:last-child,.ltab th:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.ltab tr.skip td{color:var(--mute)}
+.ltab tr.fin td{font-size:17px;border-bottom:0}
+.dep{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+.dep .arrow{font:700 28px/1 "Source Sans 3",sans-serif;color:var(--mute)}
+/* replacement */
+.order{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.order button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}
+.dmgflow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:700;margin:10px 0}
+.dmgflow span{padding:8px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.dmgflow span.fin{background:var(--r);color:#fff;border-color:var(--r);font-size:20px}
+.dmgflow i{font-style:normal;color:var(--mute)}
+/* SBA checker */
+.sbachk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.sbatable td:first-child{white-space:nowrap}
+/* keyword explorer */
+.kx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.kbtns{display:flex;flex-wrap:wrap;gap:6px}
+.kbtns button{min-height:40px;padding:7px 12px;font-size:14px}
+.kgroup{font:700 12px "Source Sans 3",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:12px 0 6px;width:100%}
+.kgroup:first-child{margin-top:0}
+.kpanel h3{font-size:26px}
+.kpanel .def{font-size:16px;border-left:3px solid var(--w);padding:6px 12px;background:var(--panel);border-radius:0 8px 8px 0;margin:8px 0 12px}
+.matrix td.c,.matrix th.c{text-align:center}
+.piles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center;font-size:14px}
+.piles div{border-radius:10px;padding:10px;background:var(--panel);border:1px solid var(--line)}
+.piles b{display:block;font-family:Cinzel,serif;font-size:15px;margin-bottom:4px}
+.fight{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center}
+.fight .mini{width:auto}
+.fight .arr{font:700 15px "Source Sans 3",sans-serif;color:var(--mute)}
+/* DEBT */
+.debt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.debt div{border-radius:14px;padding:14px;background:var(--gb);border:1px solid var(--line)}
+.debt b{display:block;font:800 44px/1 Cinzel,serif;color:var(--g)}
+.debt h4{margin:6px 0 4px;font:700 16px "Source Sans 3",sans-serif}
+.debt p{margin:0;font-size:14px}
+/* commander */
+.ci{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+.cigrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5em,1fr));gap:8px}
+.cicard{text-align:left;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:8px 10px;min-height:64px;display:flex;flex-direction:column;gap:4px;font:600 14px/1.25 "Source Sans 3",sans-serif;color:var(--ink);cursor:pointer}
+.cicard .ok,.cicard .no{font-size:13px}
+.cicard[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.idp{display:inline-flex;gap:3px;vertical-align:middle}
+.idp i{width:16px;height:16px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.idp i.W{background:#efe3b3}.idp i.U{background:var(--u)}.idp i.B{background:#3a2f42}.idp i.R{background:var(--r)}.idp i.G{background:var(--g)}.idp i.C{background:#c9c4cc}.idp i.B{box-shadow:0 0 0 1px var(--mute)}
+.taxbig{font:800 clamp(56px,9vw,88px)/1 Cinzel,serif;color:var(--u)}
+.where{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.where span{padding:6px 12px;border-radius:999px;border:2px solid var(--line);font-size:14px;font-weight:600;color:var(--mute)}
+.where span.on{border-color:var(--u);background:var(--ub);color:var(--ink)}
+.hist{font-size:14px;color:var(--mute);margin:8px 0 0;padding-left:18px;max-height:9em;overflow:auto}
+@media(max-width:900px){.turn{grid-template-columns:repeat(2,minmax(0,1fr))}.turn .ph:nth-child(3){grid-column:1/-1}}
+@media(max-width:820px){.pboard,.lab,.costcalc,.ifbox,.lcalc,.sbachk,.kx,.ci{grid-template-columns:minmax(0,1fr)}.debt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.turn{grid-template-columns:minmax(0,1fr)}.branch,.tiles{grid-template-columns:minmax(0,1fr)}.piles{grid-template-columns:minmax(0,1fr)}.dep{grid-template-columns:minmax(0,1fr)}.dep .arrow{transform:rotate(90deg);justify-self:center}}
+.ms.H2{background:linear-gradient(135deg,var(--h1) 50%,var(--h2) 50%)}
+.ms.P{box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.pip{min-width:22px;width:auto;padding:0 5px;border-radius:999px}
+.stp:disabled,button:disabled{opacity:.45;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -187,7 +353,7 @@ footer p{max-width:80ch}
 <header class="band top">
   <div class="wrap">
     <h1>Magic Rules Primer</h1>
-    <p class="lede">The foundations of the Comprehensive Rules, drawn out: what every part of a card means, what each card type does, where objects live, and the game concepts that hold it all together. Built from the first five L1 Essentials study guides, with card text checked on Scryfall and rules checked against the Comprehensive Rules.</p>
+    <p class="lede">The Comprehensive Rules, drawn out: what every part of a card means, where objects live, who gets priority, how a turn and a combat run, how spells are cast and resolve, layers, replacement effects, state-based actions, keywords and Commander. Built from all eighteen L1 Essentials study guides, with card text checked on Scryfall and rules checked against the official Comprehensive Rules.</p>
   </div>
 </header>
 
@@ -198,6 +364,19 @@ footer p{max-width:80ch}
     <a href="#ep3"><span class="pip k-u">3</span>All the rest</a>
     <a href="#ep4"><span class="pip k-b">4</span>Zones</a>
     <a href="#ep5"><span class="pip k-r">5</span>Game concepts</a>
+    <a href="#ep6"><span class="pip k-w">6</span>Priority</a>
+    <a href="#ep7"><span class="pip k-g">7</span>Steps &amp; phases</a>
+    <a href="#ep8"><span class="pip k-u">8</span>Combat</a>
+    <a href="#ep9"><span class="pip k-b">9</span>Casting</a>
+    <a href="#ep10"><span class="pip k-r">10</span>Triggers</a>
+    <a href="#ep11"><span class="pip k-w">11</span>Resolving</a>
+    <a href="#ep12"><span class="pip k-g">12</span>Effects</a>
+    <a href="#ep13"><span class="pip k-u">13</span>Layers</a>
+    <a href="#ep14"><span class="pip k-b">14</span>Replacement</a>
+    <a href="#ep15"><span class="pip k-r">15</span>State-based actions</a>
+    <a href="#ep16"><span class="pip k-w">16</span>Keyword actions</a>
+    <a href="#ep17"><span class="pip k-g">17</span>Keyword abilities</a>
+    <a href="#ep18"><span class="pip k-u">18</span>Commander</a>
   </div>
 </nav>
 
@@ -754,9 +933,1155 @@ footer p{max-width:80ch}
   </div></div>
 </section>
 
+<!-- ================= EP 6 ================= -->
+<section id="ep6">
+  <div class="chap ch1"><div class="wrap"><div class="num">VI</div><div><h2>Timing &amp; priority</h2><p>Who may act, and when. Priority is the baton that gets passed round the table: only the player holding it can cast spells, activate abilities or take special actions. Comprehensive Rules section 117.</p></div></div></div>
+  <div class="band"><div class="wrap">
+
+    <div class="sec one">
+      <div>
+        <h3>Watch the baton: a response, step by step</h3>
+        <p>Your opponent controls <i>Grizzly Bears</i> (2/2). It's your main phase. Follow who holds priority and what is on the stack.</p>
+        <div class="pboard">
+          <div>
+            <div class="players"><div class="pl" id="pAP"><b>You</b><span>Active player</span><span class="baton">priority</span></div><div class="pl" id="pNAP"><b>Opponent</b><span>Non-active player</span><span class="baton">priority</span></div></div>
+            <ol class="steps" id="prSteps"></ol>
+            <div class="row"><button id="prNext">Next step</button><button id="prReset">Reset</button></div>
+          </div>
+          <div>
+            <div class="stackbox" id="prStack" aria-live="polite"></div>
+            <div style="display:flex;justify-content:center;margin-top:12px"><div class="mini" id="prBear"><b>Grizzly Bears</b><div class="stat" id="prPT">2/2</div><span id="prDmg" style="font-size:13px">opponent's creature</span></div></div>
+            <p class="cap" id="prCap"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>What holding priority lets you do</h3>
+        <div class="duo">
+          <div class="box"><h3>Cast a spell</h3><p style="font-size:15px;margin:0">An instant any time you have priority. Anything else only in your main phase, with the stack empty <span class="cr">CR 117.1a</span>.</p></div>
+          <div class="box"><h3>Activate an ability</h3><p style="font-size:15px;margin:0">Any time you have priority, unless the ability says otherwise <span class="cr">CR 117.1b</span>.</p></div>
+          <div class="box"><h3>Take a special action</h3><p style="font-size:15px;margin:0">Some at any time, such as turning a face-down creature face up; others only in your main phase with an empty stack, such as playing a land <span class="cr">CR 117.1c, 116.2</span>.</p></div>
+          <div class="box"><h3>Activate mana abilities</h3><p style="font-size:15px;margin:0">Whenever you have priority, <b>and</b> also whenever you're asked to pay mana, even in the middle of casting or resolving something <span class="cr">CR 117.1d</span>.</p></div>
+        </div>
+        <p style="margin-top:12px;font-size:15px">Triggered abilities aren't on this list: they trigger by themselves, at any time, and wait to go on the stack until a player would next get priority <span class="cr">CR 117.2a</span>.</p>
+      </div>
+      <div>
+        <h3>Who gets priority next?</h3>
+        <div class="scroll"><table>
+          <thead><tr><th>Moment</th><th>Who</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>A step or phase begins (after its turn-based actions and “at the beginning of” triggers)</td><td><b>Active player</b></td><td class="cr">117.3a</td></tr>
+            <tr><td>A spell or ability resolves</td><td><b>Active player</b></td><td class="cr">117.3b</td></tr>
+            <tr><td>You cast a spell, activate an ability or take a special action</td><td><b>You again</b></td><td class="cr">117.3c</td></tr>
+            <tr><td>A player passes</td><td><b>Next player in turn order</b></td><td class="cr">117.3d</td></tr>
+            <tr><td>Untap step; most cleanup steps</td><td><b>Nobody</b></td><td class="cr">117.3a</td></tr>
+          </tbody>
+        </table></div>
+        <div class="node blu" style="margin:14px 0 0"><b>All pass in succession</b><span>With something on the stack, only the top object resolves. With the stack empty, the step or phase ends <span class="cr">CR 117.4, 500.2</span>. “In succession” means nobody did anything in between.</span></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Holding priority</h3>
+        <p>Because you get priority back after casting (117.3c), you can respond to your own spell before anyone else can. You cast <i>Lightning Bolt</i>, keep priority, and cast <i>Twincast</i> copying it.</p>
+        <div class="oracle"><b>Twincast</b> <span class="mana" data-m="{U}{U}"></span><br>Copy target instant or sorcery spell. You may choose new targets for the copy.</div>
+        <p style="font-size:15px">If you had passed first, your opponent could counter the Bolt, leaving Twincast with nothing to copy. Holding priority guarantees the copy exists. Your opponent can still respond to everything afterwards.</p>
+        <div class="box" style="margin-top:12px">
+          <h3>At a tournament: shortcuts <span class="mtr">MTR 4.2</span></h3>
+          <ul class="tight" style="font-size:15px;margin:0">
+            <li>When you put something on the stack you're assumed to pass priority, unless you clearly say you're holding it.</li>
+            <li>Passing with an empty stack in your first main phase: your opponent is assumed to act in the beginning of combat step, not your main phase.</li>
+            <li>“Go”, “Your turn” and similar: your opponent is assumed to act in your end step.</li>
+          </ul>
+          <p class="note" style="margin-bottom:0">These are Magic Tournament Rules conventions, not Comprehensive Rules. Casual games don't have to follow them.</p>
+        </div>
+      </div>
+      <div>
+        <h3>Before anyone gets priority</h3>
+        <p>Every time a player would receive priority, the game first runs this loop <span class="cr">CR 117.5</span>:</p>
+        <div class="loop"><span>State-based actions, all at once</span><i>→ repeat until none →</i><span>Waiting triggers go on the stack</span><i>→ repeat both until nothing changes →</i><span>Player gets priority</span></div>
+        <h3 style="margin-top:18px">Mana abilities and special actions skip the stack</h3>
+        <div class="scroll"><table>
+          <thead><tr><th>Ability</th><th>Mana ability?</th></tr></thead>
+          <tbody>
+            <tr><td><i>Llanowar Elves</i>: “{T}: Add {G}.”</td><td class="ok">Yes. No target, makes mana, not loyalty <span class="cr">605.1a</span></td></tr>
+            <tr><td><i>Chandra, Torch of Defiance</i>: “+1: Add {R}{R}.”</td><td class="no">No. Loyalty abilities never are; it uses the stack</td></tr>
+            <tr><td><i>Wild Growth</i>: “Whenever enchanted land is tapped for mana, its controller adds an additional {G}.”</td><td class="ok">Yes, a triggered mana ability <span class="cr">605.1b</span></td></tr>
+            <tr><td><i>Dark Ritual</i>: “Add {B}{B}{B}.”</td><td class="no">No. It's a spell, cast at instant speed</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">An activated mana ability resolves immediately: it can't be targeted, countered or responded to <span class="cr">CR 605.3b</span>.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Instant speed vs. sorcery speed</h3>
+        <p>“Only as a sorcery” means: you have priority, it's the main phase of <b>your</b> turn, and the stack is empty. You don't need a sorcery in hand <span class="cr">CR 307.5</span>.</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Action</th><th class="c">Timing</th></tr></thead>
+          <tbody>
+            <tr><td>Cast an instant, or a spell with flash</td><td class="c"><span class="pill u">instant</span></td></tr>
+            <tr><td>Activate most abilities (incl. <i>Mishra's Factory</i> becoming a creature)</td><td class="c"><span class="pill u">instant</span></td></tr>
+            <tr><td>Turn a face-down creature face up</td><td class="c"><span class="pill u">instant</span> <span class="cr">116.2b</span></td></tr>
+            <tr><td>Cast a creature, artifact, enchantment, planeswalker, battle or sorcery</td><td class="c"><span class="pill n">sorcery</span> <span class="cr">505.6a</span></td></tr>
+            <tr><td>Play a land (also only once per turn by default)</td><td class="c"><span class="pill n">sorcery</span> <span class="cr">116.2a</span></td></tr>
+            <tr><td>Loyalty abilities (one per planeswalker per turn)</td><td class="c"><span class="pill n">sorcery</span> <span class="cr">606.3</span></td></tr>
+            <tr><td>Equip</td><td class="c"><span class="pill n">sorcery</span> <span class="cr">702.6a</span></td></tr>
+            <tr><td>Companion: pay {3} to put it into your hand</td><td class="c"><span class="pill n">sorcery</span> <span class="cr">116.2g</span></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <h3>Special actions <span class="cr">CR 116</span></h3>
+        <p>Actions you take while holding priority that never use the stack, so nobody can respond to them. Afterwards you get priority again <span class="cr">116.3</span>.</p>
+        <ul class="tight">
+          <li>Playing a land <span class="cr">116.2a</span></li>
+          <li>Turning a face-down permanent face up (morph, disguise, manifest) <span class="cr">116.2b</span></li>
+          <li>Exiling a card with suspend from your hand <span class="cr">116.2f</span></li>
+          <li>Paying {3} to put your companion into your hand <span class="cr">116.2g</span></li>
+          <li>Foretelling a card: pay {2}, exile it face down, during your turn <span class="cr">116.2h</span></li>
+          <li>Plotting a card, during your turn with an empty stack <span class="cr">116.2k</span></li>
+        </ul>
+        <div class="oracle"><b>Willbender</b> <span class="mana" data-m="{1}{U}"></span><br>Morph {1}{U}<br>When this creature is turned face up, change the target of target spell or ability with a single target.</div>
+        <p style="font-size:15px">Turning it face up can't be responded to, but the “turned face up” trigger that follows uses the stack like any other.</p>
+      </div>
+    </div>
+
+    <div class="sec one"><div><h3>Exam traps: timing and priority</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="6"></div></div></div>
+  </div></div>
+</section>
+
+<!-- ================= EP 7 ================= -->
+<section id="ep7">
+  <div class="chap ch2"><div class="wrap"><div class="num">VII</div><div><h2>Steps &amp; phases</h2><p>Five phases, eleven possible steps, and what the game does by itself in each one. Comprehensive Rules sections 500 to 514.</p></div></div></div>
+  <div class="band"><div class="wrap">
+
+    <div class="sec one">
+      <div>
+        <h3>The turn map</h3>
+        <p>Click any step to see its turn-based actions (things the game does automatically, without using the stack) and whether players get priority.</p>
+        <div class="turn" id="turnMap" role="group" aria-label="Steps of a turn"></div>
+        <div class="tkey"><span>Players get priority</span><span class="x">No priority (normally)</span></div>
+        <div class="tinfo box" id="turnInfo" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>The cleanup step, slowed down</h3>
+        <p>Your 2/2 blocked a 3/3, and you saved it with <i>Giant Growth</i>. It's a 5/5 with 3 damage marked. What happens at cleanup?</p>
+        <div class="stage g"><div class="mini" id="cuCard"><b>Your creature</b><div class="stat" id="cuPT">5/5</div><span id="cuDmg" style="font-size:13px">3 damage marked</span></div></div>
+        <ol class="steps" id="cuSteps" style="margin-top:12px"></ol>
+        <div class="row"><button id="cuNext">Next step</button><button id="cuReset">Reset</button></div>
+      </div>
+      <div>
+        <h3>Rules that live between the steps</h3>
+        <ul class="tight">
+          <li><b>Mana empties</b> at the end of every step and phase, not just at the end of the turn <span class="cr">CR 500.5</span>. Mana made in upkeep is gone by your draw step.</li>
+          <li><b>“At the beginning of”</b> triggers trigger as the step starts and go on the stack before the active player gets priority <span class="cr">CR 500.6</span>.</li>
+          <li><b>Steps with priority</b> only end when every player passes in a row with the stack empty. An empty stack alone isn't enough <span class="cr">CR 500.2</span>.</li>
+          <li><b>Skipped steps:</b> no attackers means no declare blockers and no combat damage step <span class="cr">CR 508.8</span>. In a two-player game the starting player skips their first draw step <span class="cr">CR 103.8a</span>; in other multiplayer games nobody does <span class="cr">103.8c</span>.</li>
+          <li><b>Precombat main</b> is only the first main phase. Any other main phase, including one after a skipped combat, is postcombat <span class="cr">CR 505.1a</span>.</li>
+        </ul>
+        <div class="oracle"><b>Flickerwisp</b> <span class="mana" data-m="{1}{W}{W}"></span><br>Flying<br>When this creature enters, exile another target permanent. Return that card to the battlefield under its owner's control at the beginning of the next end step.</div>
+        <p style="font-size:15px">Flicker something during the end step and it doesn't come back until the <b>next turn's</b> end step: the “next end step” has already begun <span class="cr">CR 513.2</span>.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Extra turns, phases and steps</h3>
+        <div class="oracle"><b>Time Walk</b> <span class="mana" data-m="{1}{U}"></span><br>Take an extra turn after this one.</div>
+        <p>Extra turns are added directly after the current one. With several, the most recently created one is taken first <span class="cr">CR 500.7</span>. Extra phases and steps work the same way <span class="cr">CR 500.8–500.9</span>.</p>
+        <p style="font-size:15px">An extra combat phase usually comes with an extra main phase. Only the first main phase of the turn is “precombat”, so a Saga gets its lore counter only once <span class="cr">CR 505.4</span>.</p>
+      </div>
+      <div>
+        <h3>Effects that end, and effects that start</h3>
+        <div class="duo">
+          <div class="box"><b>“Until end of turn”</b><p style="font-size:15px;margin:6px 0 0">Ends in the cleanup step, at the same moment damage is removed <span class="cr">514.2</span>. So <i>Act of Treason</i>'s control lasts through your end step.</p></div>
+          <div class="box"><b>“Until end of combat”</b><p style="font-size:15px;margin:6px 0 0">Expires at the end of the combat phase. “At end of combat” abilities trigger as the end of combat step begins <span class="cr">511.2</span>.</p></div>
+        </div>
+        <div class="oracle" style="margin-top:12px"><b>Howling Mine</b> <span class="mana" data-m="{2}"></span><br>At the beginning of each player's draw step, if this artifact is untapped, that player draws an additional card.</div>
+        <p style="font-size:15px">The normal draw happens first as a turn-based action <span class="cr">504.1</span>; the Mine's trigger goes on the stack afterwards, and players can respond to it.</p>
+      </div>
+    </div>
+
+    <div class="sec one"><div><h3>Exam traps: steps and phases</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="7"></div></div></div>
+  </div></div>
+</section>
+
+<!-- ================= EP 8 ================= -->
+<section id="ep8">
+  <div class="chap ch3"><div class="wrap"><div class="num">VIII</div><div><h2>Combat</h2><p>Declaring attackers and blockers, first strike, trample and deathtouch, and the order everything happens in. Comprehensive Rules sections 506 to 511.</p></div></div></div>
+  <div class="band"><div class="wrap">
+
+    <div class="sec one">
+      <div>
+        <h3>Combat lab</h3>
+        <p>Build an attacker and a blocker, then fight. The lab follows the real damage rules: one or two damage steps, lethal damage assignment for trample, and state-based actions after each step.</p>
+        <div class="lab">
+          <div class="ctl">
+            <fieldset><legend>Your attacker</legend>
+              <div class="row" style="margin-bottom:8px"><label class="num2">Power <input type="number" id="aP" min="0" max="12" value="5"></label><label class="num2">Toughness <input type="number" id="aT" min="1" max="12" value="5"></label></div>
+              <div class="row" id="aK"><button data-k="tr" aria-pressed="true">Trample</button><button data-k="dt" aria-pressed="false">Deathtouch</button><button data-k="fs" aria-pressed="false">First strike</button><button data-k="ds" aria-pressed="false">Double strike</button><button data-k="ll" aria-pressed="false">Lifelink</button></div>
+            </fieldset>
+            <fieldset><legend>Their blocker</legend>
+              <div class="row" style="margin-bottom:8px"><label class="num2">Power <input type="number" id="bP" min="0" max="12" value="2"></label><label class="num2">Toughness <input type="number" id="bT" min="1" max="12" value="3"></label></div>
+              <div class="row" id="bK"><button data-k="none" aria-pressed="false">No block</button><button data-k="fs" aria-pressed="false">First strike</button><button data-k="dt" aria-pressed="false">Deathtouch</button><button data-k="ind" aria-pressed="false">Indestructible</button><button data-k="gone" aria-pressed="false">Removed before damage</button></div>
+            </fieldset>
+            <div class="row"><button id="clPreset1">Preset: deathtouch + trample</button><button id="clPreset2">Preset: double strike</button></div>
+          </div>
+          <div>
+            <div class="arena">
+              <div class="pair"><div class="mini" id="clA"><b>Attacker</b><div class="stat" id="clAPT"></div><small id="clAs"></small></div><div class="mini" id="clB"><b>Blocker</b><div class="stat" id="clBPT"></div><small id="clBs"></small></div></div>
+              <div class="lifes"><span>Your life: <b id="clYou">20</b></span><span>Opponent: <b id="clOpp">20</b></span></div>
+            </div>
+            <ul class="log" id="clLog" aria-live="polite" style="margin-top:10px"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Declaring attackers <span class="cr">CR 508.1</span></h3>
+        <p>A turn-based action, so nobody can respond in the middle of it. Then the active player gets priority <span class="cr">508.2</span>.</p>
+        <ol class="tight">
+          <li>Choose attackers: untapped creatures you've controlled since your turn began, or with haste <span class="cr">508.1a, 302.6</span>.</li>
+          <li>Choose what each attacks: a player, a planeswalker, or a battle.</li>
+          <li>Check restrictions (“can't attack”) and requirements (“attacks each combat if able”). Obey as many requirements as possible without breaking a restriction <span class="cr">508.1c–d</span>.</li>
+          <li>Pay any costs to attack, such as <i>Propaganda</i>'s {2} per creature. The total is locked in <span class="cr">508.1h</span>.</li>
+          <li>Tap the attackers (vigilance skips this). Tapping isn't a cost <span class="cr">508.1f</span>.</li>
+          <li>They become attacking creatures, and “whenever … attacks” abilities trigger <span class="cr">508.1k, 508.1m</span>.</li>
+        </ol>
+        <p style="font-size:15px">An illegal declaration is rewound to the moment before it <span class="cr">CR 733</span>.</p>
+      </div>
+      <div>
+        <h3>Declaring blockers <span class="cr">CR 509.1</span></h3>
+        <p>The defending player chooses untapped creatures to block; each blocks one attacker unless an effect lets it block more <span class="cr">509.1a</span>. Same restriction, requirement and cost checks.</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Evasion</th><th>Can only be blocked by</th></tr></thead>
+          <tbody>
+            <tr><td>Flying</td><td>creatures with flying or reach. Flyers can block anything <span class="cr">702.9b</span></td></tr>
+            <tr><td>Menace</td><td>two or more creatures <span class="cr">702.111b</span></td></tr>
+            <tr><td>Landwalk (e.g. islandwalk)</td><td>nobody, while the defender controls such a land <span class="cr">702.14c</span></td></tr>
+            <tr><td><i>Questing Beast</i></td><td>creatures with power 3 or more (its own text)</td></tr>
+          </tbody>
+        </table></div>
+        <div class="node bad" style="margin:14px 0 0"><b>Blocked stays blocked</b><span>A creature with a blocker declared is “blocked” for the rest of combat, even if the blocker dies or leaves. Without trample it then deals no combat damage at all <span class="cr">509.1h, 510.1c</span>.</span></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Combat damage <span class="cr">CR 510</span></h3>
+        <ul class="tight">
+          <li>Each attacker and blocker assigns damage equal to its power; 0 or less assigns none <span class="cr">510.1a</span>.</li>
+          <li>Attacking player announces first, then the defending player. All damage is then dealt at once, with no chance to respond in between <span class="cr">510.1–510.2</span>.</li>
+          <li>A blocked creature with several blockers divides its damage among them as its controller likes <span class="cr">510.1c</span>.</li>
+          <li><b>Trample:</b> assign lethal damage to every blocker first, counting damage already marked; the rest can go to the player <span class="cr">702.19b</span>. If no blockers remain, all of it goes to the player <span class="cr">702.19d</span>.</li>
+          <li><b>Deathtouch:</b> any nonzero amount counts as lethal when assigning <span class="cr">702.2c</span>. Deathtouch + trample: 1 to each blocker, the rest to the player.</li>
+          <li>Only after damage does the active player get priority <span class="cr">510.3</span>.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>First strike and double strike <span class="cr">CR 510.4</span></h3>
+        <p>If any attacker or blocker has first strike or double strike as the combat damage step begins, there are two damage steps.</p>
+        <div class="branch">
+          <div class="node blu"><b>First step</b><span>Only creatures with first strike or double strike deal damage.</span></div>
+          <div class="node hl"><b>Second step</b><span>Creatures that had neither as the first step began, plus those that <i>currently</i> have double strike.</span></div>
+        </div>
+        <ul class="tight" style="margin-top:12px">
+          <li>Gave first strike <b>after</b> the first step? It still deals damage in the second step <span class="cr">702.7c</span>.</li>
+          <li>Removed first strike after it dealt damage? It doesn't deal damage again (unless it has double strike) <span class="cr">702.7c</span>.</li>
+          <li>Removed double strike during the first step? No second hit <span class="cr">702.4c</span>.</li>
+          <li>Gave double strike to a first striker that already dealt damage? It hits again in the second step <span class="cr">702.4d</span>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Put onto the battlefield attacking</h3>
+        <div class="oracle"><b>Kaalia of the Vast</b> <span class="mana" data-m="{1}{R}{W}{B}"></span><br>Flying<br>Whenever Kaalia attacks an opponent, you may put an Angel, Demon, or Dragon creature card from your hand onto the battlefield tapped and attacking that opponent.</div>
+        <p>A creature put onto the battlefield attacking was never declared as an attacker, so “whenever this creature attacks” abilities don't trigger for it <span class="cr">CR 508.4</span>. Its controller chooses what it's attacking, as long as that's something a creature could legally attack.</p>
+        <p style="font-size:15px">If that happens during declare blockers or later, it enters unblocked <span class="cr">CR 506.3d</span>.</p>
+      </div>
+      <div>
+        <h3>Leaving combat</h3>
+        <p>A creature is removed from combat if it leaves the battlefield, changes controller, phases out, or an effect says so. Regenerating also removes it <span class="cr">CR 506.4</span>. Once declared, an effect that would have stopped it attacking or blocking doesn't remove it <span class="cr">506.4a</span>.</p>
+        <div class="duo">
+          <div class="oracle" style="margin:0"><b>Reconnaissance</b> <span class="mana" data-m="{W}"></span><br>{0}: Remove target attacking creature you control from combat and untap it.</div>
+          <div class="oracle" style="margin:0"><b>Maze of Ith</b><br>{T}: Untap target attacking creature. Prevent all combat damage that would be dealt to and dealt by that creature this turn.</div>
+        </div>
+        <p style="font-size:15px;margin-top:10px">Maze of Ith doesn't remove the creature from combat; it is still attacking, just untapped and harmless. All creatures leave combat as the end of combat step ends <span class="cr">CR 511.3</span>.</p>
+      </div>
+    </div>
+
+    <div class="sec one"><div><h3>Exam traps: combat</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="8"></div></div></div>
+  </div></div>
+</section>
+
+<!-- ================= EP 9 ================= -->
+<section id="ep9">
+  <div class="chap ch4"><div class="wrap"><div class="num">IX</div><div><h2>Casting a spell</h2><p>Nine lettered steps, from moving the card to the stack to “the spell becomes cast”. Nobody can respond until the very end. Comprehensive Rules rule 601.</p></div></div></div>
+  <div class="band"><div class="wrap">
+
+    <div class="sec one">
+      <div>
+        <h3>Cast <i>Fire</i> one step at a time</h3>
+        <p>Your opponent controls <i>Thalia, Guardian of Thraben</i>; you control <i>Goblin Electromancer</i>. You cast <i>Fire</i> from <i>Fire // Ice</i>, splitting 2 damage between Thalia (2/1) and your opponent.</p>
+        <div class="trio" style="grid-template-columns:repeat(auto-fit,minmax(17em,1fr));margin-bottom:14px">
+          <div class="oracle" style="margin:0"><b>Fire</b> <span class="mana" data-m="{1}{R}"></span> (half of <i>Fire // Ice</i>)<br>Fire deals 2 damage divided as you choose among one or two targets.</div>
+          <div class="oracle" style="margin:0"><b>Thalia, Guardian of Thraben</b> <span class="mana" data-m="{1}{W}"></span><br>First strike<br>Noncreature spells cost {1} more to cast.</div>
+          <div class="oracle" style="margin:0"><b>Goblin Electromancer</b> <span class="mana" data-m="{U}{R}"></span><br>Instant and sorcery spells you cast cost {1} less to cast.</div>
+        </div>
+        <div class="chips" id="caChips" aria-hidden="true"></div>
+        <div class="stepper" style="align-items:start">
+          <div>
+            <ol class="steps" id="caSteps"></ol>
+            <div class="row"><button id="caNext">Next step</button><button id="caReset">Reset</button></div>
+          </div>
+          <div class="castview" id="caView" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Total cost calculator</h3>
+        <div class="oracle"><b>Burst Lightning</b> <span class="mana" data-m="{R}"></span><br>Kicker {4}<br>Burst Lightning deals 2 damage to any target. If this spell was kicked, it deals 4 damage instead.</div>
+        <p style="font-size:15px">Order from the official rulings: start with the mana cost <b>or</b> an alternative cost, add increases (kicker, Thalia), subtract reductions, then apply <i>Trinisphere</i> last <span class="cr">CR 601.2f</span>.</p>
+        <div class="row" id="ccOpts" role="group" aria-label="Effects in play">
+          <button data-k="kick" aria-pressed="false">Pay kicker</button>
+          <button data-k="omni" aria-pressed="false"><i>Omniscience</i></button>
+          <button data-k="thal" aria-pressed="false"><i>Thalia</i></button>
+          <button data-k="elec" aria-pressed="false"><i>Goblin Electromancer</i></button>
+          <button data-k="tri" aria-pressed="false"><i>Trinisphere</i></button>
+        </div>
+      </div>
+      <div class="box">
+        <ul class="costlines" id="ccLines" aria-live="polite"></ul>
+        <p class="note" id="ccNote" style="margin-bottom:0"></p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Costs: the fine print</h3>
+        <ul class="tight">
+          <li><b>One alternative cost only.</b> You can't combine, say, <i>Omniscience</i> with overload or flashback <span class="cr">CR 118.9a, 601.2b</span>. Additional costs like kicker stack on top of any of them <span class="cr">118.9d</span>.</li>
+          <li><b>An alternative cost doesn't change the mana cost</b> or the mana value <span class="cr">CR 118.9c</span>.</li>
+          <li><b>Generic only.</b> “Costs {1} less” can't reduce coloured mana <span class="cr">CR 118.7a</span>. <i>Burst Lightning</i> under <i>Goblin Electromancer</i> still costs {R}.</li>
+          <li><b>X under a free cast is 0.</b> Cast <i>Fireball</i> “without paying its mana cost” and X must be 0 <span class="cr">CR 107.3b</span>. A reduction to {0} is different: you still chose X.</li>
+          <li><b>Locked in.</b> Once the total cost is set in 601.2f, later changes don't matter, even if paying it removes the effect.</li>
+          <li><b>Pay all or nothing.</b> Partial payments aren't allowed, and unpayable costs can't be paid <span class="cr">CR 601.2h, 118.3</span>.</li>
+        </ul>
+        <div class="oracle"><b>Thrill of Possibility</b> <span class="mana" data-m="{1}{R}"></span><br>As an additional cost to cast this spell, discard a card.<br>Draw two cards.</div>
+        <p style="font-size:15px">It can't discard itself: by the time you pay costs it's already on the stack (601.2a), not in your hand.</p>
+      </div>
+      <div>
+        <h3>Targets, modes and divisions</h3>
+        <ul class="tight">
+          <li>Modes, kicker and X are announced first <span class="cr">601.2b</span>; then targets, including how many when the number varies <span class="cr">601.2c</span>.</li>
+          <li>Dividing damage or counters: each target gets <b>at least one</b> <span class="cr">601.2d</span>. <i>Fire</i> can't split as 2 + 0.</li>
+          <li>“Any target” means a creature, player, planeswalker or battle <span class="cr">CR 115.4</span>.</li>
+          <li><i>Cyclonic Rift</i> overloaded changes “target” to “each”, so it targets nothing and gets past hexproof.</li>
+        </ul>
+        <div class="oracle"><b>Cyclonic Rift</b> <span class="mana" data-m="{1}{U}"></span><br>Return target nonland permanent you don't control to its owner's hand.<br>Overload {6}{U}</div>
+        <div class="node bad" style="margin:14px 0 0"><b>Can't finish? Rewind.</b><span>If any step can't be completed, the whole cast is reversed and payments are cancelled. Mana abilities you used may also be reversed, but not if cards moved from a library or something random happened <span class="cr">CR 733.1</span>.</span></div>
+      </div>
+    </div>
+
+    <div class="sec one"><div><h3>Exam traps: casting a spell</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="9"></div></div></div>
+  </div></div>
+</section>
+
+<!-- ================= EP 10 ================= -->
+<section id="ep10">
+  <div class="chap ch5"><div class="wrap"><div class="num">X</div><div><h2>Triggered abilities</h2><p>“When”, “whenever” and “at”. They trigger by themselves, wait for the next time someone would get priority, then go on the stack in APNAP order. Comprehensive Rules rule 603.</p></div></div></div>
+  <div class="band"><div class="wrap">
+
+    <div class="sec">
+      <div>
+        <h3>The four kinds of abilities <span class="cr">CR 113.3</span></h3>
+        <div class="duo">
+          <div class="box"><b>Spell abilities</b><p style="font-size:15px;margin:6px 0 0">The instructions on an instant or sorcery, followed as it resolves.</p></div>
+          <div class="box"><b>Activated</b><p style="font-size:15px;margin:6px 0 0">“[Cost]: [Effect].” You choose to use them when you have priority.</p></div>
+          <div class="box" style="border-color:var(--r)"><b>Triggered</b><p style="font-size:15px;margin:6px 0 0">“When / Whenever / At [event], [effect].” Nobody chooses to use them; they just trigger.</p></div>
+          <div class="box"><b>Static</b><p style="font-size:15px;margin:6px 0 0">Statements that are simply true, such as “Creatures you control get +1/+1.”</p></div>
+        </div>
+      </div>
+      <div>
+        <h3>Trigger or replacement?</h3>
+        <div class="scroll"><table>
+          <thead><tr><th>Wording</th><th>What it is</th></tr></thead>
+          <tbody>
+            <tr><td>“<b>When</b> this creature enters, …”</td><td>Triggered: uses the stack, can be responded to</td></tr>
+            <tr><td>“This creature <b>enters with</b> two +1/+1 counters.” / “<b>As</b> this enters, choose …” / “<b>enters tapped</b>”</td><td>Static, part of the entering event itself <span class="cr">603.6d</span></td></tr>
+            <tr><td>“… <b>instead</b>”</td><td>Replacement effect <span class="cr">614.1a</span></td></tr>
+          </tbody>
+        </table></div>
+        <ul class="tight" style="margin-top:12px">
+          <li>Triggers work even when you couldn't cast or activate anything, and <i>Pithing Needle</i>-style effects that stop activations don't stop them <span class="cr">603.2a</span>.</li>
+          <li>A trigger fires once per event, but one event can contain several occurrences <span class="cr">603.2c</span>.</li>
+          <li>A prevented or replaced event triggers nothing <span class="cr">603.2g</span>.</li>
+          <li>“May” and “unless” choices are made on resolution; the ability goes on the stack either way <span class="cr">603.5</span>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec one">
+      <div>
+        <h3>APNAP in action: <i>Day of Judgment</i> with two drain creatures</h3>
+        <p>It's your turn, and both players are at <b>1 life</b>. You control <i>Blood Artist</i>; your opponent controls <i>Zulaport Cutthroat</i> and one other creature. You cast <i>Day of Judgment</i>.</p>
+        <div class="trio" style="grid-template-columns:repeat(auto-fit,minmax(17em,1fr));margin-bottom:14px">
+          <div class="oracle" style="margin:0"><b>Day of Judgment</b> <span class="mana" data-m="{2}{W}{W}"></span><br>Destroy all creatures.</div>
+          <div class="oracle" style="margin:0"><b>Blood Artist</b> <span class="mana" data-m="{1}{B}"></span> (yours)<br>Whenever this creature or another creature dies, target player loses 1 life and you gain 1 life.</div>
+          <div class="oracle" style="margin:0"><b>Zulaport Cutthroat</b> <span class="mana" data-m="{1}{B}"></span> (theirs)<br>Whenever this creature or another creature you control dies, each opponent loses 1 life and you gain 1 life.</div>
+        </div>
+        <div class="pboard">
+          <div>
+            <ol class="steps" id="apSteps"></ol>
+            <div class="row"><button id="apNext">Next step</button><button id="apReset">Reset</button></div>
+          </div>
+          <div>
+            <div class="tiles"><div class="tile" id="apYouT"><b id="apYou">1</b><span>Your life</span></div><div class="tile" id="apOppT"><b id="apOpp">1</b><span>Opponent's life</span></div></div>
+            <div class="stackbox" id="apStack"></div>
+            <p class="cap" id="apCap"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Intervening “if”: checked twice</h3>
+        <div class="oracle"><b>Felidar Sovereign</b> <span class="mana" data-m="{4}{W}{W}"></span><br>Vigilance<br>Lifelink<br>At the beginning of your upkeep, if you have 40 or more life, you win the game.</div>
+        <p style="font-size:15px">The condition is checked when the trigger event happens, and again as it resolves <span class="cr">CR 603.4, 608.2a</span>. Move the sliders.</p>
+        <div class="ifbox">
+          <div>
+            <label for="fsA">Life as upkeep begins: <b id="fsAv">40</b></label><input id="fsA" type="range" min="30" max="50" value="40">
+            <label for="fsB">Life when it resolves: <b id="fsBv">37</b></label><input id="fsB" type="range" min="30" max="50" value="37">
+          </div>
+          <div class="verdict" id="fsV" aria-live="polite"></div>
+        </div>
+        <p class="note">Compare <i>Valakut, the Molten Pinnacle</i>: “Whenever a Mountain you control enters, if you control at least five other Mountains, …” Destroy a Mountain in response and the trigger does nothing.</p>
+      </div>
+      <div>
+        <h3>Looking back in time</h3>
+        <p>Normally the game checks triggers by looking at how things are just <b>after</b> an event. Leaves-the-battlefield triggers, sacrifice triggers, and a few others look at how things were just <b>before</b> it <span class="cr">CR 603.10a</span>.</p>
+        <p style="font-size:15px">That's why <i>Blood Artist</i> sees the creatures that die alongside it in a <i>Day of Judgment</i>, including itself.</p>
+        <div class="oracle"><b>Rest in Peace</b> <span class="mana" data-m="{1}{W}"></span><br>When this enchantment enters, exile all graveyards.<br>If a card or token would be put into a graveyard from anywhere, exile it instead.</div>
+        <p style="font-size:15px">With <i>Rest in Peace</i> out, creatures don't die: they're exiled instead, so <i>Blood Artist</i> never triggers.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Delayed and reflexive triggers</h3>
+        <div class="duo">
+          <div class="box"><b>Delayed</b><p style="font-size:15px;margin:6px 0 0">Created while something resolves, to do something later, like <i>Flickerwisp</i>'s “at the beginning of the next end step” <span class="cr">603.7</span>. It can't trigger on anything that happened before it existed <span class="cr">603.7a</span>.</p></div>
+          <div class="box"><b>Reflexive</b><p style="font-size:15px;margin:6px 0 0">“When you do …” inside a resolving spell or ability. It triggers right away, based on what happened during that resolution <span class="cr">603.12</span>.</p></div>
+        </div>
+        <div class="oracle" style="margin-top:12px"><b>Hypothesizzle</b> <span class="mana" data-m="{3}{U}{R}"></span><br>Draw two cards. Then you may discard a nonland card. When you do, Hypothesizzle deals 4 damage to target creature.</div>
+        <p style="font-size:15px">The target is chosen only after you discard, when the reflexive trigger goes on the stack. Hypothesizzle itself has no target as it's cast.</p>
+      </div>
+      <div>
+        <h3>Putting triggers on the stack</h3>
+        <ol class="tight">
+          <li>Wait until a player would next receive priority <span class="cr">603.3</span>.</li>
+          <li>Each player, in APNAP order, puts their own triggers on the stack in any order they like <span class="cr">603.3b</span>.</li>
+          <li>The controller is whoever controlled the source when it triggered <span class="cr">603.3a</span>.</li>
+          <li>Choose modes, then targets and divisions just as for a spell <span class="cr">603.3c–d</span>.</li>
+          <li><b>No legal target?</b> The ability is simply removed from the stack <span class="cr">603.3d</span>.</li>
+        </ol>
+        <p style="font-size:15px">The last trigger put on the stack resolves first, so the active player's triggers resolve last.</p>
+        <p style="font-size:15px">A trigger that comes from a mana ability and makes mana is itself a mana ability and doesn't use the stack, like <i>Wild Growth</i> <span class="cr">605.1b</span>.</p>
+      </div>
+    </div>
+
+    <div class="sec one"><div><h3>Exam traps: triggered abilities</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="10"></div></div></div>
+  </div></div>
+</section>
+
+<!-- ================= EP 11 ================= -->
+<section id="ep11">
+  <div class="chap ch1"><div class="wrap"><div class="num">XI</div><div><h2>Resolving spells &amp; abilities</h2><p>What happens when everyone passes: check targets, follow the text in order, make the choices left over, and only then put the spell into the graveyard. Comprehensive Rules rule 608.</p></div></div></div>
+  <div class="band"><div class="wrap">
+
+    <div class="sec one">
+      <div>
+        <h3>How an instant or sorcery resolves <span class="cr">CR 608.2</span></h3>
+        <div class="flow" style="--n:5">
+          <div class="node"><b>1. Intervening if</b><span>Triggers only: is the condition still true? <span class="cr">608.2a</span></span></div>
+          <div class="node blu"><b>2. Check targets</b><span>All illegal: it doesn't resolve. Some illegal: those are ignored <span class="cr">608.2b</span></span></div>
+          <div class="node"><b>3. Follow the text</b><span>In the order written, reading the whole sentence <span class="cr">608.2c</span></span></div>
+          <div class="node"><b>4. Make choices</b><span>Any not already made while casting <span class="cr">608.2d</span></span></div>
+          <div class="node hl"><b>5. To the graveyard</b><span>The very last step, for instants and sorceries <span class="cr">608.2n</span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Target check: <i>Electrolyze</i></h3>
+        <div class="oracle"><b>Electrolyze</b> <span class="mana" data-m="{1}{U}{R}"></span><br>Electrolyze deals 2 damage divided as you choose among one or two targets.<br>Draw a card.</div>
+        <p style="font-size:15px">You split it: 1 damage to a creature, 1 to a planeswalker. Before it resolves, are they still there?</p>
+        <div class="row" id="elT" role="group" aria-label="Which targets are still legal">
+          <button data-k="0" aria-pressed="true">Creature still legal</button>
+          <button data-k="1" aria-pressed="true">Planeswalker still legal</button>
+        </div>
+      </div>
+      <div class="verdict" id="elV" aria-live="polite" style="text-align:left;font-size:16px;font-weight:400"></div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Follow the text in order</h3>
+        <div class="oracle"><b>Faithless Looting</b> <span class="mana" data-m="{R}"></span><br>Draw two cards, then discard two cards.<br>Flashback {2}{R}</div>
+        <p style="font-size:15px">You draw first, so you may discard the cards you just drew.</p>
+        <div class="oracle"><b>Beast Within</b> <span class="mana" data-m="{2}{G}"></span><br>Destroy target permanent. Its controller creates a 3/3 green Beast creature token.</div>
+        <p style="font-size:15px">Aimed at an indestructible permanent, it isn't destroyed, but its controller still gets the Beast. Do as much as you can <span class="cr">CR 609.3</span>.</p>
+        <div class="oracle"><b>Cabal Therapy</b> <span class="mana" data-m="{B}"></span><br>Choose a nonland card name. Target player reveals their hand and discards all cards with that name.<br>Flashback—Sacrifice a creature.</div>
+        <p style="font-size:15px">The name is chosen as it resolves, not when it's cast <span class="cr">CR 608.2d</span>.</p>
+      </div>
+      <div>
+        <h3>Last known information</h3>
+        <div class="oracle"><b>Fling</b> <span class="mana" data-m="{1}{R}"></span><br>As an additional cost to cast this spell, sacrifice a creature.<br>Fling deals damage equal to the sacrificed creature's power to any target.</div>
+        <p style="font-size:15px">The creature is in the graveyard by the time Fling resolves. Fling uses its power as it last existed on the battlefield, pumps and all <span class="cr">CR 608.2h</span>.</p>
+        <p style="font-size:15px">Information like “the number of creatures” is checked once, as the effect is applied <span class="cr">608.2h</span>.</p>
+        <div class="node bad" style="margin:14px 0 0"><b>No state-based actions mid-resolution</b><span>They're checked only when a player would next get priority <span class="cr">CR 704.3</span>. A creature at 0 toughness halfway through a spell is still there until the spell finishes.</span></div>
+        <div class="oracle" style="margin-top:14px"><b>Brainstorm</b> <span class="mana" data-m="{U}"></span><br>Draw three cards, then put two cards from your hand on top of your library in any order.</div>
+        <p style="font-size:15px">With two cards in your library you draw two, fail to draw the third, then put two back. You still lose at the next check: you <i>attempted</i> to draw from an empty library <span class="cr">704.5b</span>.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Permanent spells</h3>
+        <p>A creature, artifact, enchantment, planeswalker or battle spell resolves by entering the battlefield under its caster's control <span class="cr">CR 608.3a</span>. An Aura spell checks its target first; if the target is illegal, it goes to the graveyard <span class="cr">608.3b</span>.</p>
+        <p style="font-size:15px">Once a spell that can legally resolve starts resolving, it finishes, even if something during resolution moves it <span class="cr">608.2m</span>.</p>
+      </div>
+      <div>
+        <h3>Spells cast while another resolves</h3>
+        <p>If an effect tells you to cast a spell during resolution, you cast it on top of the stack, nobody gets priority, and the first spell carries on resolving <span class="cr">CR 608.2g</span>. Cascade works this way.</p>
+        <p style="font-size:15px">Choices affecting several players are made in APNAP order, one action at a time <span class="cr">608.2e</span>.</p>
+      </div>
+    </div>
+
+    <div class="sec one"><div><h3>Exam traps: resolving</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="11"></div></div></div>
+  </div></div>
+</section>
+
+<!-- ================= EP 12 ================= -->
+<section id="ep12">
+  <div class="chap ch2"><div class="wrap"><div class="num">XII</div><div><h2>One-shot &amp; continuous effects</h2><p>Some effects happen once and are done. Others last a while, and whether they're “locked in” depends on where they came from. Comprehensive Rules rules 610 and 611.</p></div></div></div>
+  <div class="band"><div class="wrap">
+
+    <div class="sec">
+      <div>
+        <h3>Two kinds of effect</h3>
+        <div class="duo">
+          <div class="box"><b>One-shot</b><p style="font-size:15px;margin:6px 0 0">Happens once, no duration: dealing damage, destroying, creating a token, moving a card, putting on counters, tapping (<i>Twiddle</i>) <span class="cr">610.1</span>.</p></div>
+          <div class="box"><b>Continuous</b><p style="font-size:15px;margin:6px 0 0">Changes characteristics, control or the rules for a period: “gets +3/+3 until end of turn”, “creatures you control get +1/+1” <span class="cr">611.1</span>.</p></div>
+        </div>
+        <h3 style="margin-top:18px">Where a continuous effect comes from</h3>
+        <div class="scroll"><table>
+          <thead><tr><th></th><th>From a resolving spell or ability</th><th>From a static ability</th></tr></thead>
+          <tbody>
+            <tr><td>Example</td><td><i>Overrun</i></td><td><i>Glorious Anthem</i></td></tr>
+            <tr><td>Who's affected</td><td><b>Locked in</b> as it resolves <span class="cr">611.2c</span></td><td>Whatever matches, at every moment <span class="cr">611.3a</span></td></tr>
+            <tr><td>Lasts</td><td>As long as it says; no duration means the rest of the game <span class="cr">611.2a</span></td><td>As long as the source is on the battlefield with the ability</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <h3>Try it: who gets the bonus?</h3>
+        <div class="trio" style="grid-template-columns:repeat(auto-fit,minmax(13em,1fr));margin-bottom:10px">
+          <div class="oracle" style="margin:0;font-size:14px"><b>Overrun</b> <span class="mana" data-m="{2}{G}{G}{G}"></span><br>Creatures you control get +3/+3 and gain trample until end of turn.</div>
+          <div class="oracle" style="margin:0;font-size:14px"><b>Glorious Anthem</b> <span class="mana" data-m="{1}{W}{W}"></span><br>Creatures you control get +1/+1.</div>
+          <div class="oracle" style="margin:0;font-size:14px"><b>Raise the Alarm</b> <span class="mana" data-m="{1}{W}"></span><br>Create two 1/1 white Soldier creature tokens.</div>
+        </div>
+        <div class="row" style="margin-bottom:10px"><button id="efOver">Cast Overrun</button><button id="efRaise">Cast Raise the Alarm</button><button id="efAnth" aria-pressed="false">Glorious Anthem on the battlefield</button><button id="efReset">Reset</button></div>
+        <div class="board" id="efBoard" aria-live="polite"></div>
+        <p class="cap" id="efCap"></p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Durations</h3>
+        <ul class="tight">
+          <li><b>“Until end of turn”</b> ends in the cleanup step <span class="cr">514.2</span>.</li>
+          <li><b>No stated duration</b> lasts for the rest of the game. <i>Donate</i>: “Target player gains control of target permanent you control.” It never comes back <span class="cr">611.2a</span>.</li>
+          <li><b>“For as long as”</b>: if that duration never starts, or ends before it applies, the effect does nothing at all <span class="cr">611.2b</span>. Remove <i>Sower of Temptation</i> in response to its trigger and you never gain control.</li>
+          <li><b>“Until your next turn”</b>: <i>Teferi's Protection</i>'s effects last until your next turn begins.</li>
+        </ul>
+        <div class="oracle"><b>Sower of Temptation</b> <span class="mana" data-m="{2}{U}{U}"></span><br>Flying<br>When this creature enters, gain control of target creature for as long as this creature remains on the battlefield.</div>
+      </div>
+      <div>
+        <h3>Counters vs. pump</h3>
+        <div class="duo">
+          <div class="box"><b><i>Travel Preparations</i></b><p style="font-size:15px;margin:6px 0 0">Puts +1/+1 counters: a one-shot effect. The counters stay until the permanent leaves.</p></div>
+          <div class="box"><b><i>Giant Growth</i></b><p style="font-size:15px;margin:6px 0 0">“Gets +3/+3 until end of turn”: a continuous effect that wears off in cleanup.</p></div>
+        </div>
+        <h3 style="margin-top:18px">Effects that change the rules</h3>
+        <p><i>Fog</i>: “Prevent all combat damage that would be dealt this turn.” It doesn't change any object, so it isn't locked in: it also covers creatures that enter after it resolves <span class="cr">611.2c</span>.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>“Until” exile: <i>Banishing Light</i></h3>
+        <div class="oracle"><b>Banishing Light</b> <span class="mana" data-m="{2}{W}"></span><br>When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.</div>
+        <p style="font-size:15px">One ability, with a built-in return. As soon as Banishing Light leaves, a second one-shot effect returns the card at once; nothing goes on the stack <span class="cr">CR 610.3</span>. If Banishing Light leaves before its trigger resolves, nothing is exiled at all.</p>
+        <p style="font-size:15px">The returning card is a new object: no counters, and its Auras are gone. A token never comes back.</p>
+      </div>
+      <div>
+        <h3>Compare: <i>Oblivion Ring</i></h3>
+        <div class="oracle"><b>Oblivion Ring</b> <span class="mana" data-m="{2}{W}"></span><br>When this enchantment enters, exile another target nonland permanent.<br>When this enchantment leaves the battlefield, return the exiled card to the battlefield under its owner's control.</div>
+        <p style="font-size:15px">Two separate triggers. Destroy O-Ring with its enter trigger on the stack: the leave trigger resolves first and returns nothing, then the enter trigger exiles the target <b>for good</b>.</p>
+        <p style="font-size:15px"><b>Timestamps:</b> a permanent gets one when it enters; an Aura or Equipment gets a new one each time it's attached <span class="cr">CR 613.7, 613.7e</span>.</p>
+      </div>
+    </div>
+
+    <div class="sec one"><div><h3>Exam traps: effects</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="12"></div></div></div>
+  </div></div>
+</section>
+
+<!-- ================= EP 13 ================= -->
+<section id="ep13">
+  <div class="chap ch3"><div class="wrap"><div class="num">XIII</div><div><h2>Layers</h2><p>When several continuous effects change the same object, they're applied in a fixed order of seven layers, then by timestamp, unless one depends on another. Comprehensive Rules rule 613.</p></div></div></div>
+  <div class="band"><div class="wrap">
+
+    <div class="sec">
+      <div>
+        <h3>The layer ladder <span class="cr">CR 613.1</span></h3>
+        <div class="ladder" id="ladder"></div>
+        <p class="note">Within layers 2 to 6, characteristic-defining abilities go first, then everything else in timestamp order <span class="cr">613.3</span>.</p>
+      </div>
+      <div>
+        <h3>Layer 7, sublayer by sublayer <span class="cr">CR 613.4</span></h3>
+        <div class="scroll"><table>
+          <thead><tr><th>Sublayer</th><th>What applies</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><b>7a</b></td><td>Characteristic-defining abilities</td><td>Tarmogoyf's */1+*</td></tr>
+            <tr><td><b>7b</b></td><td>Effects that set P/T or base P/T</td><td><i>Humility</i>, <i>Scale Up</i>, <i>Turn to Frog</i></td></tr>
+            <tr><td><b>7c</b></td><td>Modifications, and all +1/+1 / −1/−1 counters</td><td><i>Giant Growth</i>, <i>Glorious Anthem</i></td></tr>
+            <tr><td><b>7d</b></td><td>Switching power and toughness</td><td><i>Inside Out</i></td></tr>
+          </tbody>
+        </table></div>
+        <p style="font-size:15px;margin-top:10px">Switches always come last. From the <i>Inside Out</i> rulings: switch a 1/2, then give it +2/+0 later in the turn, and it's 2/3, not 4/1.</p>
+        <p style="font-size:15px">One effect can work in several layers. Once it starts applying, it keeps applying to the same objects in later layers, even if its source loses the ability along the way <span class="cr">613.6</span>.</p>
+      </div>
+    </div>
+
+    <div class="sec one">
+      <div>
+        <h3>Layer calculator: <i>Grizzly Bears</i></h3>
+        <p>Start with a 2/2 and pile on effects. The table walks through layers 6 and 7 in order.</p>
+        <div class="lcalc">
+          <div>
+            <div class="row" id="lyOpts" role="group" aria-label="Effects on Grizzly Bears">
+              <button data-k="hum" aria-pressed="false"><i>Humility</i> on the battlefield</button>
+              <button data-k="scale" aria-pressed="false"><i>Scale Up</i> this turn</button>
+              <button data-k="gg" aria-pressed="false"><i>Giant Growth</i></button>
+              <button data-k="ctr" aria-pressed="false">A +1/+1 counter</button>
+              <button data-k="anth" aria-pressed="false"><i>Glorious Anthem</i> (you control it)</button>
+              <button data-k="io" aria-pressed="false"><i>Inside Out</i></button>
+            </div>
+            <div class="row" id="lyTs" style="margin-top:10px" hidden><button data-k="h" aria-pressed="true">Humility is older</button><button data-k="s" aria-pressed="false">Scale Up is older</button></div>
+            <div class="trio" style="grid-template-columns:repeat(auto-fit,minmax(15em,1fr));margin-top:12px">
+              <div class="oracle" style="margin:0;font-size:14px"><b>Humility</b> <span class="mana" data-m="{2}{W}{W}"></span><br>All creatures lose all abilities and have base power and toughness 1/1.</div>
+              <div class="oracle" style="margin:0;font-size:14px"><b>Scale Up</b> <span class="mana" data-m="{G}"></span><br>Until end of turn, target creature you control becomes a green Wurm with base power and toughness 6/4.</div>
+            </div>
+          </div>
+          <div class="box">
+            <div class="scroll"><table class="ltab"><tbody id="lyTab"></tbody></table></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Dependency beats timestamps <span class="cr">CR 613.8</span></h3>
+        <p>An effect <b>depends on</b> another in the same layer if applying the other would change whether it exists, what it applies to, or what it does. The dependent effect waits until the other has applied <span class="cr">613.8a–b</span>.</p>
+        <div class="dep">
+          <div class="oracle" style="margin:0"><b>Blood Moon</b> <span class="mana" data-m="{2}{R}"></span><br>Nonbasic lands are Mountains.</div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="oracle" style="margin:0"><b>Urborg, Tomb of Yawgmoth</b><br>Each land is a Swamp in addition to its other land types.</div>
+        </div>
+        <p style="font-size:15px;margin-top:10px">Both are layer 4. Blood Moon makes Urborg a Mountain, so Urborg loses its own ability (a land whose basic land type is set loses its other abilities <span class="cr">305.7</span>). Urborg's effect depends on Blood Moon, so Blood Moon applies first <b>whichever came out first</b>, and no lands become Swamps.</p>
+      </div>
+      <div>
+        <h3>Layer 1: copies</h3>
+        <div class="oracle"><b>Clone</b> <span class="mana" data-m="{3}{U}"></span><br>You may have this creature enter as a copy of any creature on the battlefield.</div>
+        <p style="font-size:15px">A copy takes only the <b>copiable values</b>: what's printed, plus other copy effects <span class="cr">CR 707.2</span>. It doesn't copy counters, Auras, Equipment, tapped status, or pump and type-changing effects. Clone copying a pumped Bears is a 2/2.</p>
+        <p style="font-size:15px">Layer 1 has two sublayers: 1a copy effects, then 1b face-down status <span class="cr">613.2a–b</span>. A face-down morph is a nameless 2/2 with no other characteristics <span class="cr">708.2</span>.</p>
+      </div>
+    </div>
+
+    <div class="sec one"><div><h3>Exam traps: layers</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="13"></div></div></div>
+  </div></div>
+</section>
+
+<!-- ================= EP 14 ================= -->
+<section id="ep14">
+  <div class="chap ch4"><div class="wrap"><div class="num">XIV</div><div><h2>Replacement &amp; prevention effects</h2><p>Shields that wait for an event and change it before it happens. The replaced event never happens at all. Comprehensive Rules rules 614 to 616.</p></div></div></div>
+  <div class="band"><div class="wrap">
+
+    <div class="sec">
+      <div>
+        <h3>How to recognise one</h3>
+        <div class="scroll"><table>
+          <thead><tr><th>Wording</th><th>Example</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>“… instead”</td><td><i>Thought Reflection</i>: “If you would draw a card, draw two cards instead.”</td><td class="cr">614.1a</td></tr>
+            <tr><td>“Skip …”</td><td><i>Necropotence</i>: “Skip your draw step.”</td><td class="cr">614.1b</td></tr>
+            <tr><td>“As … enters”, “enters with”, “enters as”</td><td><i>Hallowed Fountain</i>: “As this land enters, you may pay 2 life. If you don't, it enters tapped.”</td><td class="cr">614.1c</td></tr>
+            <tr><td>“… enter(s) tapped”</td><td><i>Authority of the Consuls</i>: “Creatures your opponents control enter tapped.”</td><td class="cr">614.1d</td></tr>
+            <tr><td>“Prevent …”</td><td><i>Healing Salve</i>: “Prevent the next 3 damage that would be dealt to any target this turn.”</td><td class="cr">615.1a</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <h3>Replacement vs. trigger</h3>
+        <div class="scroll"><table>
+          <thead><tr><th></th><th>Replacement</th><th>Triggered</th></tr></thead>
+          <tbody>
+            <tr><td>Uses the stack</td><td class="no">No</td><td class="ok">Yes</td></tr>
+            <tr><td>Can be responded to</td><td class="no">No</td><td class="ok">Yes</td></tr>
+            <tr><td>Original event</td><td>Never happens <span class="cr">614.6</span></td><td>Already happened</td></tr>
+            <tr><td>Must exist</td><td>Before the event <span class="cr">614.4</span></td><td>When the event happens</td></tr>
+          </tbody>
+        </table></div>
+        <ul class="tight" style="margin-top:12px">
+          <li>Each replacement effect gets only <b>one</b> chance to modify a given event <span class="cr">614.5</span>. Two <i>Thought Reflection</i>s turn one draw into four, not infinity.</li>
+          <li>If the event never happens, the replacement does nothing <span class="cr">614.7</span>.</li>
+          <li>Hallowed Fountain's choice is part of entering, so there's no window to respond between “enters” and “tapped”.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec one">
+      <div>
+        <h3>Who orders them? The affected player.</h3>
+        <p>You control <i>Torbran, Thane of Red Fell</i> and <i>Twinflame Tyrant</i>, and you <i>Lightning Bolt</i> your opponent. Your opponent may have a <i>Healing Salve</i> shield up. Because it's their life total, <b>they</b> choose the order the effects apply in <span class="cr">CR 616.1</span>.</p>
+        <div class="trio" style="grid-template-columns:repeat(auto-fit,minmax(17em,1fr));margin-bottom:12px">
+          <div class="oracle" style="margin:0;font-size:14px"><b>Torbran, Thane of Red Fell</b> <span class="mana" data-m="{1}{R}{R}{R}"></span><br>If a red source you control would deal damage to an opponent or a permanent an opponent controls, it deals that much damage plus 2 instead.</div>
+          <div class="oracle" style="margin:0;font-size:14px"><b>Twinflame Tyrant</b> <span class="mana" data-m="{3}{R}{R}"></span><br>Flying<br>If a source you control would deal damage to an opponent or a permanent an opponent controls, it deals double that damage instead.</div>
+          <div class="oracle" style="margin:0;font-size:14px"><b>Healing Salve</b> <span class="mana" data-m="{W}"></span><br>Choose one —<br>• Target player gains 3 life.<br>• Prevent the next 3 damage that would be dealt to any target this turn.</div>
+        </div>
+        <div class="lcalc">
+          <div>
+            <div class="row" id="rpOn" role="group" aria-label="Effects present"><button data-k="T" aria-pressed="true">Torbran</button><button data-k="D" aria-pressed="true">Twinflame Tyrant</button><button data-k="P" aria-pressed="false">Healing Salve shield (3)</button><button data-k="S" aria-pressed="false"><i>Skullcrack</i> resolved this turn</button></div>
+            <p class="note">Pick an order to see what happens. The order the opponent would choose is marked.</p>
+            <div class="order" id="rpOrders" role="group" aria-label="Order of effects"></div>
+          </div>
+          <div class="box">
+            <div class="dmgflow" id="rpFlow" aria-live="polite"></div>
+            <p style="font-size:15px;margin:0" id="rpWhy"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>The order of choice <span class="cr">CR 616.1a–f</span></h3>
+        <ol class="tight">
+          <li><b>Self-replacement</b> effects first: the spell's own “instead” text <span class="cr">616.1a, 614.15</span>.</li>
+          <li>Effects that change <b>who controls</b> something as it enters <span class="cr">616.1b</span>.</li>
+          <li>Effects that make it enter as a <b>copy</b> <span class="cr">616.1c</span>.</li>
+          <li>Effects that make it enter <b>back face up</b> <span class="cr">616.1d</span>.</li>
+          <li>Then <b>any</b> remaining effect, chosen by the affected player or the affected object's controller (owner if none) <span class="cr">616.1e</span>.</li>
+          <li>Repeat with whatever is still applicable <span class="cr">616.1f</span>.</li>
+        </ol>
+        <p style="font-size:15px"><i>Thought Reflection</i> plus another draw replacement: the drawing player chooses the order (official ruling).</p>
+      </div>
+      <div>
+        <h3><i>Rest in Peace</i> vs. <i>Blightsteel Colossus</i></h3>
+        <div class="oracle"><b>Blightsteel Colossus</b> <span class="mana" data-m="{12}"></span><br>Trample, infect, indestructible<br>If Blightsteel Colossus would be put into a graveyard from anywhere, reveal Blightsteel Colossus and shuffle it into its owner's library instead.</div>
+        <p style="font-size:15px">Both replace “would be put into a graveyard”. Blightsteel's controller chooses which applies: shuffle it into the library, and then Rest in Peace has nothing left to replace.</p>
+        <h3 style="margin-top:16px">“Can't be prevented”</h3>
+        <p style="font-size:15px">After <i>Skullcrack</i> (“Damage can't be prevented this turn.”), prevention effects still apply but prevent nothing, any extra effects they have still happen, and shields aren't used up <span class="cr">CR 615.12</span>.</p>
+      </div>
+    </div>
+
+    <div class="sec one"><div><h3>Exam traps: replacement effects</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="14"></div></div></div>
+  </div></div>
+</section>
+
+<!-- ================= EP 15 ================= -->
+<section id="ep15">
+  <div class="chap ch5"><div class="wrap"><div class="num">XV</div><div><h2>State-based actions</h2><p>The game's own housekeeping. Checked every time a player would get priority, all at once, over and over until nothing changes. No stack, no responses. Comprehensive Rules rule 704.</p></div></div></div>
+  <div class="band"><div class="wrap">
+
+    <div class="sec one">
+      <div>
+        <h3>Will it survive? Toughness, damage, deathtouch and indestructible</h3>
+        <div class="sbachk">
+          <div>
+            <label class="num2" style="margin-bottom:8px">Toughness after effects (before −X/−X) <input type="number" id="sbT" min="0" max="12" value="3"></label>
+            <label for="sbM">−X/−X effect: <b id="sbMv">0</b></label><input id="sbM" type="range" min="0" max="6" value="0">
+            <label for="sbD">Damage marked: <b id="sbDv">3</b></label><input id="sbD" type="range" min="0" max="8" value="3">
+            <div class="row" id="sbK" style="margin-top:8px"><button data-k="dt" aria-pressed="false">Some damage was from deathtouch</button><button data-k="ind" aria-pressed="false">Indestructible</button></div>
+            <div class="row" style="margin-top:10px"><button id="sbPre1"><i>Darksteel Myr</i> + <i>Disfigure</i></button><button id="sbPre2">Indestructible vs. 5 damage</button></div>
+          </div>
+          <div>
+            <div class="verdict" id="sbV" aria-live="polite"></div>
+            <p class="note" id="sbWhy"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>The full list, grouped</h3>
+        <div class="scroll"><table class="sbatable">
+          <tbody>
+            <tr><th colspan="2">Players lose</th></tr>
+            <tr><td>704.5a</td><td>0 or less life</td></tr>
+            <tr><td>704.5b</td><td>Attempted to draw from an empty library since the last check</td></tr>
+            <tr><td>704.5c</td><td>10 or more poison counters</td></tr>
+            <tr><th colspan="2">Things that cease to exist</th></tr>
+            <tr><td>704.5d</td><td>A token anywhere but the battlefield</td></tr>
+            <tr><td>704.5e</td><td>A spell copy off the stack; a card copy off the stack and battlefield</td></tr>
+            <tr><th colspan="2">Creatures, planeswalkers, battles</th></tr>
+            <tr><td>704.5f</td><td>Toughness 0 or less: <b>put into the graveyard</b>. Regeneration can't help</td></tr>
+            <tr><td>704.5g</td><td>Damage ≥ toughness (above 0): <b>destroyed</b></td></tr>
+            <tr><td>704.5h</td><td>Dealt deathtouch damage since the last check: <b>destroyed</b></td></tr>
+            <tr><td>704.5i</td><td>A planeswalker with 0 loyalty goes to the graveyard</td></tr>
+            <tr><td>704.5v</td><td>A battle with 0 defense goes to the graveyard (once nothing from it is still on the stack)</td></tr>
+            <tr><th colspan="2">Uniqueness</th></tr>
+            <tr><td>704.5j</td><td>Legend rule: same name, same controller, keep one, the rest go to the graveyard</td></tr>
+            <tr><th colspan="2">Attachments</th></tr>
+            <tr><td>704.5m</td><td>An Aura attached illegally or to nothing goes to the graveyard</td></tr>
+            <tr><td>704.5n</td><td>Equipment or a Fortification attached illegally becomes unattached and stays</td></tr>
+            <tr><td>704.5p</td><td>A creature or battle that's attached becomes unattached (and other non-Aura, non-Equipment permanents)</td></tr>
+            <tr><th colspan="2">Counters and Sagas</th></tr>
+            <tr><td>704.5q</td><td>+1/+1 and −1/−1 counters cancel in pairs</td></tr>
+            <tr><td>704.5r</td><td>Extra counters above a stated maximum are removed</td></tr>
+            <tr><td>704.5s</td><td>A Saga at or past its final chapter, with no chapter ability waiting, is sacrificed</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Also on the list, rarely seen at L1: the world rule (704.5k), dungeons (704.5t), space sculptor (704.5u), battle protectors (704.5w–x), Roles (704.5y) and speed (704.5z). Commander adds two of its own (704.6c–d).</p>
+      </div>
+      <div>
+        <h3>How the check runs <span class="cr">CR 704.3</span></h3>
+        <ol class="tight">
+          <li>A player would receive priority.</li>
+          <li>Check every condition. Perform all that apply <b>at the same time</b>, as one event.</li>
+          <li>If anything happened, check again.</li>
+          <li>Nothing more? Put waiting triggers on the stack, and check again.</li>
+          <li>Only then does the player get priority.</li>
+        </ol>
+        <p style="font-size:15px">They ignore what happened during a resolving spell; only the result matters <span class="cr">704.4</span>. Both players at 0 life at the same check: both lose, and the game is a draw.</p>
+        <h3 style="margin-top:16px">Watch the loop: <i>Pacifism</i> on a creature that loses its type</h3>
+        <ol class="steps" id="paSteps"></ol>
+        <div class="row"><button id="paNext">Next step</button><button id="paReset">Reset</button></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Undying and the counter dance</h3>
+        <div class="oracle"><b>Young Wolf</b> <span class="mana" data-m="{G}"></span> 1/1<br>Undying <i>(When this creature dies, if it had no +1/+1 counters on it, return it to the battlefield under its owner's control with a +1/+1 counter on it.)</i></div>
+        <p style="font-size:15px">It returns as a 2/2 with a +1/+1 counter. Put a −1/−1 counter on it and, as a state-based action, the two counters cancel <span class="cr">704.5q</span>. It's a 1/1 with no counters again, so undying works the next time it dies.</p>
+        <h3 style="margin-top:16px">Put into the graveyard is not sacrifice</h3>
+        <div class="oracle"><b>Mayhem Devil</b> <span class="mana" data-m="{1}{B}{R}"></span><br>Whenever a player sacrifices a permanent, this creature deals 1 damage to any target.</div>
+        <p style="font-size:15px">The legend rule puts extras into the graveyard: Mayhem Devil doesn't trigger. A finished Saga <b>is</b> sacrificed <span class="cr">704.5s</span>, so it does.</p>
+      </div>
+      <div>
+        <h3>Losing without a draw</h3>
+        <ul class="tight">
+          <li><b>Empty library:</b> you only lose if you <i>attempted to draw</i>. Being milled to 0 cards is fine until your next draw <span class="cr">704.5b</span>.</li>
+          <li><b>Platinum Angel:</b> “You can't lose the game and your opponents can't win the game.” At 0 life you stay in. The moment it leaves, the next check makes you lose.</li>
+          <li><b>Phyrexian Unlife:</b> “You don't lose the game for having 0 or less life.” Damage then gives you poison counters instead.</li>
+        </ul>
+        <p style="font-size:15px">If several state-based actions would have the same result at once, a single replacement effect replaces all of them <span class="cr">704.7</span>.</p>
+      </div>
+    </div>
+
+    <div class="sec one"><div><h3>Exam traps: state-based actions</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="15"></div></div></div>
+  </div></div>
+</section>
+
+<!-- ================= EP 16 ================= -->
+<section id="ep16">
+  <div class="chap ch1"><div class="wrap"><div class="num">XVI</div><div><h2>Keyword actions</h2><p>Verbs with exact rules meanings: destroy, sacrifice, exile, scry, fight and dozens more. Know precisely what each one does, and what it doesn't. Comprehensive Rules rule 701.</p></div></div></div>
+  <div class="band"><div class="wrap">
+
+    <div class="sec one">
+      <div>
+        <h3>Action explorer</h3>
+        <p>Pick a keyword action to see its rules definition, a card that uses it, and the trap that goes with it.</p>
+        <div class="kx">
+          <div class="kbtns" id="kaBtns" role="group" aria-label="Keyword actions"></div>
+          <div class="kpanel box" id="kaPanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Which removal beats indestructible?</h3>
+        <p>Only “destroy” and the lethal-damage and deathtouch state-based actions destroy anything <span class="cr">CR 701.8b</span>. Indestructible stops exactly those <span class="cr">702.12b</span>.</p>
+        <div class="scroll"><table class="matrix">
+          <thead><tr><th>Card</th><th>What it does</th><th class="c">Kills an indestructible creature?</th></tr></thead>
+          <tbody>
+            <tr><td><i>Murder</i></td><td>Destroy target creature.</td><td class="c no">No</td></tr>
+            <tr><td><i>Wrath of God</i></td><td>Destroy all creatures. They can't be regenerated.</td><td class="c no">No</td></tr>
+            <tr><td><i>Lightning Bolt</i></td><td>3 damage (lethal damage → destroy)</td><td class="c no">No</td></tr>
+            <tr><td><i>Swords to Plowshares</i></td><td>Exile target creature.</td><td class="c ok">Yes</td></tr>
+            <tr><td><i>Diabolic Edict</i></td><td>Target player sacrifices a creature of their choice.</td><td class="c ok">Yes, if they pick it</td></tr>
+            <tr><td><i>Toxic Deluge</i></td><td>All creatures get −X/−X until end of turn.</td><td class="c ok">Yes, toughness 0 or less <span class="cr">704.5f</span></td></tr>
+            <tr><td><i>Council's Judgment</i></td><td>Vote, then exile.</td><td class="c ok">Yes, and gets past hexproof</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Sacrifice isn't destruction, so regeneration and indestructible can't stop it <span class="cr">701.21a</span>.</p>
+      </div>
+      <div>
+        <h3>Fight vs. one-sided damage</h3>
+        <div class="duo">
+          <div class="oracle" style="margin:0;font-size:14px"><b>Prey Upon</b> <span class="mana" data-m="{G}"></span><br>Target creature you control fights target creature you don't control.</div>
+          <div class="oracle" style="margin:0;font-size:14px"><b>Rabid Bite</b> <span class="mana" data-m="{1}{G}"></span><br>Target creature you control deals damage equal to its power to target creature you don't control.</div>
+        </div>
+        <div class="fight" style="margin-top:12px">
+          <div class="mini"><b>Your 3/3</b><div class="stat">3/3</div></div>
+          <div class="arr" id="fgArr">⇄<br>each deals damage</div>
+          <div class="mini"><b>Their 4/2</b><div class="stat">4/2</div></div>
+        </div>
+        <div class="row" style="margin-top:10px"><button id="fgFight" aria-pressed="true">Prey Upon (fight)</button><button id="fgBite" aria-pressed="false">Rabid Bite (bite)</button></div>
+        <p style="font-size:15px;margin-top:10px" id="fgTxt" aria-live="polite"></p>
+        <p class="note">If either creature is gone or an illegal target when Prey Upon resolves, <b>neither</b> deals damage <span class="cr">701.14b</span>. A creature that fights itself takes twice its power <span class="cr">701.14c</span>.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Scry, surveil, mill</h3>
+        <div class="piles">
+          <div><b>Scry N</b>Look at the top N. Any number to the <b>bottom</b>, the rest on top in any order <span class="cr">701.22a</span></div>
+          <div><b>Surveil N</b>Look at the top N. Any number into the <b>graveyard</b>, the rest on top in any order <span class="cr">701.25a</span></div>
+          <div><b>Mill N</b>Put the top N into the graveyard. No looking, no choice <span class="cr">701.17a</span></div>
+        </div>
+        <ul class="tight" style="margin-top:12px">
+          <li>Scry 0 is not a scry: “whenever you scry” doesn't trigger <span class="cr">701.22b</span>.</li>
+          <li>Mill more cards than you have? Mill as many as you can, and you don't lose for it <span class="cr">701.17b</span>. <i>Glimpse the Unthinkable</i>: “Target player mills ten cards.”</li>
+        </ul>
+        <h3 style="margin-top:16px">Search</h3>
+        <p style="font-size:15px">Looking for a card with a stated quality (<i>Rampant Growth</i>: “a basic land card”)? You may fail to find. Looking for just “a card” (<i>Demonic Tutor</i>)? You must find one if you can <span class="cr">701.23b, 701.23d</span>.</p>
+      </div>
+      <div>
+        <h3>Transform keeps the object</h3>
+        <div class="oracle"><b>Delver of Secrets</b> <span class="mana" data-m="{U}"></span> 1/1<br>At the beginning of your upkeep, look at the top card of your library. You may reveal that card. If an instant or sorcery card is revealed this way, transform this creature.<br><span style="opacity:.7">// <b>Insectile Aberration</b> 3/2 · Flying</span></div>
+        <p style="font-size:15px">Transforming isn't a zone change. Counters, Auras, damage and effects stay on it <span class="cr">712.18</span>. Only double-faced cards and tokens can transform; for anything else nothing happens <span class="cr">701.27c</span>.</p>
+        <h3 style="margin-top:16px">Designations: goad and suspect</h3>
+        <ul class="tight">
+          <li><b>Goaded</b> until your next turn: it attacks each combat if able, and attacks a player other than you if able <span class="cr">701.15b</span>. In a two-player game it must still attack, and the only player it can attack is you.</li>
+          <li><b>Suspected</b> until it leaves or something ends it: it has menace and can't block <span class="cr">701.60c</span>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sec one"><div><h3>Exam traps: keyword actions</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="16"></div></div></div>
+  </div></div>
+</section>
+
+<!-- ================= EP 17 ================= -->
+<section id="ep17">
+  <div class="chap ch2"><div class="wrap"><div class="num">XVII</div><div><h2>Keyword abilities</h2><p>Flying, trample, ward, cascade: whole abilities packed into one word. Most are static, some are triggered or activated, and that difference matters. Comprehensive Rules rule 702.</p></div></div></div>
+  <div class="band"><div class="wrap">
+
+    <div class="sec one">
+      <div>
+        <h3>Keyword finder</h3>
+        <div class="row" id="kwFilt" role="group" aria-label="Filter keywords" style="margin-bottom:12px"></div>
+        <div class="kx">
+          <div class="kbtns" id="kwBtns" role="group" aria-label="Keyword abilities"></div>
+          <div class="kpanel box" id="kwPanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec one">
+      <div>
+        <h3>Protection is DEBT <span class="cr">CR 702.16b–f</span></h3>
+        <div class="debt">
+          <div><b>D</b><h4>Damage</h4><p>Damage from sources with that quality is prevented.</p></div>
+          <div><b>E</b><h4>Enchanting / equipping</h4><p>Can't be enchanted or equipped by things with that quality; they fall off as a state-based action.</p></div>
+          <div><b>B</b><h4>Blocking</h4><p>When it attacks, it can't be blocked by creatures with that quality.</p></div>
+          <div><b>T</b><h4>Targeting</h4><p>Can't be targeted by spells or abilities from sources with that quality.</p></div>
+        </div>
+        <p style="font-size:15px;margin-top:12px">That's all. A creature with protection from black can still <b>block</b> black creatures, and “destroy all creatures” or a forced sacrifice still gets it. <i>Teferi's Protection</i> gives you protection from <b>everything</b> <span class="cr">702.16j</span>.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Four shields compared</h3>
+        <div class="scroll"><table class="matrix">
+          <thead><tr><th></th><th class="c">Hexproof</th><th class="c">Shroud</th><th class="c">Ward</th><th class="c">Protection</th></tr></thead>
+          <tbody>
+            <tr><td>Your own spells can target it</td><td class="c ok">Yes</td><td class="c no">No</td><td class="c ok">Yes</td><td class="c">If they lack the quality</td></tr>
+            <tr><td>Opponents can target it</td><td class="c no">No</td><td class="c no">No</td><td class="c ok">Yes, then pay or be countered</td><td class="c">If they lack the quality</td></tr>
+            <tr><td>Kind of ability</td><td class="c">Static</td><td class="c">Static</td><td class="c">Triggered</td><td class="c">Static</td></tr>
+            <tr><td>Stops damage, blocks, Auras</td><td class="c no">No</td><td class="c no">No</td><td class="c no">No</td><td class="c ok">Yes</td></tr>
+            <tr><td>Rule</td><td class="c cr">702.11b</td><td class="c cr">702.18a</td><td class="c cr">702.21a</td><td class="c cr">702.16</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note"><i>Swiftfoot Boots</i>: “Equipped creature has hexproof and haste.” You can still move other Equipment onto it.</p>
+      </div>
+      <div>
+        <h3>Ward is a trigger, not a shield</h3>
+        <p>“Whenever this permanent becomes the target of a spell or ability an opponent controls, counter that spell or ability unless that player pays [cost].” <span class="cr">702.21a</span></p>
+        <ol class="steps" id="wdSteps"></ol>
+        <div class="row"><button id="wdNext">Next step</button><button id="wdReset">Reset</button></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Paying differently</h3>
+        <ul class="tight">
+          <li><b>Kicker:</b> an optional <i>additional</i> cost <span class="cr">702.33a</span>. Can combine with an alternative cost.</li>
+          <li><b>Flashback:</b> cast from your graveyard by paying the flashback cost instead of the mana cost (an alternative cost). If it would leave the stack, it's exiled <span class="cr">702.34a</span>.</li>
+          <li><b>Convoke:</b> tap creatures to pay: a coloured creature can pay one mana of its colour, any creature can pay {1} <span class="cr">702.51a</span>.</li>
+          <li><b>Delve:</b> exile cards from your graveyard to pay <b>generic</b> mana only <span class="cr">702.66a</span>.</li>
+          <li>Convoke and delve aren't additional or alternative costs. They apply after the total cost is fixed, and the mana value doesn't change <span class="cr">702.51b, 702.66b</span>.</li>
+        </ul>
+        <div class="oracle"><b>Tasigur, the Golden Fang</b> <span class="mana" data-m="{5}{B}"></span><br>Delve<br>{2}{G/U}{G/U}: Mill two cards, then return a nonland card of an opponent's choice from your graveyard to your hand.</div>
+        <p style="font-size:15px">Delve can pay the {5}, never the {B}. Its mana value stays 6.</p>
+      </div>
+      <div>
+        <h3>Triggered keywords</h3>
+        <ul class="tight">
+          <li><b>Prowess:</b> whenever you cast a noncreature spell, +1/+1 until end of turn. Two instances trigger twice <span class="cr">702.108a–b</span>.</li>
+          <li><b>Cascade:</b> when cast, exile until a nonland card with a lower mana value; you may cast it free if the resulting spell's mana value is also lower <span class="cr">702.85a</span>. Each instance triggers separately <span class="cr">702.85c</span>. The cascading spell resolves <b>after</b> the free one.</li>
+          <li><b>Extort:</b> whenever you cast a spell, you may pay {W/B} to drain each opponent for 1 <span class="cr">702.101a</span>.</li>
+          <li><b>Ward</b> and <b>undying</b> are triggers too, so they can be responded to.</li>
+        </ul>
+        <h3 style="margin-top:16px">Several instances of one keyword</h3>
+        <p style="font-size:15px">Each instance works independently <span class="cr">CR 113.2c</span>. For most static keywords (flying, shroud, deathtouch) a second copy adds nothing <span class="cr">702.18b</span>; triggered ones such as prowess, ward or cascade really do trigger again.</p>
+        <p style="font-size:15px"><b>Cycling</b> is an activated ability from your hand: “[Cost], Discard this card: Draw a card.” <span class="cr">702.29a</span></p>
+      </div>
+    </div>
+
+    <div class="sec one"><div><h3>Exam traps: keyword abilities</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="17"></div></div></div>
+  </div></div>
+</section>
+
+<!-- ================= EP 18 ================= -->
+<section id="ep18">
+  <div class="chap ch3"><div class="wrap"><div class="num">XVIII</div><div><h2>Commander</h2><p>One hundred cards, one legend leading them, forty life and a tax that grows. The most-played casual format, and its own section of the rules. Comprehensive Rules rule 903.</p></div></div></div>
+  <div class="band"><div class="wrap">
+
+    <div class="sec">
+      <div>
+        <h3>The setup</h3>
+        <div class="duo">
+          <div class="box"><b>100 cards</b><p style="font-size:15px;margin:6px 0 0">Exactly, commander included <span class="cr">903.5a</span>. No sideboards <span class="cr">903.5e</span>.</p></div>
+          <div class="box"><b>Singleton</b><p style="font-size:15px;margin:6px 0 0">One of each English name, except basic lands <span class="cr">903.5b</span>, and cards like <i>Relentless Rats</i>: “A deck can have any number of cards named Relentless Rats.”</p></div>
+          <div class="box"><b>40 life</b><p style="font-size:15px;margin:6px 0 0">Starting life total, then draw seven <span class="cr">903.7</span>.</p></div>
+          <div class="box"><b>Free mulligan</b><p style="font-size:15px;margin:6px 0 0">In multiplayer the first mulligan doesn't count <span class="cr">103.5c</span>, and nobody skips their first draw <span class="cr">103.8c</span>.</p></div>
+        </div>
+      </div>
+      <div>
+        <h3>Who can be a commander?</h3>
+        <p>A legendary card that's a creature card, a Vehicle, or a Spacecraft with a power/toughness box <span class="cr">CR 903.3</span>, or a card that says it can be your commander <span class="cr">903.3a</span>.</p>
+        <div class="scroll"><table>
+          <tbody>
+            <tr><td><i>Atraxa, Praetors' Voice</i></td><td class="ok">Yes</td><td>Legendary creature</td></tr>
+            <tr><td><i>Shorikai, Genesis Engine</i></td><td class="ok">Yes</td><td>Legendary Artifact — Vehicle</td></tr>
+            <tr><td><i>Grist, the Hunger Tide</i></td><td class="ok">Yes</td><td>“As long as Grist isn't on the battlefield, it's a 1/1 Insect creature”, so it's a creature card in your deck</td></tr>
+            <tr><td><i>Lord Windgrace</i></td><td class="ok">Yes</td><td>“Lord Windgrace can be your commander.”</td></tr>
+            <tr><td><i>Jace, the Mind Sculptor</i></td><td class="no">No</td><td>A planeswalker without that text</td></tr>
+            <tr><td><i>Sol Ring</i></td><td class="no">No</td><td>Not legendary</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Being the commander belongs to the <b>card</b>, not the object, so it follows the card through zones <span class="cr">903.3</span>. A <i>Clone</i> copying your commander is not a commander.</p>
+      </div>
+    </div>
+
+    <div class="sec one">
+      <div>
+        <h3>Colour identity checker</h3>
+        <p>Colour identity is every colour in a card's mana cost <b>and rules text</b>, plus colour indicators and characteristic-defining abilities <span class="cr">CR 903.4</span>. Reminder text doesn't count <span class="cr">903.4c</span>; the back face does <span class="cr">903.4d</span>. Pick a commander, then see which cards fit.</p>
+        <div class="row" id="ciCmd" role="group" aria-label="Commander" style="margin-bottom:10px"></div>
+        <div class="ci">
+          <div class="box" id="ciInfo" aria-live="polite"></div>
+          <div class="cigrid" id="ciGrid" role="group" aria-label="Cards to check"></div>
+        </div>
+        <div class="box" id="ciWhy" style="margin-top:12px" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Commander tax tracker</h3>
+        <div class="oracle"><b>Yuriko, the Tiger's Shadow</b> <span class="mana" data-m="{1}{U}{B}"></span><br>Commander ninjutsu {U}{B} ({U}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand or the command zone tapped and attacking.)<br>Whenever a Ninja you control deals combat damage to a player, reveal the top card of your library and put that card into your hand. Each opponent loses life equal to that card's mana value.</div>
+        <p style="font-size:15px">Each time you <b>cast</b> it from the command zone, the next cast from there costs {2} more <span class="cr">903.8</span>. Casting it from your hand doesn't count, and nor does commander ninjutsu, which isn't casting.</p>
+        <div class="row" id="txBtns">
+          <button id="txCast">Cast from command zone</button>
+          <button id="txNinja">Commander ninjutsu</button>
+          <button id="txDie">It dies → command zone</button>
+          <button id="txHand">Bounced → hand</button>
+          <button id="txCastHand">Cast from hand</button>
+          <button id="txReset">Reset</button>
+        </div>
+      </div>
+      <div class="box">
+        <div class="where" id="txWhere" aria-hidden="true"><span data-z="cmd">Command zone</span><span data-z="bf">Battlefield</span><span data-z="hand">Hand</span></div>
+        <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><div class="taxbig" id="txTax">+0</div><div id="txTotal" style="font-size:17px;font-weight:600"></div></div>
+        <ul class="hist" id="txHist" aria-live="polite"></ul>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div>
+        <h3>Going home: zone changes</h3>
+        <div class="duo">
+          <div class="box"><b>Graveyard or exile</b><p style="font-size:15px;margin:6px 0 0">The commander actually goes there first. Next time state-based actions are checked, its owner may move it to the command zone <span class="cr">903.9a, 704.6d</span>. “Dies” triggers still see it die.</p></div>
+          <div class="box"><b>Hand or library</b><p style="font-size:15px;margin:6px 0 0">A replacement effect: it can go to the command zone <i>instead</i>, and never arrives <span class="cr">903.9b</span>. This one can apply more than once to the same event.</p></div>
+        </div>
+        <div class="oracle" style="margin-top:12px"><b>Come Back Wrong</b> <span class="mana" data-m="{2}{B}"></span><br>Destroy target creature. If a creature card is put into a graveyard this way, return it to the battlefield under your control. Sacrifice it at the beginning of your next end step.</div>
+        <p style="font-size:15px">Used on an opponent's commander, it comes back under your control: the state-based action never gets a chance in between, because no player gets priority mid-resolution (official ruling).</p>
+      </div>
+      <div>
+        <h3>21 commander damage</h3>
+        <p>A player dealt 21 or more <b>combat</b> damage by the same commander over the game loses <span class="cr">903.10a, 704.6c</span>.</p>
+        <ul class="tight">
+          <li>Only combat damage counts. A commander's ability that “deals damage” doesn't.</li>
+          <li>It's tracked per commander, so it keeps counting after the commander goes to the command zone and comes back.</li>
+          <li>Damage counts even if a life-gain effect keeps your life high.</li>
+        </ul>
+        <h3 style="margin-top:16px">When a player leaves</h3>
+        <p style="font-size:15px">Everything they own leaves with them, control-changing effects that gave them things end, their abilities on the stack cease to exist, and anything they still control is exiled <span class="cr">800.4a</span>. </p>
+        <div class="duo">
+          <div class="oracle" style="margin:0;font-size:14px"><b>Control Magic</b> <span class="mana" data-m="{2}{U}{U}"></span><br>Enchant creature<br>You control enchanted creature.</div>
+          <div class="oracle" style="margin:0;font-size:14px"><b>Bribery</b> <span class="mana" data-m="{3}{U}{U}"></span><br>Search target opponent's library for a creature card and put that card onto the battlefield under your control. Then that player shuffles.</div>
+        </div>
+        <p style="font-size:15px;margin-top:10px">If the player who used them leaves: your creature under their <i>Control Magic</i> comes back to you, because the control effect ends. Your creature they put onto the battlefield with <i>Bribery</i> involves no control-changing effect, so they still control it, and it's <b>exiled</b>.</p>
+        <p class="note">Store events often use extra house rules (such as banning certain cards). Those are local policy, not the Comprehensive Rules.</p>
+      </div>
+    </div>
+
+    <div class="sec one"><div><h3>Exam traps: Commander</h3><p class="trapnote">Questions that often catch people out. Try to answer each one before you open it.</p><div class="traps" data-traps="18"></div></div></div>
+  </div></div>
+</section>
+
 <footer class="band">
   <div class="wrap">
-    <p><b>Sources.</b> Content comes from the JudgeCast <i>L1 Essentials</i> study guides for episodes 1 to 5. Card text was checked against current Oracle text on Scryfall, and rule numbers against the Comprehensive Rules (reference copy dated 16 January 2026). Where a study guide differed from those, this page follows Scryfall and the Comprehensive Rules.</p>
+    <p><b>Sources.</b> Content comes from the JudgeCast <i>L1 Essentials</i> study guides for episodes 1 to 18. Card text and official rulings were checked against Scryfall, and rule numbers against the official Comprehensive Rules effective 19 June 2026. Tournament shortcuts (marked MTR) come from the official Magic Tournament Rules. Where a study guide differed from those, this page follows Scryfall and the official documents.</p>
     <p>Card art and frames here are simple drawings, not official card images. Magic: The Gathering is a trademark of Wizards of the Coast; this is an unofficial study page.</p>
   </div>
 </footer>
@@ -764,7 +2089,7 @@ footer p{max-width:80ch}
 <script>
 {
 const $=s=>document.querySelector(s);
-const ms=t=>t.match(/\{[^}]+\}/g).map(x=>{const v=x.slice(1,-1);let c='';if(/^[WUBRG]$/.test(v))c=v;else if(/^2\/[WUBRG]$/.test(v))return `<span class="ms H" style="--hc:var(--${v[2].toLowerCase()})">2/${v[2]}</span>`;return `<span class="ms ${c}">${v==='T'?'⟳':v==='Q'?'⟲':v}</span>`}).join('');
+const ms=t=>(t.match(/\{[^}]+\}/g)||[]).map(x=>{const v=x.slice(1,-1);if(/^[WUBRG]$/.test(v))return `<span class="ms ${v}">${v}</span>`;const m=v.match(/^([2WUBRG])\/([WUBRGP])$/);if(m){if(m[2]==='P')return `<span class="ms ${m[1]} P">${m[1]}/P</span>`;if(m[1]==='2')return `<span class="ms H" style="--hc:var(--${m[2].toLowerCase()})">2/${m[2]}</span>`;return `<span class="ms H2" style="--h1:var(--${m[1].toLowerCase()});--h2:var(--${m[2].toLowerCase()})">${m[1]}/${m[2]}</span>`}return `<span class="ms">${v==='T'?'⟳':v==='Q'?'⟲':v}</span>`}).join('');
 document.querySelectorAll('[data-m]').forEach(e=>e.innerHTML=ms(e.dataset.m));
 
 /* ---- card anatomy ---- */
@@ -864,6 +2189,122 @@ const traps={
  ['Lightning Bolt hits a 2/3 Tarmogoyf, and there is no instant in any graveyard yet. Does Goyf die?','No.','Bolt deals 3 damage, and as its last step goes to the graveyard. That adds an instant, so Goyf becomes 3/4. State-based actions are only checked after Bolt has finished, and 3 damage doesn’t kill a 3/4.','Checking for death the moment damage is dealt.','CR 704.3'],
  ['You end up with two copies of the same legendary permanent. Is the extra one sacrificed?','No. It’s put into the graveyard.','The legend rule puts the extra ones into the graveyard. That isn’t sacrificing or destroying, so sacrifice triggers don’t fire and indestructible doesn’t help.','Calling it a sacrifice.','CR 704.5j'],
  ['An indestructible creature gets −5/−5. Does it survive?','No.','Indestructible stops destruction. A creature with 0 or less toughness isn’t destroyed; it’s simply put into the graveyard.','Thinking indestructible saves it from anything.','CR 704.5f']]};
+Object.assign(traps,{
+6:[
+ ['You cast a spell. Who gets priority next?','You do.','Whoever casts a spell, activates an ability or takes a special action while holding priority gets priority again afterwards. That’s what lets you respond to your own spell.','Thinking priority passes to the opponent automatically.','CR 117.3c'],
+ ['Your opponent’s spell on the stack resolves. Who gets priority now?','The active player, whoever cast the spell.','After any spell or ability (other than a mana ability) resolves, the active player receives priority.','Giving priority to the player who cast it.','CR 117.3b'],
+ ['Can you activate Llanowar Elves without priority?','Yes, while paying a cost.','Mana abilities can be activated whenever you have priority, and also whenever you’re casting a spell or activating an ability that needs mana, or a rule or effect asks for a mana payment.','Thinking mana abilities need priority like everything else.','CR 117.1d, 605.3a'],
+ ['Chandra, Torch of Defiance uses “+1: Add {R}{R}.” Can your opponent respond?','Yes.','Loyalty abilities are never mana abilities, so this one uses the stack like any other activated ability.','Treating every ability that makes mana as a mana ability.','CR 605.1a'],
+ ['Your own trigger is on the stack during your main phase. Can you cast a sorcery in response?','No.','Sorcery-speed spells need the stack to be empty. You can only cast instants (and spells with flash) while anything is on the stack.','Thinking it’s fine because it’s your own trigger.','CR 117.1a, 307.1'],
+ ['The last spell on the stack resolves in your main phase. Does the phase end now?','No.','The stack being empty isn’t enough. Every player has to pass in succession with the stack empty, so everyone gets a chance to act first.','Moving straight to combat.','CR 500.2'],
+ ['At a tournament you cast a spell and say nothing. Can you then cast another before your opponent decides whether to respond?','No.','The tournament shortcut assumes you passed priority when you put something on the stack, unless you clearly said you were holding it.','Assuming silence means you kept priority.','MTR 4.2'],
+ ['You turn Willbender face up. Can your opponent respond to that?','Not to turning it face up.','Turning a face-down permanent face up is a special action and doesn’t use the stack. Its “when this creature is turned face up” trigger does use the stack, and that can be responded to.','Thinking the morph flip itself can be responded to.','CR 116.2b']],
+7:[
+ ['You tap a land for mana in your upkeep, planning to use it in your draw step. Is it still there?','No.','Unspent mana empties at the end of every step and phase, not only at the end of the turn.','Thinking mana lasts the whole turn.','CR 500.5'],
+ ['Can you cast an instant during your untap step?','No.','Nobody gets priority in the untap step. Anything that triggers there waits until upkeep.','Thinking instants can be cast at any time.','CR 502.4'],
+ ['In a four-player Commander game, does the starting player skip their first draw?','No.','Only in a two-player game does the starting player skip it. In other multiplayer games everyone draws on their first turn.','Applying the two-player rule to multiplayer.','CR 103.8a, 103.8c'],
+ ['You flicker a creature with Flickerwisp during your end step. When does it come back?','At the beginning of the next turn’s end step.','The “next end step” has already begun, so the delayed trigger waits for the following one.','Expecting it back at the end of this turn.','CR 513.2'],
+ ['Can a player ever cast spells during the cleanup step?','Yes, but only if something happens there.','If state-based actions are performed or abilities trigger during cleanup, the active player gets priority. Afterwards, another cleanup step follows.','Thinking it’s always impossible.','CR 514.3a'],
+ ['An effect gives you an extra combat and main phase. Do your Sagas get a lore counter in the extra main phase?','No.','Lore counters are added only in the precombat main phase, which is the first main phase of the turn.','Adding one every main phase.','CR 505.1a, 505.4'],
+ ['Your 2/2 has Giant Growth and 3 damage marked. Does it die when Giant Growth wears off?','No.','Damage is removed and “until end of turn” effects end at the same moment in cleanup, so it’s never a 2/2 with 3 damage.','Ending the pump first and checking for death.','CR 514.2']],
+8:[
+ ['Your attacker without trample is blocked, and the blocker is removed before damage. Does your attacker hit the player?','No.','Once blocked, it stays blocked. A blocked creature with no blockers left assigns no combat damage, unless it has trample.','Treating it as unblocked.','CR 509.1h, 510.1c'],
+ ['A 6/6 trampler is blocked by a 2/2 that already has 1 damage marked. How much can go to the player?','5.','When assigning lethal damage, damage already marked counts. The 2/2 only needs 1 more.','Assigning 2 to the blocker regardless.','CR 702.19b'],
+ ['A 5/5 with deathtouch and trample is blocked by a 4/4. How much can go to the player?','4.','Any nonzero damage from a deathtouch source counts as lethal for assignment, so 1 to the blocker and 4 to the player.','Assigning 4 to the blocker.','CR 702.2c'],
+ ['After first-strike damage, you give your creature first strike. Does it deal damage in the regular step?','Yes.','A creature that didn’t have first strike or double strike as the first damage step began still deals damage in the second step.','Thinking it missed both steps.','CR 702.7c'],
+ ['Kaalia puts a Dragon onto the battlefield attacking. Do the Dragon’s “whenever this attacks” abilities trigger?','No.','It was never declared as an attacker, so attack triggers don’t trigger for it.','Treating “attacking” as “attacked”.','CR 508.4'],
+ ['Can a creature with flying block a creature without flying?','Yes.','Flying limits what can block the flyer, not what the flyer can block.','Thinking flyers can only block flyers.','CR 702.9b'],
+ ['You use Maze of Ith on an attacker. Is it removed from combat?','No.','Maze untaps it and prevents the combat damage it would deal and be dealt. It is still an attacking creature.','Confusing it with “remove from combat”.','Maze of Ith Oracle text'],
+ ['A double striker loses double strike during the first-strike damage step. Does it hit again?','No.','Only creatures that currently have double strike deal damage again in the second step.','Thinking the second hit is locked in.','CR 702.4c']],
+9:[
+ ['Goblin Electromancer is out. What does Burst Lightning cost?','{R}.','“Costs {1} less” only reduces generic mana. Burst Lightning has no generic mana to reduce.','Thinking the spell becomes free.','CR 118.7a'],
+ ['With Omniscience you cast Burst Lightning and pay the kicker. What do you pay?','{4}, and it’s kicked.','Omniscience is an alternative cost, and additional costs such as kicker are added on top of it.','Thinking a free spell can’t be kicked.','CR 118.9d'],
+ ['You cast Fireball “without paying its mana cost”. What can X be?','Only 0.','If you pay neither the mana cost nor an alternative cost with X in it, X has to be 0.','Choosing a big X for free.','CR 107.3b'],
+ ['Can you discard Thrill of Possibility to pay its own additional cost?','No.','By the time costs are paid, the card is on the stack, not in your hand.','Discarding the spell itself.','CR 601.2a, 601.2h'],
+ ['You cast Fire at two targets. Can you assign 2 damage to one and 0 to the other?','No.','When dividing, each target must get at least 1. For 2 to one target, choose only one target.','Splitting 2 and 0.','CR 601.2d'],
+ ['When can your opponent respond to the creature you sacrifice for Fling?','Only after Fling is cast.','Sacrificing is part of the cost, and nobody gets priority while you cast a spell. By the time they can act, the creature is already gone.','Trying to kill the creature in response to the sacrifice.','CR 601.2h, 601.2i'],
+ ['Trinisphere and Omniscience are both out. What does Lightning Bolt cost?','{3}.','Trinisphere applies last, after the alternative cost and every other change. A total under three mana becomes three.','Thinking Omniscience makes it free.','Trinisphere ruling, CR 601.2f'],
+ ['Does paying an alternative cost change a spell’s mana value?','No.','An alternative cost changes only what you pay. The mana cost, and so the mana value, stays the same.','Using what you paid as the mana value.','CR 118.9c']],
+10:[
+ ['Pithing Needle names a creature. Do its triggered abilities still work?','Yes.','Pithing Needle stops activated abilities only. Triggered abilities aren’t activated, so effects that stop activation don’t touch them.','Thinking the Needle shuts the card off completely.','CR 603.2a'],
+ ['You and your opponent each have an ability that triggers at the same time. Whose resolves first?','The non-active player’s.','The active player puts theirs on the stack first, then the next player. The last one put on the stack resolves first.','Thinking the active player’s goes first.','CR 603.3b'],
+ ['You have 40 life as your upkeep begins and Felidar Sovereign triggers. Your opponent Bolts you in response. Do you win?','No.','It has an intervening “if”: the condition is checked again on resolution. At 37 life it does nothing.','Thinking the trigger is locked in.','CR 603.4'],
+ ['A triggered ability needs a target, but there is no legal one. What happens?','It’s removed from the stack.','If a required choice can’t be made when it’s put on the stack, the ability is simply removed.','Thinking it waits or fizzles later.','CR 603.3d'],
+ ['A land “enters tapped”. Can you tap it for mana in response before it becomes tapped?','No.','“Enters tapped” isn’t a trigger. It’s part of the event that puts the land onto the battlefield.','Treating it as a trigger.','CR 603.6d, 614.1d'],
+ ['When do you choose Hypothesizzle’s target?','After you discard a nonland card, as it resolves.','The damage comes from a reflexive trigger created during resolution. Its target is chosen when that trigger goes on the stack.','Choosing a target as you cast it.','CR 603.12'],
+ ['Blood Artist dies at the same time as three other creatures. How many times does it trigger?','Four.','Dies triggers look back in time, so Blood Artist sees itself and every creature that dies with it.','Thinking it’s gone before it can see the others.','CR 603.10a'],
+ ['You flash in a creature with “At the beginning of your upkeep …” during your upkeep. Does it trigger this turn?','No.','“At the beginning of” abilities trigger as the step begins. It wasn’t on the battlefield then.','Expecting it to trigger right away.','CR 603.2b']],
+11:[
+ ['Electrolyze targets two creatures (1 damage each). One becomes an illegal target. What happens?','The other takes 1 damage, and you still draw.','The division was fixed as you cast it. Only the illegal target is ignored; the rest of the spell still happens.','Moving all 2 damage to the legal target.','Electrolyze ruling, CR 608.2b'],
+ ['Both of Electrolyze’s targets are illegal when it resolves. Do you draw?','No.','When every target is illegal the spell doesn’t resolve at all, so none of its effects happen.','Drawing because the draw has no target.','CR 608.2b'],
+ ['You pump a creature with Giant Growth, then sacrifice it to Fling. How much damage?','Its pumped power.','Fling uses the creature’s power as it last existed on the battlefield.','Using the printed power.','CR 608.2h, Fling ruling'],
+ ['You Brainstorm with two cards left in your library and put two back. Do you lose?','Yes, at the next state-based action check.','You attempted to draw from an empty library. Putting cards back afterwards doesn’t undo that.','Thinking refilling the library saves you.','CR 704.5b'],
+ ['Does an instant go to the graveyard before or after its effects happen?','After, as the last step.','Putting an instant or sorcery into its owner’s graveyard is the final part of its resolution.','Putting it in the graveyard first.','CR 608.2n'],
+ ['When do you choose the name for Cabal Therapy?','As it resolves.','Choices that aren’t made while casting are made during resolution.','Naming the card while casting it.','CR 608.2d'],
+ ['Beast Within targets an indestructible permanent. Does its controller still get the Beast?','Yes.','The permanent isn’t destroyed, but the spell does everything else it can.','Thinking the whole spell fails.','CR 609.3']],
+12:[
+ ['You cast Overrun, then a creature enters under your control. Does it get +3/+3?','No.','The set of creatures affected by a resolving spell is locked when the effect begins.','Treating it like a static ability.','CR 611.2c'],
+ ['You control Glorious Anthem and create a token. Does it get +1/+1?','Yes.','A static ability’s effect applies to whatever matches at every moment.','Thinking only creatures that were there first benefit.','CR 611.3a'],
+ ['Fog resolves, then your opponent flashes in a creature and attacks. Is its combat damage prevented?','Yes.','Fog changes the rules rather than a set of objects, so it isn’t locked in and covers new creatures too.','Thinking Fog only covers creatures that existed when it resolved.','CR 611.2c'],
+ ['You Donate a permanent. When does it come back?','Never.','A continuous effect with no stated duration lasts until the end of the game.','Expecting it back at end of turn.','CR 611.2a'],
+ ['Sower of Temptation is killed with its enter trigger on the stack. What happens when the trigger resolves?','Nothing.','“For as long as” Sower remains on the battlefield never started, so the effect does nothing.','Taking the creature permanently.','CR 611.2b'],
+ ['Oblivion Ring is destroyed with its enter trigger on the stack. What happens to its target?','It’s exiled for good.','The leaves trigger resolves first and returns nothing. Then the enter trigger exiles the target, with nothing left to bring it back.','Thinking the target is safe.','Oblivion Ring Oracle text'],
+ ['Banishing Light is destroyed with its trigger on the stack. What happens to its target?','Nothing. It isn’t exiled.','It’s one “until” ability. If Banishing Light has already left, the target isn’t exiled at all.','Treating it like Oblivion Ring.','Banishing Light ruling, CR 610.3']],
+13:[
+ ['Humility and your Glorious Anthem are out. What size is your Grizzly Bears?','2/2.','Humility sets base P/T to 1/1 in layer 7b; the Anthem adds +1/+1 later, in 7c.','Thinking Humility makes everything 1/1 no matter what.','CR 613.4b–c'],
+ ['You switch a 1/2’s power and toughness, then give it +2/+0. What is it?','2/3.','Switching applies in 7d, after every other P/T effect, whenever they started.','Answering 4/1.','CR 613.4d, Inside Out ruling'],
+ ['Clone copies a 2/2 Grizzly Bears that has a +1/+1 counter and Giant Growth. What is the Clone?','A 2/2 Grizzly Bears.','Copy effects take only copiable values. Counters and pump effects aren’t copied.','Copying the current 6/6.','CR 707.2, Clone ruling'],
+ ['Blood Moon and Urborg, Tomb of Yawgmoth are both out. Are lands Swamps?','No, whichever came first.','Urborg’s effect depends on Blood Moon (which removes Urborg’s ability), so Blood Moon applies first.','Using timestamps.','CR 613.8'],
+ ['Humility is out, then you cast Scale Up on your Bears. What is it?','6/4.','Both set base P/T in layer 7b, so timestamp decides: the later one, Scale Up, wins.','Thinking Humility always wins.','CR 613.4b, 613.7'],
+ ['Which layer and sublayer do +1/+1 counters apply in?','7c.','Counters and effects that modify P/T without setting it all apply in 7c.','Putting counters in their own layer.','CR 613.4c'],
+ ['Turn to Frog hits a 2/2 with a +1/+1 counter. What is it?','2/2.','Base becomes 1/1 in 7b, then the counter adds +1/+1 in 7c.','Answering 1/1.','CR 613.4b–c']],
+14:[
+ ['You control two Thought Reflections. How many cards does one draw become?','Four.','Each replacement applies once to the event: one draw becomes two, and each of those becomes two.','Thinking they loop forever, or only double once.','CR 614.5, Thought Reflection ruling'],
+ ['You control Torbran and Twinflame Tyrant and Bolt your opponent. How much damage?','8.','Your opponent is affected, so they choose the order: double first (6), then +2 = 8, rather than 10.','Letting the controller of the effects choose.','CR 616.1, Torbran ruling'],
+ ['Your opponent has a Healing Salve shield for 3, and you Bolt them with Torbran out. What happens?','They can take 0.','They apply the shield first and prevent all 3. With no damage left, Torbran no longer applies.','Adding +2 first and letting 2 through.','CR 616.1, Torbran ruling'],
+ ['After Skullcrack, damage hits a player with a prevention shield. Is the shield used up?','No.','Prevention effects still apply but prevent nothing, and the shields aren’t reduced.','Thinking the shield is spent.','CR 615.12'],
+ ['Can your opponent respond after Hallowed Fountain enters but before you choose whether to pay 2 life?','No.','“As this land enters” is a replacement effect, part of the event itself.','Thinking it’s a trigger.','CR 614.1c'],
+ ['Rest in Peace is out and Blightsteel Colossus would go to the graveyard. Where does it go?','Its controller chooses; usually its own text, so it shuffles in.','Both replace the same event. The affected object’s controller picks one; after that the other no longer applies.','Thinking Rest in Peace always wins.','CR 616.1'],
+ ['Necropotence says “Skip your draw step.” Can you respond to the skip?','No.','“Skip” is a replacement effect: the step simply never happens.','Looking for a window in the draw step.','CR 614.1b'],
+ ['Can a replacement effect created after damage was dealt change that damage?','No.','Replacement effects must exist before the event. They can’t go back in time.','Using a prevention spell after damage is dealt.','CR 614.4']],
+15:[
+ ['Darksteel Myr (0/1, indestructible) gets Disfigure (−2/−2). Does it survive?','No.','Toughness 0 or less puts it into the graveyard. That isn’t destruction, so indestructible doesn’t help.','Thinking indestructible saves it.','CR 704.5f'],
+ ['An indestructible blocker is dealt lethal damage. What happens to the damage?','It stays marked until cleanup.','Indestructible ignores the lethal-damage state-based action; the damage is still there.','Thinking the damage disappears.','CR 702.12b, 120.6'],
+ ['You’re at −5 life with Platinum Angel out. The Angel is destroyed. When do you lose?','At the next state-based action check.','“Can’t lose” stops working the moment the Angel leaves, and you’re still at 0 or less life.','Thinking you need to take more damage first.','CR 704.5a'],
+ ['You’ve been milled to zero cards. Have you lost?','Not yet.','You only lose if you attempted to draw from an empty library since the last check.','Losing as soon as the library is empty.','CR 704.5b'],
+ ['The legend rule puts one of your two legends into the graveyard. Does Mayhem Devil trigger?','No.','The legend rule puts it into the graveyard; it isn’t sacrificed.','Calling it a sacrifice.','CR 704.5j'],
+ ['Young Wolf returned with a +1/+1 counter, then got a −1/−1 counter. Does undying work again when it dies?','Yes.','The counters cancel as a state-based action, so it has no +1/+1 counter when it dies.','Thinking the undying is used up.','CR 704.5q, 702.93a'],
+ ['Both players reach 0 life at the same time. Who wins?','Nobody: it’s a draw.','State-based actions are performed simultaneously, so both lose at once.','Giving the win to the active player.','CR 704.3, 104.4a'],
+ ['A creature reaches 0 toughness halfway through a spell resolving. Does it die before the rest of the spell?','No.','State-based actions are only checked when a player would get priority, after the spell has finished.','Checking in the middle of resolution.','CR 704.3']],
+16:[
+ ['Wrath of God hits your indestructible creature. Does it survive?','Yes.','Indestructible stops “destroy”. Wrath’s “can’t be regenerated” doesn’t change that.','Thinking “can’t be regenerated” beats indestructible.','CR 702.12b'],
+ ['Diabolic Edict targets a player who controls only a hexproof creature. Does it work?','Yes.','Edict targets the player, not the creature. The player then sacrifices it.','Thinking hexproof protects it.','CR 701.21a, 702.11b'],
+ ['You scry 0. Does “whenever you scry” trigger?','No.','Scry 0 isn’t a scry event.','Thinking any scry instruction counts.','CR 701.22b'],
+ ['You cast Rampant Growth with basic lands in your library. Must you find one?','No.','You can fail to find when you search a hidden zone for a card with a stated quality.','Thinking you have to take one.','CR 701.23b'],
+ ['Your opponent has five cards and you make them mill ten. What happens?','They mill five, and don’t lose yet.','They mill as many as they can. Losing only comes when they try to draw from the empty library.','Thinking milling past zero loses.','CR 701.17b, 704.5b'],
+ ['Your opponent kills your creature in response to Prey Upon. Is their creature dealt damage?','No.','If either creature isn’t there or is an illegal target, neither creature deals damage.','Thinking your creature’s damage still happens without it.','CR 701.14b'],
+ ['Delver of Secrets with an Aura on it transforms. Does the Aura stay?','Yes.','Transforming doesn’t make it a new object; effects, counters and Auras stay.','Treating it like a zone change.','CR 712.18'],
+ ['Can you sacrifice a creature you don’t control?','No.','You can only sacrifice permanents you control.','Sacrificing an opponent’s creature to a cost.','CR 701.21a']],
+17:[
+ ['Your creature has protection from black. Can it block a black creature?','Yes.','Protection stops black creatures blocking it, not the other way round.','Thinking it can’t block black creatures.','CR 702.16f'],
+ ['Wrath of God against a creature with protection from white?','It’s destroyed.','Protection is DEBT. Wrath doesn’t target, deal damage, enchant, equip or block, so protection does nothing.','Thinking protection stops all white effects.','CR 702.16b–f'],
+ ['Can you target your own hexproof creature?','Yes.','Hexproof only stops spells and abilities your opponents control. Shroud stops everyone, you included.','Confusing hexproof with shroud.','CR 702.11b, 702.18a'],
+ ['You target a ward creature with a spell that can’t be countered and don’t pay. What happens?','Your spell resolves.','Ward is a triggered ability that tries to counter the spell. It can’t, so it does nothing.','Thinking ward stops it anyway.','CR 702.21a'],
+ ['Your creature has prowess twice. You cast an instant. How big is the bonus?','+2/+2.','Each instance of a triggered ability triggers separately.','Thinking duplicates don’t stack.','CR 702.108b, 113.2c'],
+ ['Can delve pay for the coloured part of a cost?','No.','Delve pays generic mana only, one card per {1}.','Exiling cards to pay {B}.','CR 702.66a'],
+ ['You cascade into a spell. Which resolves first, the free spell or the cascade spell?','The free spell.','Cascade triggers on cast, and the free spell is cast while the trigger resolves, on top of the original.','Thinking the original resolves first.','CR 702.85a'],
+ ['A flashback spell is countered. Where does it go?','Exile.','A flashback spell is exiled whenever it would leave the stack, including when countered.','Putting it back in the graveyard.','CR 702.34a'],
+ ['Is lifelink a triggered ability?','No.','It’s static: the life is gained as the damage is dealt, not later.','Waiting for a trigger to resolve.','CR 702.15a–b']],
+18:[
+ ['You put Yuriko onto the battlefield with commander ninjutsu. Does your commander tax go up?','No.','Ninjutsu isn’t casting. Only casts from the command zone add tax.','Adding tax for any trip out of the command zone.','CR 903.8, Yuriko ruling'],
+ ['Can Blind Obedience go in a mono-white Commander deck?','Yes.','Its extort reminder text mentions {W/B}, but reminder text is ignored for colour identity.','Counting the {W/B} in the reminder.','CR 903.4c'],
+ ['Can Steam Vents go in a mono-blue deck?','No.','It’s an Island Mountain, so it could make red mana. Its colour identity is blue and red.','Thinking lands are always colourless.','CR 903.5d'],
+ ['Can Westvale Abbey go in a mono-green deck?','No.','Its back face has a black colour indicator, and back faces count for colour identity.','Only looking at the front face.','CR 903.4d'],
+ ['Your commander is returned to your hand. Must it stay there?','No. You may put it into the command zone instead.','For hand and library this is a replacement effect: it can go to the command zone instead.','Thinking it waits for a state-based action like the graveyard.','CR 903.9b'],
+ ['Your commander dies. Do “dies” triggers see it?','Yes.','It goes to the graveyard first, then its owner may move it to the command zone as a state-based action.','Thinking it never reaches the graveyard.','CR 903.9a, 704.6d'],
+ ['Does a commander’s “deals 3 damage to any target” ability count towards 21 commander damage?','No.','Only combat damage from the same commander counts.','Counting all damage.','CR 903.10a'],
+ ['Your opponent Clones your commander. Is the Clone a commander?','No.','Being a commander is an attribute of the card, not a copiable characteristic.','Thinking the copy is a commander too.','CR 903.3'],
+ ['Kenrith, the Returned King costs {4}{W}. What is its colour identity?','All five colours.','Its rules text has {R}, {G}, {U} and {B} symbols, and those count.','Using only the mana cost.','CR 903.4']]});
 document.querySelectorAll('[data-traps]').forEach(el=>{el.innerHTML=traps[el.dataset.traps].map(([q,a,w,m,r])=>`<details class="trap"><summary><span class="tq">${q.replace(/\{[^}]+\}/g,x=>ms(x))}</span><span class="tbtn">Show answer</span></summary><div class="tans"><p class="tv">${a.replace(/\{[^}]+\}/g,x=>ms(x))}</p><p>${w.replace(/\{[^}]+\}/g,x=>ms(x))}</p><p class="tm"><b>Common mistake:</b> ${m}</p><span class="cr">${r}</span></div></details>`).join('')});
 
 /* ---- blood moon ---- */
@@ -916,6 +2357,346 @@ $('#mr').oninput=mDraw;$('#mpBtn').onclick=()=>{mp=!mp;mDraw()};mDraw();
 
 /* ---- SBAs ---- */
 $('#sbaList').innerHTML=[['A player at 0 or less life loses','704.5a'],['A player who drew from an empty library loses','704.5b'],['A player with 10+ poison counters loses','704.5c'],['A token outside the battlefield ceases to exist','704.5d'],['A spell copy off the stack, or a card copy off the stack and battlefield, ceases to exist','704.5e'],['A creature with toughness 0 or less goes to its owner’s graveyard (not destroyed)','704.5f'],['A creature with lethal damage marked is destroyed','704.5g'],['A creature dealt deathtouch damage is destroyed','704.5h'],['A planeswalker with 0 loyalty goes to its owner’s graveyard','704.5i'],['Legend rule: keep one legendary with that name, the rest go to the graveyard','704.5j'],['An unattached or illegally attached Aura goes to the graveyard','704.5m'],['Illegally attached Equipment or Fortification becomes unattached','704.5n'],['Anything else that’s attached but shouldn’t be becomes unattached','704.5p'],['+1/+1 and −1/−1 counters cancel in pairs','704.5q'],['A Saga past its final chapter, with no chapter ability on the stack, is sacrificed','704.5s']].map(([t,r])=>`<li>${t} <span class="cr">${r}</span></li>`).join('');
+
+/* ================= chapters 6-18 ================= */
+
+const stackHTML=(items,empty)=>items.length?[...items].reverse().map((o,i)=>`<div class="sobj ${o.t?'trg':''} ${i===0?'top':''}"><span>${o.n}</span><small>${o.s||''}</small></div>`).join(''):`<div class="sempty">${empty||'The stack is empty'}</div>`;
+const lbl=t=>`<div class="lbl">${t}</div>`;
+
+/* ---- ep6 priority ---- */
+{const B={n:'Lightning Bolt',s:'you · 3 damage to Bears'},G={n:'Giant Growth',s:'opponent · +3/+3'};
+ const S=[
+  {h:'ap',st:[],pt:'2/2',d:'opponent’s creature',c:'Your main phase, stack empty. The active player has priority.'},
+  {h:'ap',st:[B],pt:'2/2',d:'opponent’s creature',c:'You cast Lightning Bolt. Casting a spell gives you priority again (CR 117.3c).'},
+  {h:'nap',st:[B],pt:'2/2',d:'opponent’s creature',c:'You pass. Priority goes to the next player in turn order (117.3d).'},
+  {h:'nap',st:[B,G],pt:'2/2',d:'opponent’s creature',c:'They respond with Giant Growth, and get priority back after casting it.'},
+  {h:'ap',st:[B],pt:'5/5',d:'+3/+3 until end of turn',c:'They pass, you pass: only the top object resolves. Then the active player gets priority (117.3b, 117.4).'},
+  {h:'ap',st:[],pt:'5/5',d:'3 damage marked · survives',c:'Both pass again: Bolt resolves. 3 damage on a 5/5. State-based actions find nothing to do.'},
+  {h:'',st:[],pt:'5/5',d:'3 damage marked · survives',c:'Both pass with the stack empty: the main phase ends (500.2).'}];
+ stepper({list:'#prSteps',next:'#prNext',reset:'#prReset'},['Your main phase: you have priority.','You cast Lightning Bolt at the Bears.','You pass priority.','Your opponent casts Giant Growth in response.','Both pass: Giant Growth resolves.','Both pass: Lightning Bolt resolves.','Both pass with an empty stack: the phase ends.'],i=>{const s=S[i];
+  $('#pAP').classList.toggle('on',s.h==='ap');$('#pNAP').classList.toggle('on',s.h==='nap');
+  $('#prStack').innerHTML=lbl('The stack (top first)')+stackHTML(s.st);$('#prPT').textContent=s.pt;$('#prDmg').textContent=s.d;$('#prCap').textContent=s.c;});}
+
+/* ---- ep7 turn map ---- */
+{const T=[
+ ['Beginning',[
+  {n:'Untap',p:0,t:['Phasing: your permanents with phasing phase out, phased-out ones phase in (502.1)','Day/night check (502.2)','Untap your permanents (502.3)'],x:'No player gets priority, so nothing can be cast. Anything that triggers here waits until upkeep (502.4).'},
+  {n:'Upkeep',p:1,t:[],x:'No turn-based actions (503.1). Triggers from the untap step and “at the beginning of your upkeep” go on the stack before the active player gets priority, in any order the controller likes (503.1a).'},
+  {n:'Draw',p:1,t:['The active player draws a card (504.1)'],x:'The draw doesn’t use the stack, so it can’t be responded to. In a two-player game the starting player skips their first draw step (103.8a).'}]],
+ ['Main',[
+  {n:'Precombat main',p:1,t:['Archenemy only: set a scheme in motion (505.3)','Put a lore counter on each of your Sagas (505.4)','Roll to visit your Attractions (505.5)'],x:'The only phase where you can normally cast creatures, artifacts, enchantments, planeswalkers, battles and sorceries, or play a land, with the stack empty (505.6). Lore counters are added only in the precombat main phase.'}]],
+ ['Combat',[
+  {n:'Beginning of combat',p:1,t:['Only in some multiplayer games: choose the defending player (507.1)'],x:'Your last chance to act before attackers are declared, e.g. to tap a potential attacker.'},
+  {n:'Declare attackers',p:1,t:['Declare attackers and tap them (508.1)'],x:'“Whenever … attacks” abilities trigger. Then the active player gets priority (508.2). No attackers: skip declare blockers and combat damage (508.8).'},
+  {n:'Declare blockers',p:1,t:['The defending player declares blockers (509.1)'],x:'Blocked creatures stay blocked for the rest of combat. Then the active player gets priority (509.2).'},
+  {n:'Combat damage',p:1,t:['Assign combat damage, then deal it all at once (510.1–510.2)'],x:'With first strike or double strike in combat, there are two combat damage steps (510.4). Priority comes after damage (510.3).'},
+  {n:'End of combat',p:1,t:[],x:'“At end of combat” triggers trigger as it begins (511.2). As it ends, everything is removed from combat (511.3).'}]],
+ ['Main',[
+  {n:'Postcombat main',p:1,t:[],x:'Like the first main phase, but no lore counters or Attractions. You can still play your land here if you didn’t before.'}]],
+ ['Ending',[
+  {n:'End',p:1,t:[],x:'No turn-based actions (513.1). “At the beginning of the end step” triggers. A delayed trigger for “the next end step” created now waits until next turn (513.2).'},
+  {n:'Cleanup',p:0,t:['Discard down to your maximum hand size (514.1)','At the same time: remove all damage, and end “until end of turn” and “this turn” effects (514.2)'],x:'Normally nobody gets priority. If state-based actions or triggers happen, the active player gets priority, and afterwards another cleanup step follows (514.3a).'}]]];
+ let sel='Upkeep';
+ const draw=()=>{$('#turnMap').innerHTML=T.map(([ph,st])=>`<div class="ph"><h4>${ph}</h4><div class="steps2">${st.map(s=>`<button class="stp ${s.p?'':'np'}" data-n="${s.n}" aria-pressed="${s.n===sel}">${s.n}<span class="d"></span></button>`).join('')}</div></div>`).join('');
+  const s=T.flatMap(x=>x[1]).find(x=>x.n===sel);
+  $('#turnInfo').innerHTML=`<h3>${s.n}</h3><p style="margin-bottom:8px">${s.p?'<span class="pill y">Players get priority</span>':'<span class="pill n">No priority (normally)</span>'}</p>${s.t.length?`<p style="font-weight:700;margin-bottom:4px">Turn-based actions, in order</p><ol class="tba">${s.t.map(x=>`<li>${x}</li>`).join('')}</ol>`:'<p style="color:var(--mute)">No turn-based actions.</p>'}<p style="margin:0">${s.x}</p>`;};
+ $('#turnMap').addEventListener('click',e=>{const b=e.target.closest('.stp');if(b){sel=b.dataset.n;draw()}});draw();}
+stepper({list:'#cuSteps',next:'#cuNext',reset:'#cuReset'},['After combat: a 5/5 (2/2 + Giant Growth) with 3 damage marked.','End step: nothing changes.','Cleanup, first: discard down to seven cards if needed.','Cleanup, second, all at once: damage is removed and Giant Growth ends.','It survives. It was never a 2/2 with 3 damage.'],i=>{$('#cuPT').textContent=i>=3?'2/2':'5/5';$('#cuDmg').textContent=i>=3?'no damage':'3 damage marked'});
+
+/* ---- ep8 combat lab ---- */
+{const kA={tr:1,dt:0,fs:0,ds:0,ll:0},kB={none:0,fs:0,dt:0,ind:0,gone:0};
+ const tog=(sel,o)=>$(sel).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;o[b.dataset.k]=o[b.dataset.k]?0:1;
+  if(sel==='#aK'&&b.dataset.k==='ds'&&o.ds)o.fs=0;if(sel==='#aK'&&b.dataset.k==='fs'&&o.fs)o.ds=0;run()});
+ tog('#aK',kA);tog('#bK',kB);
+ const num=id=>Math.max(0,Math.min(12,+$(id).value||0));
+ const run=()=>{document.querySelectorAll('#aK button').forEach(b=>b.setAttribute('aria-pressed',!!kA[b.dataset.k]));document.querySelectorAll('#bK button').forEach(b=>b.setAttribute('aria-pressed',!!kB[b.dataset.k]));
+  const a={P:num('#aP'),T:Math.max(1,num('#aT')),...kA},b={P:num('#bP'),T:Math.max(1,num('#bT')),...kB};
+  let aD=0,bD=0,aDT=0,bDT=0,aAlive=1,bAlive=1,opp=20,you=20;const log=[];
+  const blocked=!b.none,blocking=blocked&&!b.gone;
+  if(blocked&&b.gone)log.push(['Before damage','The blocker is removed from combat. The attacker stays <b>blocked</b> (509.1h).']);
+  const two=a.fs||a.ds||(blocking&&b.fs);
+  const steps=two?[1,2]:[0];
+  steps.forEach(s=>{const aGo=aAlive&&(s===0||(s===1&&(a.fs||a.ds))||(s===2&&(a.ds||!(a.fs||a.ds))));
+   const bGo=blocking&&bAlive&&(s===0||(s===1&&b.fs)||(s===2&&!b.fs));
+   const name=s===0?'Combat damage':s===1?'First-strike damage step':'Regular damage step';
+   const parts=[];let toB=0,toP=0;
+   if(aGo&&a.P>0){if(!blocked)toP=a.P;
+    else if(blocking&&bAlive){const lethal=a.dt?1:Math.max(0,b.T-bD);toB=a.tr?Math.min(a.P,lethal):a.P;toP=a.P-toB;}
+    else if(a.tr)toP=a.P;}
+   const toA=bGo&&b.P>0?b.P:0;
+   if(toB){bD+=toB;if(a.dt)bDT=1;parts.push(`Attacker deals ${toB} to the blocker${a.dt?' (deathtouch)':''}.`)}
+   if(toP){opp-=toP;parts.push(`Attacker deals ${toP} to your opponent${blocked?' (trample)':''}.`)}
+   if(aGo&&a.P>0&&!toB&&!toP)parts.push(blocked&&!a.tr?'Attacker is blocked with no blocker left: it deals <b>no damage</b> (510.1c).':'Attacker deals no damage.');
+   if(toA){aD+=toA;if(b.dt)aDT=1;parts.push(`Blocker deals ${toA} to the attacker${b.dt?' (deathtouch)':''}.`)}
+   if(a.ll&&(toB+toP)){you+=toB+toP;parts.push(`Lifelink: you gain ${toB+toP}.`)}
+   if(!aGo&&!bGo){parts.push('Nobody deals damage in this step.')}
+   const sb=[];
+   if(blocking&&bAlive&&(bD>=b.T||bDT)){if(b.ind)sb.push('Blocker has lethal damage but is indestructible: it survives.');else{bAlive=0;sb.push(`Blocker is destroyed (${bDT?'704.5h deathtouch':'704.5g lethal damage'}).`)}}
+   if(aAlive&&(aD>=a.T||aDT)){aAlive=0;sb.push(`Attacker is destroyed (${aDT?'704.5h deathtouch':'704.5g lethal damage'}).`)}
+   log.push([name,parts.join(' ')+(sb.length?` <i>State-based actions:</i> ${sb.join(' ')}`:'')]);});
+  $('#clAPT').textContent=`${a.P}/${a.T}`;$('#clBPT').textContent=b.none?'—':`${b.P}/${b.T}`;
+  $('#clAs').textContent=[a.tr&&'trample',a.dt&&'deathtouch',a.fs&&'first strike',a.ds&&'double strike',a.ll&&'lifelink'].filter(Boolean).join(', ')+(aD?` · ${aD} dmg`:'');
+  $('#clBs').textContent=b.none?'not blocking':[b.fs&&'first strike',b.dt&&'deathtouch',b.ind&&'indestructible',b.gone&&'removed'].filter(Boolean).join(', ')+(bD?` · ${bD} dmg`:'');
+  $('#clA').classList.toggle('gone',!aAlive);$('#clB').classList.toggle('gone',!bAlive||b.none||b.gone);
+  $('#clYou').textContent=you;$('#clOpp').textContent=opp;
+  $('#clLog').innerHTML=log.map(([h,t])=>`<li><b>${h}.</b> ${t}</li>`).join('');};
+ ['#aP','#aT','#bP','#bT'].forEach(id=>$(id).oninput=run);
+ $('#clPreset1').onclick=()=>{$('#aP').value=5;$('#aT').value=5;$('#bP').value=4;$('#bT').value=4;Object.assign(kA,{tr:1,dt:1,fs:0,ds:0,ll:0});Object.assign(kB,{none:0,fs:0,dt:0,ind:0,gone:0});run()};
+ $('#clPreset2').onclick=()=>{$('#aP').value=3;$('#aT').value=3;$('#bP').value=2;$('#bT').value=4;Object.assign(kA,{tr:1,dt:0,fs:0,ds:1,ll:1});Object.assign(kB,{none:0,fs:0,dt:0,ind:0,gone:0});run()};
+ run();}
+
+/* ---- ep9 casting ---- */
+{const L='abcdefghi'.split('');
+ const V=[
+  {k:'Stack',v:'You choose to cast Fire and move Fire // Ice to the stack. It’s on top, but not cast yet (601.2a, 709.3).'},
+  {k:'Announced',v:'Modes, splice, alternative or additional costs, X: Fire has none (601.2b).'},
+  {k:'Targets',v:'Two targets: Thalia, Guardian of Thraben and your opponent (601.2c).'},
+  {k:'Division',v:'1 damage to Thalia, 1 to your opponent. Each target gets at least 1 (601.2d).'},
+  {k:'Legal?',v:'The game checks the spell can be cast. Yes (601.2e).'},
+  {k:'Total cost',v:`${ms('{1}{R}')} + ${ms('{1}')} Thalia − ${ms('{1}')} Electromancer = ${ms('{1}{R}')}. Now locked in (601.2f).`},
+  {k:'Mana',v:'Last chance to activate mana abilities: tap two lands (601.2g).'},
+  {k:'Paid',v:'Pay the whole cost at once. No partial payments (601.2h).'},
+  {k:'Cast!',v:'Fire becomes cast. “Whenever you cast” abilities trigger, and you get priority. Only now can anyone respond (601.2i).'}];
+ $('#caChips').innerHTML=L.map(l=>`<span>${l}</span>`).join('');
+ stepper({list:'#caSteps',next:'#caNext',reset:'#caReset'},['601.2a  Move the card to the stack','601.2b  Announce modes, costs, X','601.2c  Choose targets','601.2d  Divide damage','601.2e  Check legality','601.2f  Determine total cost','601.2g  Activate mana abilities','601.2h  Pay','601.2i  The spell becomes cast'],i=>{
+  [...$('#caChips').children].forEach((c,j)=>{c.className=j<i?'on':j===i?'now':''});
+  $('#caView').innerHTML=V.map((r,j)=>`<div class="cv ${j===i?'lit':''}" style="${j>i?'opacity:.35':''}"><b>${r.k}</b><span>${j<=i?r.v:'…'}</span></div>`).join('');});}
+{const o={kick:0,omni:0,thal:0,elec:0,tri:0};
+
+ const draw=()=>{document.querySelectorAll('#ccOpts button').forEach(b=>b.setAttribute('aria-pressed',!!o[b.dataset.k]));
+  let c=o.omni?0:1,g=0;const L=[];
+  L.push([o.omni?'Alternative cost: <i>Omniscience</i> (without paying its mana cost)':'Mana cost',o.omni?ms('{0}'):ms('{R}')]);
+  if(o.kick){g+=4;L.push(['+ Kicker (additional cost)',ms('{4}')])}
+  if(o.thal){g+=1;L.push(['+ <i>Thalia</i> (noncreature spell)',ms('{1}')])}
+  if(o.elec){if(g>0){g-=1;L.push(['− <i>Goblin Electromancer</i>',ms('{1}')])}else L.push(['<span style="text-decoration:line-through">− <i>Goblin Electromancer</i></span> no generic mana to reduce','—'])}
+  if(o.tri){const tot=c+g;if(tot<3){g+=3-tot;L.push(['<i>Trinisphere</i>, applied last: raise to 3',`+${3-tot}`])}else L.push(['<i>Trinisphere</i>: already 3 or more','—'])}
+  const tot=(g?ms(`{${g}}`):'')+(c?ms('{R}'):'');
+  L.push(['Total cost',tot||ms('{0}')]);
+  $('#ccLines').innerHTML=L.map((l,i)=>`<li class="${i===L.length-1?'tot':''}"><span>${l[0]}</span><span class="mana">${l[1]}</span></li>`).join('');
+  $('#ccNote').innerHTML=`Mana value stays <b>1</b> whatever you pay${o.kick?'. Kicked, it deals <b>4</b> damage':''}.`;};
+ $('#ccOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(b){o[b.dataset.k]=o[b.dataset.k]?0:1;draw()}});draw();}
+
+/* ---- ep10 APNAP ---- */
+{const BA={n:'Blood Artist trigger',s:'yours · target: opponent',t:1},Z={n:'Zulaport Cutthroat trigger',s:'theirs',t:1};
+ const S=[
+  {y:1,o:1,st:[],c:'Day of Judgment resolves. All three creatures are destroyed at the same time.'},
+  {y:1,o:1,st:[],c:'Five abilities trigger: Blood Artist 3 times, Zulaport twice. Nothing is on the stack yet.'},
+  {y:1,o:1,st:[BA,BA,BA],c:'APNAP: you are the active player, so your three triggers go on the stack first.'},
+  {y:1,o:1,st:[BA,BA,BA,Z,Z],c:'Then your opponent’s two triggers go on top. They will resolve first.'},
+  {y:0,o:2,st:[BA,BA,BA,Z],c:'Top Zulaport trigger resolves: you lose 1 (0 life), they gain 1 (2 life).'},
+  {y:0,o:2,st:[BA,BA,BA,Z],c:'Before anyone gets priority, state-based actions: you are at 0 life. You lose the game.',lost:1}];
+ stepper({list:'#apSteps',next:'#apNext',reset:'#apReset'},['Day of Judgment resolves.','Triggers trigger (looking back in time).','You put your triggers on the stack first.','Your opponent puts theirs on top.','The top trigger resolves.','State-based actions are checked.'],i=>{const s=S[i];
+  $('#apYou').textContent=s.y;$('#apOpp').textContent=s.o;$('#apYouT').classList.toggle('lost',!!s.lost);
+  $('#apStack').innerHTML=lbl('The stack (top first)')+stackHTML(s.st);$('#apCap').textContent=s.c;});}
+{const d=()=>{const a=+$('#fsA').value,b=+$('#fsB').value;$('#fsAv').textContent=a;$('#fsBv').textContent=b;const v=$('#fsV');
+  if(a<40){v.className='verdict n';v.textContent='Doesn’t trigger at all: under 40 as upkeep began.'}
+  else if(b<40){v.className='verdict u';v.textContent='Triggers, but the “if” fails on resolution: does nothing.'}
+  else{v.className='verdict y';v.textContent='Triggers and resolves: you win the game.'}};
+ $('#fsA').oninput=d;$('#fsB').oninput=d;d();}
+
+/* ---- ep11 Electrolyze ---- */
+{const t=[1,1];const d=()=>{document.querySelectorAll('#elT button').forEach(b=>b.setAttribute('aria-pressed',!!t[b.dataset.k]));const v=$('#elV'),n=t[0]+t[1];
+  if(n===2){v.className='verdict y';v.innerHTML='<b>Both legal.</b> 1 damage to each, then you draw a card.'}
+  else if(n===1){v.className='verdict u';v.innerHTML=`<b>One target illegal.</b> The ${t[0]?'creature':'planeswalker'} is still dealt just <b>1</b> damage (the division was fixed when you cast it), and you <b>still draw</b>.`}
+  else{v.className='verdict n';v.innerHTML='<b>Every target illegal.</b> Electrolyze doesn’t resolve: no damage and <b>no card</b>. It just goes to the graveyard (608.2b).'}};
+ $('#elT').addEventListener('click',e=>{const b=e.target.closest('button');if(b){t[b.dataset.k]^=1;d()}});d();}
+
+/* ---- ep12 effects board ---- */
+{let cr,anth,cap;
+ const reset=()=>{cr=[{n:'Grizzly Bears',p:2,t:2,o:0}];anth=0;cap='Your Grizzly Bears, alone on the battlefield.';draw()};
+ const draw=()=>{$('#efAnth').setAttribute('aria-pressed',!!anth);
+  $('#efBoard').innerHTML=cr.map(c=>{const p=c.p+(c.o?3:0)+anth,t=c.t+(c.o?3:0)+anth;return `<div class="crt ${c.o||anth?'buff':''}"><b>${c.n}</b><div class="stat">${p}/${t}</div><small>${[c.o&&'Overrun +3/+3',anth&&'Anthem +1/+1'].filter(Boolean).join(' · ')||'—'}</small></div>`}).join('');
+  $('#efCap').textContent=cap;};
+ $('#efOver').onclick=()=>{cr.forEach(c=>c.o=1);cap='Overrun resolved: every creature you control right now gets +3/+3. That set is now locked (611.2c).';draw()};
+ $('#efRaise').onclick=()=>{cr.push({n:'Soldier token',p:1,t:1,o:0},{n:'Soldier token',p:1,t:1,o:0});cap=cr.some(c=>c.o)?'The new Soldiers don’t get Overrun’s bonus: they weren’t there when it resolved.'+(anth?' They do get the Anthem bonus.':''):'Two 1/1 Soldiers enter.'+(anth?' Glorious Anthem affects them at once.':'');draw()};
+ $('#efAnth').onclick=()=>{anth^=1;cap=anth?'Glorious Anthem is a static ability: it affects every creature you control, including ones that arrive later (611.3a).':'Anthem gone: its bonus stops immediately.';draw()};
+ $('#efReset').onclick=reset;reset();}
+
+/* ---- ep13 ladder + calculator ---- */
+$('#ladder').innerHTML=[['1','Copy','Copy effects (1a), then face-down status (1b). <i>Clone</i>.','var(--u)'],['2','Control','Control-changing effects. <i>Act of Treason</i>, <i>Control Magic</i>.','var(--b)'],['3','Text','Effects that change words in rules text.','var(--mute)'],['4','Type','Card types, subtypes, supertypes. <i>Blood Moon</i>, <i>Urborg</i>, <i>Scale Up</i>’s Wurm.','var(--g)'],['5','Colour','<i>Scale Up</i> making it green.','var(--r)'],['6','Abilities','Adding and removing abilities, keyword counters. <i>Humility</i>, <i>Overrun</i>’s trample.','var(--w)'],['7','Power/toughness','Sublayers 7a–7d, below.','var(--ink)']].map(([n,h,p,c])=>`<div class="lyr"><span class="n" style="background:${c}">${n}</span><p><b>${h}</b> · ${p}</p></div>`).join('');
+{const o={hum:0,scale:0,gg:0,ctr:0,anth:0,io:0};let hOld=1;
+ const draw=()=>{document.querySelectorAll('#lyOpts button').forEach(b=>b.setAttribute('aria-pressed',!!o[b.dataset.k]));
+  $('#lyTs').hidden=!(o.hum&&o.scale);document.querySelectorAll('#lyTs button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.k==='h')===!!hOld));
+  let p=2,t=2;const R=[['Printed','Grizzly Bears','2/2']];
+  R.push(['Layer 4–5',o.scale?'Becomes a green Wurm (Scale Up)':'—','']);
+  R.push(['Layer 6',o.hum?'Loses all abilities (Humility). Bears had none anyway':'—','']);
+  const b7=[];if(o.hum)b7.push(['hum','Humility: base 1/1',1,1]);if(o.scale)b7.push(['scale','Scale Up: base 6/4',6,4]);
+  if(b7.length===2&&!hOld)b7.reverse();
+  if(!b7.length)R.push(['7b','—',`${p}/${t}`]);b7.forEach(x=>{p=x[2];t=x[3];R.push(['7b',x[1]+(b7.length===2?' (timestamp order)':''),`${p}/${t}`])});
+  const c7=[];if(o.gg)c7.push(['Giant Growth +3/+3',3]);if(o.ctr)c7.push(['+1/+1 counter',1]);if(o.anth)c7.push(['Glorious Anthem +1/+1',1]);
+  if(!c7.length)R.push(['7c','—',`${p}/${t}`]);c7.forEach(x=>{p+=x[1];t+=x[1];R.push(['7c',x[0],`${p}/${t}`])});
+  if(o.io){[p,t]=[t,p];R.push(['7d','Inside Out: switch',`${p}/${t}`])}else R.push(['7d','—',`${p}/${t}`]);
+  $('#lyTab').innerHTML=R.map(r=>`<tr class="${r[1]==='—'?'skip':''}"><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')+`<tr class="fin"><td><b>Result</b></td><td></td><td>${p}/${t}</td></tr>`;};
+ $('#lyOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(b){o[b.dataset.k]^=1;draw()}});
+ $('#lyTs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){hOld=b.dataset.k==='h'?1:0;draw()}});draw();}
+
+/* ---- ep14 replacement order ---- */
+{const on={T:1,D:1,P:0,S:0};let pick=null;
+ const N={T:'Torbran',D:'Twinflame Tyrant',P:'Healing Salve'};
+ const perms=a=>a.length<2?[a]:a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(r=>[x,...r]));
+ const sim=ord=>{let d=3;const f=[['Bolt',3]];const why=[];
+  for(const e of ord){if(d<=0){why.push(`${N[e]} no longer applies: no damage would be dealt.`);continue}
+   if(e==='T'){d+=2;f.push(['+2',d])}else if(e==='D'){d*=2;f.push(['×2',d])}
+   else if(on.S){f.push(['shield (can’t prevent)',d]);why.push('Skullcrack: the shield applies but prevents nothing and isn’t used up (615.12).')}
+   else{const pr=Math.min(3,d);d-=pr;f.push([`−${pr}`,d])}}
+  return {d,f,why};};
+ const draw=()=>{document.querySelectorAll('#rpOn button').forEach(b=>b.setAttribute('aria-pressed',!!on[b.dataset.k]));
+  const act=['T','D','P'].filter(k=>on[k]);const ps=act.length?perms(act):[[]];const res=ps.map(p=>({p,...sim(p)}));
+  const min=Math.min(...res.map(r=>r.d));const best=res.find(r=>r.d===min);
+  if(!pick||!res.some(r=>r.p.join()===pick))pick=best.p.join();
+  $('#rpOrders').innerHTML=res.map(r=>`<button data-o="${r.p.join()}" aria-pressed="${r.p.join()===pick}">${r.p.length?r.p.map(k=>N[k]).join(' → '):'No effects'}: <b>${r.d}</b>${r.d===min&&res.length>1?' ★':''}</button>`).join('');
+  const r=res.find(x=>x.p.join()===pick);
+  $('#rpFlow').innerHTML=r.f.map((x,i)=>`${i?'<i>→</i>':''}<span>${i?x[0]+' = ':''}${x[1]}</span>`).join('')+`<i>→</i><span class="fin">${r.d} damage</span>`;
+  $('#rpWhy').innerHTML=(r.why.join(' ')+' ')+(res.length>1?`★ = the order your opponent would choose (${min} damage). They're the affected player, so it's their call (616.1).`:'');};
+ $('#rpOn').addEventListener('click',e=>{const b=e.target.closest('button');if(b){on[b.dataset.k]^=1;pick=null;draw()}});
+ $('#rpOrders').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=b.dataset.o;draw()}});draw();}
+
+/* ---- ep15 SBA checker ---- */
+{const k={dt:0,ind:0};
+ const draw=()=>{document.querySelectorAll('#sbK button').forEach(b=>b.setAttribute('aria-pressed',!!k[b.dataset.k]));
+  const T=Math.max(0,Math.min(12,+$('#sbT').value||0)),M=+$('#sbM').value,D=+$('#sbD').value;$('#sbMv').textContent=M;$('#sbDv').textContent=D;
+  const t=T-M,v=$('#sbV'),w=$('#sbWhy');
+  if(t<=0){v.className='verdict n';v.textContent=`Toughness ${String(t).replace("-","−")}: put into its owner’s graveyard`;w.innerHTML='704.5f. This isn’t destruction, so indestructible and regeneration don’t help.'}
+  else if(D>0&&(D>=t||k.dt)){const r=D>=t?'704.5g, lethal damage':'704.5h, deathtouch damage';
+   if(k.ind){v.className='verdict y';v.textContent=`Survives (${t} toughness, ${D} damage)`;w.innerHTML=`It would be destroyed (${r}), but indestructible means it can’t be destroyed (702.12b). The damage stays marked until cleanup.`}
+   else{v.className='verdict n';v.textContent='Destroyed';w.innerHTML=`${r}. Regeneration could replace this.`}}
+  else{v.className='verdict y';v.textContent=`Survives (${t} toughness, ${D} damage)`;w.innerHTML='No state-based action applies.'}};
+ ['#sbT','#sbM','#sbD'].forEach(id=>$(id).oninput=draw);
+ $('#sbK').addEventListener('click',e=>{const b=e.target.closest('button');if(b){k[b.dataset.k]^=1;draw()}});
+ $('#sbPre1').onclick=()=>{$('#sbT').value=1;$('#sbM').value=2;$('#sbD').value=0;k.dt=0;k.ind=1;draw()};
+ $('#sbPre2').onclick=()=>{$('#sbT').value=3;$('#sbM').value=0;$('#sbD').value=5;k.dt=0;k.ind=1;draw()};draw();}
+stepper({list:'#paSteps',next:'#paNext',reset:'#paReset'},['Your <i>Mishra’s Factory</i> becomes a 2/2 creature until end of turn.','Your opponent casts <i>Pacifism</i> (“Enchant creature”) on it.','Cleanup step: “until end of turn” ends. The Factory is only a land now.','State-based actions: Pacifism is attached to an illegal object, so it goes to the graveyard (704.5m).','Because something happened, the active player gets priority in cleanup; afterwards another cleanup step follows (514.3a).'],()=>{});
+
+/* ---- ep16 keyword actions ---- */
+{const A=[
+ ['Removal','destroy','Destroy','701.8','Move it from the battlefield to its owner’s graveyard. Only “destroy” effects and the lethal-damage and deathtouch state-based actions destroy anything (701.8b).','<b>Murder</b> {1}{B}{B}<br>Destroy target creature.','Indestructible stops it; regeneration can replace it.'],
+ ['Removal','sac','Sacrifice','701.21','Its controller moves it from the battlefield to the graveyard. You can only sacrifice your own permanents.','<b>Diabolic Edict</b> {1}{B}<br>Target player sacrifices a creature of their choice.','Not destruction: indestructible and regeneration don’t help (701.21a).'],
+ ['Removal','exile','Exile','701.13','Move the object to the exile zone from wherever it is.','<b>Swords to Plowshares</b> {W}<br>Exile target creature. Its controller gains life equal to its power.','Gets past indestructible, and “dies” triggers don’t fire.'],
+ ['Removal','counter','Counter','701.6','Cancel a spell or ability on the stack. It doesn’t resolve; a countered spell goes to its owner’s graveyard.','<b>Counterspell</b> {U}{U}<br>Counter target spell.','Abilities can be countered too, but only by effects that say so.'],
+ ['Removal','regen','Regenerate','701.19','A replacement shield: the next time it would be destroyed this turn, instead remove all its damage, tap it, and remove it from combat.','','“Can’t be regenerated” stops the shield from applying, not the spell that makes it (701.19c). It never saves a creature from 0 toughness (704.5f).'],
+ ['Library','mill','Mill','701.17','Put that many cards from the top of the library into the graveyard.','<b>Glimpse the Unthinkable</b> {U}{B}<br>Target player mills ten cards.','Mill as many as you can; milling doesn’t make you lose (701.17b).'],
+ ['Library','scry','Scry','701.22','Look at the top N cards, put any number on the bottom and the rest back on top in any order.','<b>Opt</b> {U}<br>Scry 1. Draw a card.','Scry 0 is no scry at all (701.22b).'],
+ ['Library','surv','Surveil','701.25','Look at the top N cards, put any number into your graveyard and the rest back on top in any order.','','Like scry, but to the graveyard.'],
+ ['Library','search','Search','701.23','Look through the zone and find a card matching the description.','<b>Rampant Growth</b> {1}{G}<br>Search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.','With a stated quality you may fail to find; for just “a card” you must find one (701.23b, d).'],
+ ['Library','shuffle','Shuffle','701.24','Randomise the cards so no player knows their order.','',''],
+ ['Library','reveal','Reveal','701.20','Show the card to all players for as long as the effect needs.','<b>Thoughtseize</b> {B}<br>Target player reveals their hand. You choose a nonland card from it. That player discards that card. You lose 2 life.',''],
+ ['Library','discover','Discover','701.57','Exile from the top until a nonland card with mana value N or less. You may cast it free if the spell’s mana value is N or less; if you don’t, put it into your hand. The rest go to the bottom in a random order.','','Unlike cascade, the card goes to your hand if you don’t cast it.'],
+ ['Library','explore','Explore','701.44','Reveal the top card. A land goes to your hand. Otherwise put a +1/+1 counter on the exploring permanent; you may put the card into your graveyard.','',''],
+ ['Hand','discard','Discard','701.9','Move a card from your hand to your graveyard. By default the player discarding chooses.','<b>Faithless Looting</b> {R}<br>Draw two cards, then discard two cards.','Random discard or an opponent choosing only happens when the card says so (701.9b).'],
+ ['Hand','connive','Connive','701.50','Draw a card, then discard a card. If a nonland card was discarded, put a +1/+1 counter on the conniving permanent.','',''],
+ ['Permanents','attach','Attach','701.3','Move an Aura, Equipment or Fortification onto an object or player it can legally be attached to.','<b>Bonesplitter</b> {1}<br>Equipped creature gets +2/+0.<br>Equip {1}','Re-attaching gives it a new timestamp (701.3c).'],
+ ['Permanents','create','Create','701.7','Put the specified tokens onto the battlefield.','<b>Raise the Alarm</b> {1}{W}<br>Create two 1/1 white Soldier creature tokens.',''],
+ ['Permanents','tap','Tap / untap','701.26','Turn a permanent sideways, or back upright. Only an untapped permanent can be tapped.','<b>Twiddle</b> {U}<br>You may tap or untap target artifact, creature, or land.',''],
+ ['Permanents','transform','Transform','701.27','Turn a double-faced permanent to its other face. It stays the same object (712.18).','<b>Delver of Secrets</b> {U}<br>…If an instant or sorcery card is revealed this way, transform this creature.','A single-faced permanent can’t transform: nothing happens (701.27c).'],
+ ['Permanents','prolif','Proliferate','701.34','Choose any number of permanents and/or players with counters; give each one more counter of each kind it already has.','<b>Atraxa, Praetors’ Voice</b> {G}{W}{U}{B}<br>…At the beginning of your end step, proliferate.','You choose which ones, so you can skip your opponent’s +1/+1 counters.'],
+ ['Permanents','populate','Populate','701.36','Choose a creature token you control and create a copy of it.','',''],
+ ['Permanents','fight','Fight','701.14','Each creature deals damage equal to its power to the other.','<b>Prey Upon</b> {G}<br>Target creature you control fights target creature you don’t control.','If either is gone or an illegal target, neither deals damage (701.14b).'],
+ ['Permanents','goad','Goad','701.15','Until your next turn, the creature attacks each combat if able, and attacks a player other than you if able.','','Goaded is a designation, not an ability (701.15b).'],
+ ['Permanents','suspect','Suspect','701.60','The creature is suspected until it leaves or an effect ends it: it has menace and can’t block.','','']];
+ let sel='destroy';
+ const draw=()=>{let g='';$('#kaBtns').innerHTML=A.map(a=>{const h=a[0]!==g?`<div class="kgroup">${a[0]}</div>`:'';g=a[0];return h+`<button data-k="${a[1]}" aria-pressed="${a[1]===sel}">${a[2]}</button>`}).join('');
+  const a=A.find(x=>x[1]===sel);
+  $('#kaPanel').innerHTML=`<span class="tag">${a[0]}</span><span class="cr">CR ${a[3]}</span><h3>${a[2]}</h3><div class="def">${a[4]}</div>${a[5]?`<div class="oracle">${a[5].replace(/\{[^}]+\}/g,m=>ms(m))}</div>`:''}${a[6]?`<p style="margin:8px 0 0"><b>Watch out:</b> ${a[6]}</p>`:''}`;};
+ $('#kaBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=b.dataset.k;draw()}});draw();}
+{const d=f=>{$('#fgFight').setAttribute('aria-pressed',f);$('#fgBite').setAttribute('aria-pressed',!f);$('#fgArr').innerHTML=f?'⇄<br>each deals damage':'→<br>only yours deals damage';
+  $('#fgTxt').innerHTML=f?'Both deal damage: your 3/3 deals 3 to their 4/2 (dies), and their 4/2 deals 4 to your 3/3 (dies too).':'Only your creature deals damage: 3 to their 4/2, which dies. Yours takes nothing.'};
+ $('#fgFight').onclick=()=>d(true);$('#fgBite').onclick=()=>d(false);d(true);}
+
+/* ---- ep17 keyword abilities ---- */
+{const K=[
+ ['Flying','ev','Static','702.9b','Can’t be blocked except by creatures with flying and/or reach. A flyer can block creatures with or without flying.'],
+ ['Reach','ev','Static','702.17b','Can block creatures with flying.'],
+ ['Menace','ev','Static','702.111b','Can’t be blocked except by two or more creatures.'],
+ ['Landwalk','ev','Static','702.14c','Can’t be blocked while the defending player controls a land of the stated type, e.g. islandwalk.'],
+ ['First strike','cb','Static','702.7','Deals combat damage in the first-strike combat damage step.'],
+ ['Double strike','cb','Static','702.4','Deals combat damage in both the first-strike and the regular combat damage step.'],
+ ['Trample','cb','Static','702.19','Assign lethal damage to blockers, the rest to the player or planeswalker it’s attacking. No effect when blocking or for noncombat damage.'],
+ ['Deathtouch','cb','Static','702.2','Any damage it deals to a creature destroys it (state-based action). 1 damage counts as lethal when assigning combat damage.'],
+ ['Lifelink','cb','Static','702.15','Damage it deals also makes its controller gain that much life, at the same time. Not a trigger.'],
+ ['Vigilance','cb','Static','702.20b','Attacking doesn’t cause it to tap.'],
+ ['Defender','cb','Static','702.3b','Can’t attack. It can still block.'],
+ ['Haste','cb','Static','702.10b–c','Can attack and use {T} abilities without having been under your control since your turn began.'],
+ ['Hexproof','pr','Static','702.11b','Can’t be the target of spells or abilities your opponents control.'],
+ ['Shroud','pr','Static','702.18a','Can’t be the target of any spells or abilities, including yours.'],
+ ['Ward','pr','Triggered','702.21a','When it becomes the target of an opponent’s spell or ability, counter that unless they pay the ward cost.'],
+ ['Protection','pr','Static','702.16','DEBT: Damage prevented, can’t be Enchanted or Equipped, can’t be Blocked, can’t be Targeted by things with the quality.'],
+ ['Indestructible','pr','Static','702.12b','Can’t be destroyed: ignores lethal damage and “destroy”. 0 toughness, sacrifice and exile still work.'],
+ ['Flash','co','Static','702.8a','You may play this card any time you could cast an instant.'],
+ ['Kicker','co','Static','702.33a','You may pay an additional cost as you cast this spell.'],
+ ['Flashback','co','Static','702.34a','Cast it from your graveyard for its flashback cost; if it would leave the stack, exile it instead.'],
+ ['Convoke','co','Static','702.51a','Tap your creatures to help pay: a coloured creature pays one mana of its colour, or any creature pays {1}.'],
+ ['Delve','co','Static','702.66a','Exile cards from your graveyard to pay generic mana, one card per {1}.'],
+ ['Cycling','co','Activated','702.29a','[Cost], discard this card: draw a card. Works only from your hand.'],
+ ['Ninjutsu','co','Activated','702.49a','[Cost], reveal this card, return an unblocked attacker you control to hand: put this card onto the battlefield tapped and attacking.'],
+ ['Disguise','co','Static','702.168a','Cast it face down for {3} as a 2/2 with ward {2}, no name and no subtypes; turn it face up for its disguise cost.'],
+ ['Prowess','tr','Triggered','702.108a','Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.'],
+ ['Cascade','tr','Triggered','702.85a','When you cast it, exile until a nonland card with lower mana value; you may cast it free if the resulting spell’s mana value is also lower. The rest go to the bottom in a random order.'],
+ ['Extort','tr','Triggered','702.101a','Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much.'],
+ ['Undying','tr','Triggered','702.93a','When it’s put into a graveyard from the battlefield, if it had no +1/+1 counters, return it with a +1/+1 counter.'],
+ ['Persist','tr','Triggered','702.79a','Like undying, but checks −1/−1 counters and returns with a −1/−1 counter.'],
+ ['Infect','cb','Static','702.90b–c','Damage to players gives poison counters; damage to creatures becomes −1/−1 counters.'],
+ ['Phasing','cb','Static','702.26','Phases out and in during its controller’s untap step. While phased out it’s treated as though it doesn’t exist.'],
+ ['Partner','cm','Deckbuilding','702.124a','Lets two legendary cards be your commanders together; your colour identity is both combined.'],
+ ['Companion','cm','Outside the game','702.139a','Reveal it before the game if your deck meets its condition. Once per game, pay {3} at sorcery speed to put it into your hand.']];
+ const F=[['all','All'],['ev','Evasion'],['cb','Combat'],['pr','Protection'],['co','Costs & casting'],['tr','Triggered'],['cm','Commander']];
+ let f='all',sel='Ward';
+ const draw=()=>{$('#kwFilt').innerHTML=F.map(x=>`<button data-f="${x[0]}" aria-pressed="${x[0]===f}">${x[1]}</button>`).join('');
+  const list=K.filter(k=>f==='all'||k[1]===f);if(!list.some(k=>k[0]===sel))sel=list[0][0];
+  $('#kwBtns').innerHTML=list.map(k=>`<button data-k="${k[0]}" aria-pressed="${k[0]===sel}">${k[0]}</button>`).join('');
+  const k=K.find(x=>x[0]===sel);
+  $('#kwPanel').innerHTML=`<span class="tag">${k[2]}</span><span class="cr">CR ${k[3]}</span><h3>${k[0]}</h3><div class="def">${k[4].replace(/\{[^}]+\}/g,m=>ms(m))}</div><p class="note" style="margin:0">${k[2]==='Triggered'?'A triggered ability: it uses the stack and can be responded to. Each instance triggers separately.':k[2]==='Activated'?'An activated ability: you choose when to use it, and it uses the stack.':k[2]==='Static'?'A static ability: always on, never uses the stack.':'Works before or outside the game.'}</p>`;};
+ $('#kwFilt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){f=b.dataset.f;draw()}});
+ $('#kwBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=b.dataset.k;draw()}});draw();}
+stepper({list:'#wdSteps',next:'#wdNext',reset:'#wdReset'},['Your opponent controls a 3-mana creature with ward {2}.',`You cast <i>Abrupt Decay</i> (“This spell can't be countered. Destroy target nonland permanent with mana value 3 or less.”) targeting it.`,'Becoming a target triggers ward. The trigger goes on the stack above Abrupt Decay.','Ward resolves: you may pay {2}. You don’t, so ward tries to counter Abrupt Decay…','…but Abrupt Decay can’t be countered. Ward does nothing, and Abrupt Decay resolves and destroys the creature.'].map(s=>s.replace(/\{[^}]+\}/g,m=>ms(m))),()=>{});
+
+/* ---- ep18 colour identity ---- */
+{const pips=ci=>`<span class="idp">${ci.length?ci.split('').map(c=>`<i class="${c}" title="${c}"></i>`).join(''):'<i class="C" title="colourless"></i>'}</span>`;
+ const CM=[
+  ['Thalia, Guardian of Thraben','W','{1}{W}','Mono-white.'],
+  ['Yuriko, the Tiger’s Shadow','UB','{1}{U}{B}','Blue-black.'],
+  ['Atraxa, Praetors’ Voice','WUBG','{G}{W}{U}{B}','Four colours: no red.'],
+  ['Thrasios + Tymna','WUBG','{G}{U} + {1}{W}{B}','Two partners: their identities combine (702.124c). Same four colours as Atraxa.'],
+  ['Kenrith, the Returned King','WUBRG','{4}{W}','Costs only {W}, but its activated abilities have {R}, {G}, {U} and {B} in them: identity is all five colours.']];
+ const CD=[
+  ['Blind Obedience','W','The extort reminder text mentions {W/B}, but reminder text is ignored (903.4c).'],
+  ['Noble Hierarch','GUW','Costs {G}, but “{T}: Add {G}, {W}, or {U}.” puts three colours in its rules text.'],
+  ['Flooded Strand','','“Search your library for a Plains or Island card” names land types, not mana symbols. Colourless.'],
+  ['Steam Vents','UR','Land — Island Mountain. A card with basic land types needs every colour it could make (903.5d).'],
+  ['Westvale Abbey','B','The back face, Ormendahl, has a black colour indicator, and the back face counts (903.4d).'],
+  ['Tasigur, the Golden Fang','UBG','Costs {5}{B}, but its ability costs {2}{G/U}{G/U}: hybrid symbols count every colour in them.'],
+  ['Transguild Courier','WUBRG','“Transguild Courier is all colors.” is a characteristic-defining ability (903.4).'],
+  ['Rograkh, Son of Rohgahh','R','Costs {0}, but it has a red colour indicator.'],
+  ['Dryad Arbor','G','No cost, but a green colour indicator, and it’s a Forest.'],
+  ['Sword of Feast and Famine','','“Protection from black and from green” is words, not mana symbols. Colourless.'],
+  ['Red Elemental Blast','R','Mentions blue, but only {R} is a mana symbol.'],
+  ['Lord Windgrace','BRG','Black, red and green.'],
+  ['Command Tower','','Makes mana of your commander’s colours, but has no coloured symbols itself.'],
+  ['Sol Ring','','Colourless.']];
+ let cm=0,cd=0;
+ $('#ciCmd').innerHTML=CM.map((c,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${c[0]}</button>`).join('');
+ const fits=(card,cmd)=>card.split('').every(c=>cmd.includes(c));
+ const draw=()=>{const c=CM[cm];document.querySelectorAll('#ciCmd button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===cm));
+  $('#ciInfo').innerHTML=`<p style="font:700 19px Cinzel,serif;margin-bottom:6px">${c[0]}</p><p style="margin-bottom:6px">${c[2].replace(/\{[^}]+\}/g,m=>ms(m))}</p><p style="margin-bottom:6px">Colour identity: ${pips(c[1])}</p><p style="font-size:15px;margin:0">${c[3]}</p><p class="note">${CD.filter(d=>fits(d[1],c[1])).length} of ${CD.length} cards fit.</p>`;
+  $('#ciGrid').innerHTML=CD.map((d,i)=>{const ok=fits(d[1],c[1]);return `<button class="cicard" data-i="${i}" aria-pressed="${i===cd}"><span>${d[0]}</span><span>${pips(d[1])} <span class="${ok?'ok':'no'}">${ok?'Fits':'Not allowed'}</span></span></button>`}).join('');
+  const d=CD[cd],ok=fits(d[1],c[1]);
+  $('#ciWhy').innerHTML=`<b>${d[0]}</b> · identity ${pips(d[1])} · <span class="${ok?'ok':'no'}">${ok?'fits':'doesn’t fit'} ${c[0]}</span><br><span style="font-size:15px">${d[2].replace(/\{[^}]+\}/g,m=>ms(m))}</span>`;};
+ $('#ciCmd').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cm=+b.dataset.i;draw()}});
+ $('#ciGrid').addEventListener('click',e=>{const b=e.target.closest('.cicard');if(b){cd=+b.dataset.i;draw()}});draw();}
+
+/* ---- ep18 commander tax ---- */
+{let z,casts,h;
+ const reset=()=>{z='cmd';casts=0;h=['Game starts: Yuriko is in the command zone.'];draw()};
+ const draw=()=>{document.querySelectorAll('#txWhere span').forEach(s=>s.classList.toggle('on',s.dataset.z===z));
+  $('#txTax').textContent=`+${2*casts}`;$('#txTotal').innerHTML=`Next cast from the command zone: ${ms('{1}{U}{B}')}${casts?' + '+ms(`{${2*casts}}`):''} <span style="color:var(--mute);font-weight:400">· cast ${casts} time${casts===1?'':'s'} from there so far</span>`;
+  $('#txCast').disabled=z!=='cmd';$('#txNinja').disabled=z==='bf';$('#txDie').disabled=z!=='bf';$('#txHand').disabled=z!=='bf';$('#txCastHand').disabled=z!=='hand';
+  $('#txHist').innerHTML=h.map(x=>`<li>${x}</li>`).join('');$('#txHist').scrollTop=1e4;};
+ $('#txCast').onclick=()=>{h.push(`Cast from the command zone, paying {1}{U}{B}${casts?` + {${2*casts}}`:''}. Tax goes up.`.replace(/\{[^}]+\}/g,m=>ms(m)));casts++;z='bf';draw()};
+ $('#txNinja').onclick=()=>{h.push(`Commander ninjutsu from the ${z==='cmd'?'command zone':'hand'} for ${ms('{U}{B}')}: not a cast, so no tax paid and none added.`);z='bf';draw()};
+ $('#txDie').onclick=()=>{h.push('Dies: it goes to the graveyard (dies triggers fire), then the owner moves it to the command zone as a state-based action.');z='cmd';draw()};
+ $('#txHand').onclick=()=>{h.push('Returned to hand: the owner could send it to the command zone instead, but chooses to keep it in hand.');z='hand';draw()};
+ $('#txCastHand').onclick=()=>{h.push(`Cast from hand for ${ms('{1}{U}{B}')}: no tax, and the tax doesn’t go up.`);z='bf';draw()};
+ $('#txReset').onclick=reset;reset();}
+
 }
 </script>
 </body>
