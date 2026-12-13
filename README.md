@@ -23,6 +23,17 @@ An illustrated, interactive study page for the rules of Magic: The Gathering, co
 
 Every chapter has a picture-based multiple-choice quiz, a quick yes-or-no quiz and a set of exam traps.
 
+Study tools at the top of the page:
+
+- **Progress**: quiz scores per chapter, shown in the chapter picker.
+- **Continue reading**: picks up where you left off.
+- **Review mistakes**: every question you got wrong, in one deck; a question leaves once you answer it right.
+- **Practice exam**: 20, 40 or 60 random questions from all chapters, optionally timed, answers shown at the end.
+- **Search**: rules text, keywords, card names and rule numbers (press `/` on a keyboard).
+- **Save for offline**: stores every card image so the installed app works without a connection.
+
+On phones the primer shows one chapter at a time, and quiz questions can be swiped.
+
 The content is based on the JudgeCast *L1 Essentials* study guides (episodes 1–18). Card text and official rulings were checked against Scryfall, and rule numbers against the official Comprehensive Rules (effective 19 June 2026). Tournament shortcuts come from the official Magic Tournament Rules.
 
 **Live site:** https://svenhoevink.github.io/mtg-rules-primer/
