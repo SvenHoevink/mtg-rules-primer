@@ -9,7 +9,7 @@ const DB_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL
 const DB_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 
 const CODE = /^[A-Z2-9]{24}$/;
-const KEY = /^(mtgq-best-\d+|mtgyn-best-\d+|mtg-qz-[qy]\d+|mtg-exam-last)$/;
+const KEY = /^(mtgq-best-\d+|mtgyn-best-\d+|mtg-qz-[qy]\d+|mtg-exam-last|mtg-pos)$/;
 const QID = /^[qy]\d+-\d+$/;
 const MAX_BODY = 256 * 1024;
 const YEAR = 365 * 24 * 3600;

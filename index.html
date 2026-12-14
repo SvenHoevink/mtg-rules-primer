@@ -3262,7 +3262,7 @@ const norm=t=>t.trim().replace(/’/g,"'");
 const card=n=>{n=norm(n);if(C.cards[n])return C.cards[n];const k=Object.keys(C.names).find(x=>norm(x)===n);if(k)return C.cards[C.names[k]];return Object.values(C.cards).find(c=>c.f.some(f=>norm(f.name)===n))};
 const nm=n=>card(n)?`<i>${esc(n)}</i>`:esc(n);
 /* progress that follows you between devices when sync is on; store.onset hears about real changes to it */
-const SYNCK=/^(mtgq-best-\d+|mtgyn-best-\d+|mtg-qz-[qy]\d+|mtg-exam-last|mtg-last)$/;
+const SYNCK=/^(mtgq-best-\d+|mtgyn-best-\d+|mtg-qz-[qy]\d+|mtg-exam-last|mtg-last|mtg-pos)$/;
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},
   raw:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},
   set:(k,v)=>{v=String(v);const old=store.get(k);store.raw(k,v);if(old!==v&&SYNCK.test(k)&&store.onset)store.onset(k)}};
@@ -3509,10 +3509,17 @@ const newCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=crypto.getRandom
 const normCode=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const okCode=c=>/^[A-Z2-9]{24}$/.test(c);
 const stamps=()=>LS.get('mtg-sync-ts',{});
+/* reading position follows you between devices unless switched off on this device */
+const posSync=()=>ST.get('mtg-pos-sync')!=='0';
+/* a spot that arrives from another device is only jumped to right after opening or coming back to the app,
+   before you have scrolled or tapped, never while you are reading */
+let openedAt=Date.now(),touchedAt=0;
+['wheel','touchstart','keydown','pointerdown'].forEach(t=>addEventListener(t,()=>{touchedAt=Date.now()},{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)openedAt=Date.now()});
 /* the change times; written straight to storage so this never counts as a change itself */
 ST.onset=k=>{if(k!=='mtg-last'){const t=stamps();t[k]=Date.now();ST.raw('mtg-sync-ts',JSON.stringify(t))}soon()};
 const doc=()=>{const t=stamps(),k={};
-  try{for(let j=0;j<localStorage.length;j++){const key=localStorage.key(j);if(SYNCK.test(key)&&key!=='mtg-last'&&!P.blankQz(ST.get(key)))k[key]=[ST.get(key),t[key]||0]}}catch(e){}
+  try{for(let j=0;j<localStorage.length;j++){const key=localStorage.key(j);if(SYNCK.test(key)&&key!=='mtg-last'&&!(key==='mtg-pos'&&!posSync())&&!P.blankQz(ST.get(key)))k[key]=[ST.get(key),t[key]||0]}}catch(e){}
   return {k,m:LS.get('mtg-last',{})}};
 /* the same rules as the server: higher best score wins, otherwise the latest change; mistakes go by each question's latest answer */
 const merge=(a,b)=>{const out={k:{},m:{}};
@@ -3521,13 +3528,17 @@ const merge=(a,b)=>{const out={k:{},m:{}};
       if(/-best-/.test(key)){if(!cur||+v>+cur[0]||(+v===+cur[0]&&t>cur[1]))out.k[key]=[v,t]}else if(!cur||t>cur[1])out.k[key]=[v,t]}
     for(const [id,e] of Object.entries(src.m||{})){if(!BYID[id]||!Array.isArray(e))continue;const cur=out.m[id];if(!cur||e[1]>cur[1])out.m[id]=[e[0],e[1]]}}
   return out};
-const apply=d=>{let changed=false;const t=stamps();
-  for(const [key,[v,ts]] of Object.entries(d.k)){if(ST.get(key)!==v){ST.raw(key,v);changed=true}t[key]=ts}
+const apply=d=>{let changed=false,jump=null;const t=stamps();
+  for(const [key,[v,ts]] of Object.entries(d.k)){
+    if(key==='mtg-pos'){if(!posSync()||ts<=(t[key]||0)||ST.get(key)===v)continue;ST.raw(key,v);t[key]=ts;try{jump=JSON.parse(v)}catch(e){}continue}
+    if(ST.get(key)!==v){ST.raw(key,v);changed=true}t[key]=ts}
   ST.raw('mtg-sync-ts',JSON.stringify(t));
   if(JSON.stringify(d.m)!==JSON.stringify(LS.get('mtg-last',{}))){ST.raw('mtg-last',JSON.stringify(d.m));changed=true}
   const m=Object.keys(d.m).filter(id=>d.m[id][0]===0);
   if(JSON.stringify(m.slice().sort())!==JSON.stringify(P.miss().slice().sort())){ST.raw('mtg-miss',JSON.stringify(m));changed=true}
-  if(changed){P.reloadQuizzes();P.emit()}};
+  if(changed){P.reloadQuizzes();P.emit()}
+  if(jump&&touchedAt<openedAt&&Date.now()-openedAt<15000)resume(jump);
+  if(jump)render()};
 let busy=false,again=false,soonT=0;
 const sync=async keep=>{clearTimeout(soonT);soonT=0;if(!cfg||!API)return;if(busy){again=true;return}busy=true;cfg.busy=true;drawSync();
   try{const r=await fetch(API,{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({code:cfg.code,data:doc()}),keepalive:!!keep,cache:'no-store'});
@@ -3557,6 +3568,7 @@ const drawSync=()=>{if(!syncBody||!syncBody.isConnected){syncBody=null;return}co
     <div class="row" style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" data-s="copy">Copy code</button><button type="button" data-s="link">Copy link for another device</button></div>
     <p class="note" style="margin-top:10px">On your other device, open the link, or tap Sync there and enter the code. Keep the code to yourself: anyone who has it can see and change your progress.</p>
     <p style="margin-top:16px"><b>Status:</b> ${cfg.busy?'syncing…':cfg.err?esc(cfg.err):cfg.at?`synced ${ago(cfg.at)}`:'not synced yet'}</p>
+    <label style="display:flex;gap:10px;align-items:flex-start;margin-top:16px;cursor:pointer"><input type="checkbox" data-s="pos" ${posSync()?'checked':''} style="margin-top:4px;width:18px;height:18px"><span><b>Sync reading position</b><br><small class="note">When you open the app, jump to where you last read on any device. Switch off to keep this device's own spot.</small></span></label>
     <div class="row" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button type="button" data-s="now">Sync now</button><button type="button" data-s="off">Stop syncing on this device</button></div>
     <p class="shint cmsg" style="margin-top:8px" aria-live="polite"></p>`;
   b.dataset.link=link};
@@ -3567,6 +3579,7 @@ const syncPanel=()=>{syncBody=openPov('Sync between devices','<div class="syncp"
     else if(s==='copy')copy(fmtCode(cfg.code),'Code copied.');
     else if(s==='link')copy(syncBody.dataset.link,'Link copied. Open it on your other device.');
     else if(s==='now')sync();
+    else if(s==='pos'){ST.raw('mtg-pos-sync',a.checked?'1':'0');if(a.checked)sync()}
     else if(s==='off'){if(confirm('Stop syncing on this device? Your progress stays here, and on your other devices.')){cfg=null;LS.set('mtg-sync',null);render();drawSync()}}});
   syncBody.addEventListener('submit',e=>{e.preventDefault();const c=normCode(e.target.elements.c.value),bad=!okCode(c);syncBody.querySelector('.jerr').hidden=!bad;if(!bad)start(c)})};
 /* a link from another device: #sync=CODE */
@@ -3688,7 +3701,7 @@ const saveOffline=async()=>{if(saving)return;saving={done:0,fail:0};render();
 const hub=document.getElementById('hub');
 const render=()=>{
   const done=P.secs.filter((_,i)=>practised(i+1)).length,m=P.miss().length,ex=LS.get('mtg-exam-last',null),off=LS.get('mtg-offline',null);
-  const resume=pos&&(pos.n>1||pos.f>.03)&&P.info[pos.n-1];
+  const pos=LS.get('mtg-pos',null),resume=pos&&(pos.n>1||pos.f>.03)&&P.info[pos.n-1];
   const offTxt=saving?`Saving… ${saving.done+saving.fail}/${IMGS.length}`:off?`Saved ${new Date(off.d).toLocaleDateString()}${off.fail?` · ${off.fail} failed, tap to retry`:' · tap to refresh'}`:`All ${IMGS.length} card images, about 27 MB`;
   hub.innerHTML=`<div class="hubprog"><span>${done} of ${N} chapters practised</span><div class="bar"><i style="width:${done/N*100}%"></i></div></div>
   <div class="hubtiles">
@@ -3709,7 +3722,7 @@ const render=()=>{
     a.querySelector('.pip').classList.toggle('done',practised(n))});
 };
 hub.addEventListener('click',e=>{const b=e.target.closest('.htile');if(!b)return;const a=b.dataset.a;
-  if(a==='resume'){resume(pos)}else if(a==='miss'){mistakes()}else if(a==='exam'){examSetup()}else if(a==='search'){search()}else if(a==='offline'){saveOffline()}else if(a==='sync'){syncPanel()}});
+  if(a==='resume'){resume(LS.get('mtg-pos',null))}else if(a==='miss'){mistakes()}else if(a==='exam'){examSetup()}else if(a==='search'){search()}else if(a==='offline'){saveOffline()}else if(a==='sync'){syncPanel()}});
 document.addEventListener('primer:progress',render);
 render();
 /* opening the app: go straight back to where you were, unless a link asked for some other place */

@@ -31,7 +31,7 @@ Study tools at the top of the page:
 - **Practice exam**: 20, 40 or 60 random questions from all chapters, optionally timed, answers shown at the end.
 - **Search**: rules text, keywords, card names and rule numbers (press `/` on a keyboard).
 - **Save for offline**: stores every card image so the installed app works without a connection.
-- **Sync**: keeps quiz progress (best scores, mistakes, where you are in each quiz, last exam score) the same on all your devices, under a private sync code. Reading position stays per device.
+- **Sync**: keeps quiz progress (best scores, mistakes, where you are in each quiz, last exam score) the same on all your devices, under a private sync code. Reading position syncs too (switch it off per device in the Sync screen).
 
 ## Where it lives
 
