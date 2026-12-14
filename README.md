@@ -31,6 +31,17 @@ Study tools at the top of the page:
 - **Practice exam**: 20, 40 or 60 random questions from all chapters, optionally timed, answers shown at the end.
 - **Search**: rules text, keywords, card names and rule numbers (press `/` on a keyboard).
 - **Save for offline**: stores every card image so the installed app works without a connection.
+- **Sync**: keeps quiz progress (best scores, mistakes, where you are in each quiz, last exam score) the same on all your devices, under a private sync code. Reading position stays per device.
+
+## Sync server
+
+Sync runs on a small Vercel function, `api/sync.js`, which stores progress in Upstash Redis.
+
+1. Import this repository in Vercel (framework: Other, no build command).
+2. In the project's Storage tab, add an Upstash Redis database from the Marketplace and connect it to the project. This sets the `KV_REST_API_URL` and `KV_REST_API_TOKEN` variables the function reads (`UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` work too). Redeploy after connecting it.
+3. When the page is served from Vercel, it finds the function at `/api/sync` by itself. For a copy served elsewhere (such as GitHub Pages), put the function's full address in `<meta name="sync-api" content="…">` at the top of `index.html`.
+
+Progress is stored under a hash of the sync code, so the database never holds the code itself; entries expire after a year without use.
 
 On phones the primer shows one chapter at a time, and quiz questions can be swiped.
 
