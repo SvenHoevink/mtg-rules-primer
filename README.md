@@ -26,7 +26,7 @@ Every chapter has a picture-based multiple-choice quiz, a quick yes-or-no quiz a
 Study tools at the top of the page:
 
 - **Progress**: quiz scores per chapter, shown in the chapter picker.
-- **Continue reading**: picks up where you left off.
+- **Continue reading**: the app reopens exactly where you left off, down to the line you were reading; chapter quizzes remember the question you were on and your answers.
 - **Review mistakes**: every question you got wrong, in one deck; a question leaves once you answer it right.
 - **Practice exam**: 20, 40 or 60 random questions from all chapters, optionally timed, answers shown at the end.
 - **Search**: rules text, keywords, card names and rule numbers (press `/` on a keyboard).
