@@ -3321,7 +3321,11 @@ const run=(root,qs,o={})=>{
   /* chapter quizzes remember the question you are on and your answers, so reopening the app lands on the same question */
   const readSt=()=>{i=0;ans=[];const st=o.key&&LS.get(o.key,null);if(st&&st.n===qs.length&&Array.isArray(st.ans)&&st.ans.length<=qs.length){i=Math.max(0,Math.min(+st.i||0,qs.length));ans=st.ans.map(a=>a==null?undefined:+a)}};
   readSt();
-  const keep=()=>{if(o.key)LS.set(o.key,{n:qs.length,i,ans:ans.map(a=>a==null?null:a)})};
+  /* a quiz never touched is not stored at all, so a new device can't pass off "question 1" as fresh progress;
+     an explicit restart is stored, marked r, so it does reach other devices */
+  let reset=false;
+  const keep=()=>{if(!o.key)return;const blank=i===0&&!ans.some(a=>a!=null);if(blank&&!reset)return;
+    LS.set(o.key,blank?{n:qs.length,i:0,ans:[],r:1}:{n:qs.length,i,ans:ans.map(a=>a==null?null:a)})};
   const clock=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
   const stop=()=>{clearInterval(tick);tick=0};
   const startClock=()=>{stop();if(!o.time||!o.clockEl)return;left=o.time;const show=()=>{o.clockEl.textContent=clock(left);o.clockEl.classList.toggle('low',left<=60)};
@@ -3344,7 +3348,7 @@ const run=(root,qs,o={})=>{
       ?`<div class="qrevx">${qs.map((q,j)=>{const ok=ans[j]===q.a;return `<details><summary><span class="${ok?'y':'n'}">${ok?'✓':'✗'}</span><span>${rich(short(q.q))}</span></summary><div class="b"><p>${rich(q.q)}</p><p><b>Your answer:</b> ${ansFull(q,ans[j])}<br><b>Right answer:</b> ${ansFull(q,q.a)}</p><p>${rich(q.why)}</p><span class="cr">${esc(q.cr||'')}</span> · <span class="cr">Chapter ${q.ch}: ${esc(chName(q.ch))}</span></div></details>`}).join('')}</div>`
       :`<ul class="qrev">${qs.map((q,j)=>`<li><span class="${ans[j]===q.a?'y':'n'}">${ans[j]===q.a?'✓':'✗'}</span><span>${rich(short(q.q))}</span></li>`).join('')}</ul>`;
     root.innerHTML=`${top()}<div class="qend"><div class="qring" style="--p:${pct}"><b>${n}/${qs.length}</b></div><div><h3>${title}</h3>${exam?`<p class="note">${pct}% right${o.time?`, in ${clock(used)}${left<=0?' (time ran out)':''}`:''}. Tap a question to see the answer.</p>`:mixed?'<p class="note">Tap a question to see the answer.</p>':''}${list}<div class="row"><button type="button" class="qagain">${o.againLabel||'Try again'}</button></div></div></div>`;
-    const ag=root.querySelector('.qagain');ag.onclick=()=>{if(o.again)return o.again();i=0;ans=[];startClock();draw(true);toTop()};
+    const ag=root.querySelector('.qagain');ag.onclick=()=>{if(o.again)return o.again();i=0;ans=[];reset=true;startClock();draw(true);toTop()};
     if(focus)ag.focus({preventScroll:true});
   };
   const draw=focus=>{
@@ -3398,6 +3402,11 @@ const run=(root,qs,o={})=>{
 };
 
 const QZ=[];
+/* blank quiz states stored by an earlier version say nothing: drop them so they can't win a sync */
+const blankQz=v=>{try{const x=JSON.parse(v);return !!x&&typeof x==='object'&&Array.isArray(x.ans)&&!x.r&&!(+x.i)&&!x.ans.some(a=>a!=null)}catch(e){return false}};
+{const t=LS.get('mtg-sync-ts',{});let n=0;
+ for(let j=localStorage.length-1;j>=0;j--){const k=localStorage.key(j);if(/^mtg-qz-/.test(k)&&blankQz(store.get(k))){try{localStorage.removeItem(k)}catch(e){}delete t[k];n++}}
+ if(n)store.raw('mtg-sync-ts',JSON.stringify(t))}
 const quiz=(box,qs,ch,yn)=>{
   if(!qs||!qs.length){box.remove();return}
   const KEY=(yn?'mtgyn-best-':'mtgq-best-')+ch,score=box.querySelector('.qscore'),k=chKey(ch);
@@ -3411,7 +3420,7 @@ document.querySelectorAll('details.qblock[data-quiz]').forEach(box=>{const ch=+b
 document.querySelectorAll('details.qblock[data-yn]').forEach(box=>{const ch=+box.dataset.yn;quiz(box,ALL.filter(q=>q.yn&&q.ch===ch),ch,true)});
 /* after sync brings in progress from another device: redraw every chapter quiz from what is stored */
 const reloadQuizzes=()=>QZ.forEach(f=>f());
-Object.assign(P,{ALL,miss,run,chName,chKey,LS,emit,motion,esc,store,SYNCK,reloadQuizzes});
+Object.assign(P,{ALL,miss,run,chName,chKey,LS,emit,motion,esc,store,SYNCK,reloadQuizzes,blankQz});
 }
 </script>
 <script>
@@ -3425,6 +3434,12 @@ const num=k=>{const v=LS.get(k,null);return v==null?null:+v};
 const tot={};P.ALL.forEach(q=>{const t=tot[q.ch]=tot[q.ch]||{mc:0,yn:0};t[q.yn?'yn':'mc']++});
 const chProg=n=>({mc:num('mtgq-best-'+n),yn:num('mtgyn-best-'+n),t:tot[n]||{mc:0,yn:0}});
 const practised=n=>{const p=chProg(n);return (p.mc!=null||!p.t.mc)&&(p.yn!=null||!p.t.yn)};
+
+/* ---------- arriving from the old address: #move=… carries the sync code and reading position ---------- */
+let moved=null;
+{const m=location.hash.match(/^#move=([A-Za-z0-9_-]+)$/);
+ if(m){try{moved=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));if(moved.p&&moved.p.n)LS.set('mtg-pos',moved.p)}catch(e){moved=null}
+  history.replaceState(null,'',location.pathname+location.search)}}
 
 /* ---------- where you were ----------
    Saves the element at the top of the screen (as a path of child positions inside its chapter),
@@ -3497,12 +3512,12 @@ const stamps=()=>LS.get('mtg-sync-ts',{});
 /* the change times; written straight to storage so this never counts as a change itself */
 ST.onset=k=>{if(k!=='mtg-last'){const t=stamps();t[k]=Date.now();ST.raw('mtg-sync-ts',JSON.stringify(t))}soon()};
 const doc=()=>{const t=stamps(),k={};
-  try{for(let j=0;j<localStorage.length;j++){const key=localStorage.key(j);if(SYNCK.test(key)&&key!=='mtg-last')k[key]=[ST.get(key),t[key]||0]}}catch(e){}
+  try{for(let j=0;j<localStorage.length;j++){const key=localStorage.key(j);if(SYNCK.test(key)&&key!=='mtg-last'&&!P.blankQz(ST.get(key)))k[key]=[ST.get(key),t[key]||0]}}catch(e){}
   return {k,m:LS.get('mtg-last',{})}};
 /* the same rules as the server: higher best score wins, otherwise the latest change; mistakes go by each question's latest answer */
 const merge=(a,b)=>{const out={k:{},m:{}};
   for(const src of [a,b]){
-    for(const [key,e] of Object.entries(src.k||{})){if(!SYNCK.test(key)||!Array.isArray(e))continue;const [v,t]=e,cur=out.k[key];
+    for(const [key,e] of Object.entries(src.k||{})){if(!SYNCK.test(key)||!Array.isArray(e)||typeof e[0]!=='string'||P.blankQz(e[0]))continue;const [v,t]=e,cur=out.k[key];
       if(/-best-/.test(key)){if(!cur||+v>+cur[0]||(+v===+cur[0]&&t>cur[1]))out.k[key]=[v,t]}else if(!cur||t>cur[1])out.k[key]=[v,t]}
     for(const [id,e] of Object.entries(src.m||{})){if(!BYID[id]||!Array.isArray(e))continue;const cur=out.m[id];if(!cur||e[1]>cur[1])out.m[id]=[e[0],e[1]]}}
   return out};
@@ -3524,7 +3539,7 @@ const soon=()=>{if(!cfg||!API)return;clearTimeout(soonT);soonT=setTimeout(sync,2
 addEventListener('online',()=>sync());
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(soonT)sync(true)}else sync()});
 addEventListener('pagehide',()=>{if(soonT)sync(true)});
-const start=code=>{cfg={code};LS.set('mtg-sync',cfg);sync()};
+const start=code=>{cfg={code};LS.set('mtg-sync',cfg);return sync()};
 const ago=t=>{const s=Math.round((Date.now()-t)/1000);return s<45?'just now':s<3600?`${Math.round(s/60)} min ago`:s<86400?`${Math.round(s/3600)} h ago`:new Date(t).toLocaleDateString()};
 const syncTxt=()=>!API?'Not connected to a sync server yet':!cfg?'Keep quiz progress the same on all your devices':cfg.err?'Not synced: tap for details':cfg.at?`On · synced ${ago(cfg.at)}`:'On · syncing…';
 let syncBody=null;
@@ -3560,7 +3575,27 @@ const fromLink=()=>{const m=location.hash.match(/^#sync=([A-Za-z0-9-]+)$/);if(!m
   if(okCode(c)&&(!cfg||cfg.code!==c)&&(!cfg||confirm('Switch this device to the sync code from the link? Progress here is kept and combined.')))start(c);
   setTimeout(syncPanel,0);return true};
 addEventListener('hashchange',fromLink);
-if(!fromLink()&&cfg)sync();
+
+/* The app has moved from GitHub Pages to Vercel. The old address syncs your progress, then sends you
+   on with your sync code and reading position in the link, so the new address picks up where you were. */
+const NEW_HOME='https://mtg-rules-primer.vercel.app/';
+const handoff=async()=>{
+  const b=openPov('The primer has a new address','<p>Bringing your progress over to the new address…</p>');
+  const m=location.hash.match(/^#sync=([A-Za-z0-9-]+)$/),lc=m&&normCode(m[1]);
+  if(lc&&okCode(lc)&&(!cfg||cfg.code!==lc)){cfg={code:lc};LS.set('mtg-sync',cfg)}
+  if(!cfg){cfg={code:newCode()};LS.set('mtg-sync',cfg)}
+  await sync();
+  if(cfg.err){b.innerHTML=`<p>Your progress couldn't be brought over yet: ${esc(cfg.err)}</p>
+    <div class="row" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button type="button" class="qgo" data-h="retry">Try again</button><button type="button" data-h="go">Go to the new address without it</button></div>`;
+    b.querySelector('[data-h=retry]').onclick=handoff;b.querySelector('[data-h=go]').onclick=()=>location.replace(NEW_HOME);return}
+  const pay=btoa(unescape(encodeURIComponent(JSON.stringify({c:cfg.code,p:LS.get('mtg-pos',null)})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  location.replace(NEW_HOME+'#move='+pay)};
+const welcome=()=>{const b=openPov('Welcome to the new address',`<p>${cfg&&cfg.err?`Your reading spot came along. Your quiz progress will follow as soon as sync gets through (${esc(cfg.err)}).`:'Your progress came along: quiz scores, mistakes, where you were in each quiz, and the spot you were reading.'}</p>
+  <p style="margin-top:10px">Sync is now on, so this address stays in step with your other devices. If you had the app installed, install it again from here (your browser's “Install” or “Add to Home Screen”) and remove the old one. If you use offline mode, tap “Save for offline” once more.</p>
+  <div class="row" style="margin-top:14px"><button type="button" class="qgo">Continue</button></div>`);b.querySelector('button').onclick=closePov};
+if(/github\.io$/.test(location.hostname))handoff();
+else if(moved&&okCode(normCode(moved.c))){const c=normCode(moved.c);(cfg&&cfg.code===c?sync():start(c)).then(welcome)}
+else if(!fromLink()&&cfg)sync();
 
 /* ---------- mistakes deck ---------- */
 const mistakes=()=>{

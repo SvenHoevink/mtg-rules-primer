@@ -33,6 +33,12 @@ Study tools at the top of the page:
 - **Save for offline**: stores every card image so the installed app works without a connection.
 - **Sync**: keeps quiz progress (best scores, mistakes, where you are in each quiz, last exam score) the same on all your devices, under a private sync code. Reading position stays per device.
 
+## Where it lives
+
+The app is served by Vercel at https://mtg-rules-primer.vercel.app. The old GitHub Pages address hands you over: it syncs your progress, then forwards you to the new address with your sync code and reading position in the link, so nothing is left behind. GitHub Pages can be switched off once every device has moved.
+
+Deploy with `vercel deploy --prod`, or connect the repository to Vercel's GitHub app so every push to `main` deploys.
+
 ## Sync server
 
 Sync runs on a small Vercel function, `api/sync.js`, which stores progress in Upstash Redis.

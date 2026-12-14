@@ -25,12 +25,19 @@ async function redis(cmd) {
   return j.result;
 }
 
+// A quiz state at question 1 with no answers, not marked as a restart, carries no progress:
+// an earlier version of the page stored these for quizzes never opened. They must never win a merge.
+function blankQuiz(key, v) {
+  if (!key.startsWith('mtg-qz-')) return false;
+  try { const x = JSON.parse(v); return !x.r && !+x.i && !(x.ans || []).some(a => a != null); } catch (e) { return false; }
+}
+
 // Keep only well-formed entries.
 function clean(d) {
   const out = { k: {}, m: {} };
   if (!d || typeof d !== 'object') return out;
   for (const [key, e] of Object.entries(d.k || {})) {
-    if (KEY.test(key) && Array.isArray(e) && typeof e[0] === 'string' && e[0].length <= 8192 && Number.isFinite(e[1]))
+    if (KEY.test(key) && Array.isArray(e) && typeof e[0] === 'string' && e[0].length <= 8192 && Number.isFinite(e[1]) && !blankQuiz(key, e[0]))
       out.k[key] = [e[0], e[1]];
   }
   for (const [id, e] of Object.entries(d.m || {})) {
